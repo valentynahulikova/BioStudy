@@ -1,0 +1,26 @@
+{
+  "name": "BioStudy – příprava na přijímací zkoušky",
+  "short_name": "BioStudy",
+  "lang": "cs",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f2f6ef",
+  "theme_color": "#f2f6ef",
+  "description": "Procvičování biologie a všeobecného ošetřovatelství.",
+  "icons": [
+    {
+      "src": "./icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "./icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "id": "./"
+}
