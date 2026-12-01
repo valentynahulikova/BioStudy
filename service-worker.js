@@ -1,6 +1,6 @@
-// Version 6: blue theme update and cache refresh.
-const CACHE_NAME = 'biostudy-shell-v6';
-const APP_FILES = ['./', './index.html', './chat.css?v=6', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
+// Version 4: force refresh of the theme hotfix and invalidate the old green-card cache.
+const CACHE_NAME = 'biostudy-shell-v5';
+const APP_FILES = ['./', './index.html', './chat.css?v=5', './manifest.webmanifest', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', event => {
   event.waitUntil(caches.open(CACHE_NAME).then(cache => cache.addAll(APP_FILES)));

@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f3f7fc">
+    <meta name="theme-color" content="#f5f8f4">
     <title>BioStudy – Příprava na přijímací zkoušky</title>
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -12,7 +12,7 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="BioStudy">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="chat.css?v=6">
+    <link rel="stylesheet" href="chat.css?v=5">
 </head>
 <body>
 <div class="app-shell">
@@ -521,7 +521,7 @@ function setSubjectTheme(subject) {
     if (subjectLabel) subjectLabel.textContent = nursing ? 'OŠETŘOVATELSTVÍ' : 'BIOLOGIE';
     const isDark = root.getAttribute('data-theme') === 'dark';
     const themeColor = document.querySelector('meta[name="theme-color"]');
-    if (themeColor) themeColor.setAttribute('content', nursing ? (isDark ? '#190f15' : '#fff7fa') : (isDark ? '#0d1522' : '#f3f7fc'));
+    if (themeColor) themeColor.setAttribute('content', nursing ? (isDark ? '#190f15' : '#fff7fa') : (isDark ? '#0e1711' : '#f2f6ef'));
 }
 
 function openSubject(subject) {
