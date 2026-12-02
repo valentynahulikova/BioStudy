@@ -58,7 +58,7 @@
                 </div>
 </section>
 
-            <section class="stats-grid" aria-label="Studijní přehled">
+            <section id="stats-section" class="stats-grid" aria-label="Studijní přehled">
                 <article class="stat-card stat-primary">
                     <div class="stat-top"><span>Otázky v databázi</span><span class="stat-icon">▤</span></div>
                     <div class="stat-value" id="stat-total">265</div>
@@ -503,6 +503,7 @@ function switchMode(mode) {
     document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
     document.getElementById(`nav-${mode}`).classList.add('active');
 
+    const statsSec = document.getElementById('stats-section');
     const filterSec = document.getElementById('filter-section');
     const quizSec = document.getElementById('quiz-section');
     const settingsSec = document.getElementById('settings-section');
@@ -512,6 +513,7 @@ function switchMode(mode) {
     const pageSubtitle = document.getElementById('page-subtitle');
 
     // Skrýt všechny hlavní sekce
+    statsSec?.classList.toggle('hidden', mode === 'settings');
     filterSec.classList.add('hidden');
     quizSec.classList.add('hidden');
     settingsSec.classList.add('hidden');
@@ -1229,8 +1231,10 @@ function finishExam(timeExpired) {
 
 /* Navigace, včetně zachování přístupu k nastavení na telefonu. */
 function switchMode(mode) {
+    const statsSec = document.getElementById('stats-section');
     if (activeSubject === 'nursing' && !['settings','notes'].includes(mode)) {
         currentMode = mode;
+        statsSec?.classList.remove('hidden');
         document.querySelectorAll('.nav-btn[data-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
         ['filter-section','quiz-section','settings-section','overview-section','smart-review-section','exam-section','knowledge-section','notes-section'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
         document.getElementById('nursing-section').classList.remove('hidden');
@@ -1240,6 +1244,7 @@ function switchMode(mode) {
         return;
     }
     currentMode = mode;
+    statsSec?.classList.toggle('hidden', mode === 'settings');
     const sections = ['filter-section','quiz-section','settings-section','overview-section','nursing-section','smart-review-section','exam-section','knowledge-section','notes-section'];
     sections.forEach(id => document.getElementById(id)?.classList.add('hidden'));
     document.querySelectorAll('.nav-btn[data-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
