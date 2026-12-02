@@ -1,0 +1,1412 @@
+<!DOCTYPE html>
+<html lang="cs" data-theme="light" data-subject="biology">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="theme-color" content="#f5f8f4">
+    <title>BioStudy – Příprava na přijímací zkoušky</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700;800&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+    <meta name="apple-mobile-web-app-capable" content="yes">
+    <meta name="apple-mobile-web-app-status-bar-style" content="default">
+    <meta name="apple-mobile-web-app-title" content="BioStudy">
+    <link rel="manifest" href="manifest.webmanifest">
+    <link rel="stylesheet" href="chat.css?v=6">
+</head>
+<body>
+<div class="app-shell">
+    <aside class="sidebar">
+        <a class="brand brand-mark-only" href="#" onclick="switchMode('practice'); return false;" aria-label="BioStudy – domů"><span class="brand-mark">b<span>.</span></span></a>
+
+        <div class="sidebar-label">STUDIJNÍ PROSTOR</div>
+        <nav class="subject-nav" aria-label="Předměty">
+            <button class="subject-link active" id="subject-biology" type="button" onclick="openSubject('biology')" aria-current="page">
+                <span class="subject-icon">✳</span><span>Biologie</span><span class="subject-dot"></span>
+            </button>
+            <button class="subject-link subject-nursing" id="subject-nursing" type="button" onclick="openSubject('nursing')">
+                <span class="subject-icon">♡</span><span>Všeobecné ošetřovatelství</span><span class="subject-dot"></span>
+            </button>
+        </nav>
+
+        <div class="sidebar-divider"></div>
+        <div class="sidebar-label" id="active-subject-label">BIOLOGIE</div>
+        <nav class="main-nav" aria-label="Hlavní navigace">
+            <button type="button" class="nav-btn active" data-mode="practice" id="nav-practice" onclick="switchMode('practice')"><span class="nav-icon">⌕</span><span>Procvičování</span></button>
+            <button type="button" class="nav-btn" data-mode="mistakes" id="nav-mistakes" onclick="switchMode('mistakes')"><span class="nav-icon">↻</span><span>Moje chyby</span><span class="nav-count" id="side-mistake-count">0</span></button>
+            <button type="button" class="nav-btn" data-mode="bookmarks" id="nav-bookmarks" onclick="switchMode('bookmarks')"><span class="nav-icon">☆</span><span>Uložené otázky</span><span class="nav-count" id="bookmark-count">0</span></button>
+            <button type="button" class="nav-btn" data-mode="overview" id="nav-overview" onclick="switchMode('overview')"><span class="nav-icon">▤</span><span>Přehled k učení</span></button>
+            <button type="button" class="nav-btn" data-mode="smart" id="nav-smart" onclick="switchMode('smart')"><span class="nav-icon">↻</span><span>Chytré opakování</span><span class="nav-count" id="smart-count">0</span></button>
+            <button type="button" class="nav-btn" data-mode="exam" id="nav-exam" onclick="switchMode('exam')"><span class="nav-icon">◷</span><span>Simulace zkoušky</span></button>
+            <button type="button" class="nav-btn" data-mode="knowledge" id="nav-knowledge" onclick="switchMode('knowledge')"><span class="nav-icon">▥</span><span>Moje znalosti</span></button>
+            <button type="button" class="nav-btn" data-mode="notes" id="nav-notes" onclick="switchMode('notes')"><span class="nav-icon">✎</span><span>Studijní poznámky</span></button>
+        </nav>
+
+        <div class="sidebar-bottom">
+            <button type="button" class="nav-btn settings-link" data-mode="settings" id="nav-settings" onclick="switchMode('settings')"><span class="nav-icon">⚙</span><span>Nastavení</span></button>
+            <div class="sidebar-foot">BIOSTUDY <span>•</span> 1. LF UK</div>
+        </div>
+    </aside>
+
+    <button type="button" class="mobile-settings-button" onclick="switchMode('settings')" aria-label="Otevřít nastavení"><span aria-hidden="true">⚙</span><span>Nastavení</span></button>
+<main class="main-area">
+<div class="page-content">
+            <section class="welcome-row">
+                <div>
+                    <h1 id="page-title">Procvičování</h1>
+                    <p id="page-subtitle" class="page-subtitle">minsung ♥︎</p>
+                </div>
+</section>
+
+            <section class="stats-grid" aria-label="Studijní přehled">
+                <article class="stat-card stat-primary">
+                    <div class="stat-top"><span>Otázky v databázi</span><span class="stat-icon">▤</span></div>
+                    <div class="stat-value" id="stat-total">265</div>
+                    <div class="stat-note">Připravené k procvičování</div>
+                    <svg class="stat-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5 14.6 9.4 22.5 12l-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6L12 1.5Z" fill="currentColor"/></svg>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Moje chyby</span><span class="stat-icon soft-orange">↻</span></div>
+                    <div class="stat-value" id="stat-mistakes">0</div>
+                    <div class="stat-note">Otázky k opakování</div>
+                </article>
+                <article class="stat-card">
+                    <div class="stat-top"><span>Uložené otázky</span><span class="stat-icon soft-yellow">☆</span></div>
+                    <div class="stat-value" id="stat-saved">0</div>
+                    <div class="stat-note">Tvoje studijní záložky</div>
+                </article>
+            </section>
+
+            <section id="filter-section" class="filter-panel">
+                <div class="filter-heading"><div><span class="section-kicker">NASTAV SI UČENÍ</span><h2>Vyber si, co chceš procvičit</h2></div><svg class="filter-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5 14.6 9.4 22.5 12l-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6L12 1.5Z" fill="currentColor"/></svg></div>
+                <div class="filter-controls">
+                    <div class="filter-group"><label for="category-select">Hlavní okruh</label><select id="category-select" onchange="handleCategoryChange()">
+                        <option value="all">Všechny okruhy</option><option value="Buňka">Buňka, mikrobiologie a genetika</option><option value="Člověk">Člověk (anatomie a fyziologie)</option><option value="Zvířata">Zvířata (zoologie)</option><option value="Rostliny a ekologie">Rostliny, houby a ekologie</option>
+                    </select></div>
+                    <div class="filter-group"><label for="subcategory-select">Podkategorie</label><select id="subcategory-select" onchange="applyFilters()"><option value="all">Všechny podkategorie</option></select></div>
+                    <div class="filter-group search-group"><label for="question-search">Vyhledat otázku</label><div class="search-wrap"><span>⌕</span><input id="question-search" type="search" placeholder="Např. buňka, srdce, DNA…" oninput="applyFilters()"></div></div>
+                </div>
+            </section>
+
+            <section id="quiz-section">
+                <div id="empty-msg" class="empty-state hidden"><div class="empty-icon">✳</div><h3>Žádné otázky k zobrazení</h3><p id="empty-desc">Momentálně zde nejsou žádné otázky.</p></div>
+                <div id="quiz-card" class="quiz-card">
+                    <div class="quiz-topline"><div class="quiz-label"><span class="live-dot"></span> PROCVIČOVÁNÍ</div><button type="button" id="bookmark-btn" class="bookmark-btn" onclick="toggleBookmark()" aria-pressed="false">☆ <span>Uložit otázku</span></button></div>
+                    <div class="quiz-meta"><span id="q-badge" class="badge">Kategorie</span><span id="q-progress" class="progress-text">1 / 265</span></div>
+                    <div class="progress-track"><div id="quiz-progress-fill" class="progress-fill"></div></div>
+                    <h2 id="q-text" class="question-title">Načítám otázku...</h2>
+                    <p class="answer-hint">Vyber jednu správnou odpověď.</p>
+                    <div id="options-container" class="options-grid"></div>
+                    <div id="feedback-box" class="feedback hidden"></div>
+                    <div class="simple-explain-area"><button type="button" id="simple-explain-btn" class="btn secondary hidden" onclick="toggleSimpleExplanation()">Vysvětli mi to jednoduše</button><div id="simple-explanation" class="simple-explanation hidden" aria-live="polite"></div></div>
+                    <div class="quiz-footer"><button type="button" id="prev-btn" class="btn secondary" onclick="prevQuestion()">← Předchozí</button><button type="button" id="next-btn" class="btn primary" onclick="nextQuestion()">Další otázka <span>→</span></button></div>
+                </div>
+            </section>
+
+            <section id="settings-section" class="settings-panel hidden">
+                <div class="section-heading"><span class="section-kicker">PŘIZPŮSOBENÍ</span><h2>Nastavení aplikace</h2><p>Uprav si aplikaci podle svého stylu učení.</p></div>
+                <div class="settings-grid">
+                    <div class="setting-item"><div class="setting-symbol">☾</div><div class="setting-copy"><strong>Tmavý režim</strong><p>Přepne aplikaci do tmavších odstínů aktuálního studijního okruhu.</p></div><label class="switch"><input type="checkbox" id="dark-mode-toggle" onchange="toggleDarkMode()"><span class="slider"></span></label></div>
+                    <div class="setting-item"><div class="setting-symbol">↗</div><div class="setting-copy"><strong>Automatický posun na další otázku</strong><p>Po správné odpovědi se automaticky posune na další otázku.</p></div><label class="switch"><input type="checkbox" id="auto-next-toggle" checked onchange="toggleAutoNext()"><span class="slider"></span></label></div>
+                    <div class="setting-item"><div class="setting-symbol">↻</div><div class="setting-copy"><strong>Reset uložených chyb</strong><p>Vymaže všechny nesprávně zodpovězené otázky.</p></div><button type="button" class="btn secondary" onclick="clearMistakes()">Vymazat chyby</button></div>
+                </div>
+            </section>
+
+            <section id="overview-section" class="hidden">
+                <div class="overview-header"><span class="section-kicker">OPAKOVÁNÍ</span><h2>Přehled otázek ke studiu</h2><p>Zadání se zvýrazněnou správnou odpovědí pro rychlé opakování.</p></div>
+                <div id="overview-list"></div>
+            </section>
+            <section id="smart-review-section" class="feature-section hidden">
+                <div class="feature-heading"><span class="section-kicker">CHYTRÉ OPAKOVÁNÍ</span><h2>Vrať se k tomu ve správný čas</h2><p>Otázky se po procvičení zařazují do opakování podle toho, jak se ti dařilo. Po chybě se vrátí dříve, po správné odpovědi se interval postupně prodlužuje.</p></div>
+                <div class="feature-summary-card"><div><span class="summary-eyebrow">PŘIPRAVENO K OPAKOVÁNÍ</span><strong id="smart-due-count">0 otázek</strong><p id="smart-due-description">Po prvním procvičení se tu začnou objevovat otázky k opakování.</p></div><button type="button" id="smart-start-button" class="btn primary" onclick="startSmartReview()">Začít opakování</button></div>
+                <div class="feature-tip">Plán opakování se ukládá v tomto prohlížeči. Pro synchronizaci mezi zařízeními bude potřeba později přidat osobní účet.</div>
+            </section>
+
+            <section id="exam-section" class="feature-section hidden">
+                <div id="exam-intro" class="feature-panel">
+                    <span class="section-kicker">NANEČISTO JAKO U PŘIJÍMAČEK</span><h2>Simulace přijímací zkoušky</h2><p>Čeká tě náhodný výběr otázek bez průběžného prozrazování správných odpovědí. Výsledek a vysvětlení uvidíš až po odevzdání.</p>
+                    <div class="exam-settings-row"><label>Počet otázek<select id="exam-count"><option value="20">20 otázek</option><option value="30" selected>30 otázek</option><option value="40">40 otázek</option><option value="50">50 otázek</option></select></label><label>Časový limit<select id="exam-duration"><option value="20">20 minut</option><option value="30" selected>30 minut</option><option value="40">40 minut</option><option value="50">50 minut</option></select></label></div>
+                    <button type="button" class="btn primary exam-start" onclick="startExam()">Spustit simulaci <span>→</span></button>
+                    <p class="feature-tip">Jde o tréninkovou simulaci vytvořenou z dostupné databáze BioStudy, nikoli o přesnou kopii oficiálního testu.</p>
+                </div>
+                <div id="exam-active" class="feature-panel hidden">
+                    <div class="exam-topline"><strong id="exam-counter">Otázka 1 / 30</strong><strong id="exam-clock" class="exam-clock">30:00</strong></div><div class="progress-track"><div id="exam-progress-fill" class="progress-fill"></div></div>
+                    <span id="exam-category" class="badge">Kategorie</span><h2 id="exam-question" class="exam-question">Otázka</h2><div id="exam-options" class="options-grid"></div>
+                    <div class="exam-bottomline"><button type="button" class="btn secondary" id="exam-prev" onclick="moveExam(-1)">← Předchozí</button><button type="button" class="btn primary" id="exam-next" onclick="moveExam(1)">Další otázka →</button></div>
+                    <button type="button" class="btn secondary exam-submit" onclick="finishExam(false)">Odevzdat a vyhodnotit</button>
+                </div>
+                <div id="exam-result" class="feature-panel hidden"></div>
+            </section>
+
+            <section id="knowledge-section" class="feature-section hidden">
+                <div class="feature-heading"><span class="section-kicker">TVŮJ STUDIJNÍ POKROK</span><h2>Přehled znalostí podle témat</h2><p>Úspěšnost se počítá z tvých zodpovězených otázek. U každého tématu uvidíš také, kolik otázek už máš procvičeno.</p></div>
+                <div id="knowledge-overview" class="knowledge-list"></div>
+            </section>
+
+            <section id="notes-section" class="feature-section hidden">
+                <div class="feature-heading"><span class="section-kicker">MOJE STUDIUM</span><h2>Moje studijní poznámky</h2><p>Piš si vlastní poznámky k jednotlivým tématům. Změny se ukládají automaticky.</p></div>
+                <div class="feature-panel notes-panel"><label for="notes-topic">Téma poznámky</label><select id="notes-topic" onchange="loadStudyNote()"></select><label for="notes-text">Tvoje poznámky</label><textarea id="notes-text" rows="9" placeholder="Napiš si sem důležité informace, mnemotechnické pomůcky nebo otázky, ke kterým se chceš vrátit…" oninput="saveStudyNote()"></textarea><div class="notes-footer"><span id="notes-save-status" role="status">Poznámky se ukládají automaticky.</span><button type="button" class="btn secondary" onclick="downloadStudyNotes()">Stáhnout poznámky</button></div></div>
+            </section>
+
+            <section id="nursing-section" class="nursing-panel hidden">
+                <div class="nursing-mark">♡</div>
+                <span class="section-kicker nursing-kicker">NOVÝ STUDIJNÍ OKRUH</span>
+                <h2>Všeobecné ošetřovatelství</h2>
+                <p>Procvičování bude připravené ve stejném stylu jako biologie. Až dodáš studijní podklady, doplním otázky, vysvětlení i tematické okruhy.</p>
+                <div class="nursing-status"><span></span> Čeká na studijní podklady</div>
+            </section>
+            <footer class="page-footer"><span>Vytvořeno pro tvoji cestu za vzděláním.</span><span>BioStudy <b>✳</b></span></footer>
+        </div>
+    </main>
+</div>
+<script>
+const questionsDB = [
+    // ==========================================
+    // 1. VZOROVÝ TEST UK (1 - 70)
+    // ==========================================
+    { id: 2, cat: "Buňka", sub: "Genetika", q: "Která z následujících definic přesně vystihuje pojem genofond?", opts: ["Soubor všech alel všech genů přítomných v určité populaci.", "Soubor všech alel obsažených v jádře jedné somatické buňky.", "Soubor všech genetických informací všech druhů v daném ekosystému.", "Soubor všech alel zděděných konkrétním jedincem od obou rodičů."], ans: 0, explanation: 'Genofond je soubor všech alel všech genů v určité populaci. Nejde tedy o genetickou výbavu jedné buňky ani jednoho jedince, ale o genetickou variabilitu celé populace.' },
+    { id: 3, cat: "Buňka", sub: "Viry a bakterie", q: "Bakteriofágy jsou speciální skupinou virů, jejichž hostitelskými buňkami jsou:", opts: ["buňky cévnatých rostlin", "nádorově změněné buňky savců", "nervové buňky míchy", "bakteriální buňky"], ans: 3, explanation: 'Bakteriofágy jsou viry, které napadají bakterie. Název vychází z jejich schopnosti infikovat bakteriální buňky a množit se v nich.' },
+    { id: 7, cat: "Buňka", sub: "Viry a bakterie", q: "Při nepohlavním rozmnožování bakterií (příčném dělení) vznikají geneticky shodné soubory buněk zvané:", opts: ["klony", "kultivary", "čisté linie", "inbrední linie"], ans: 0, explanation: 'Při příčném dělení vznikají z jedné bakterie dvě geneticky shodné dceřiné buňky. Jejich potomstvo tvoří klon.' },
+    { id: 9, cat: "Buňka", sub: "Stavba buňky", q: "Extracelulární matrix (mezibuněčná hmota) se v mnohobuněčném organismu nachází:", opts: ["uvnitř stromatu chloroplastů", "volně v cytoplazmě živočišných buněk", "v prostoru mezi vnitřní a vnější membránou mitochondrií", "v prostoru mezi jednotlivými buňkami tkání"], ans: 3, explanation: 'Extracelulární matrix je mezibuněčná hmota, která vyplňuje prostor mezi buňkami tkání. Není součástí cytoplazmy ani organel.' },
+    { id: 11, cat: "Buňka", sub: "Buněčný transport a metabolismus", q: "Aktivní i pasivní transport látek pomocí specifických přenašečů přes cytoplazmatickou membránu se uskutečňuje:", opts: ["prostřednictvím transmembránových bílkovin", "prostřednictvím rozvětvených polysacharidů", "prostřednictvím glykolipidů vnější vrstvy", "přímým navázáním na hydrofobní řetězce fosfolipidů"], ans: 0, explanation: 'Přenašeče a další transportní proteiny jsou bílkoviny uložené v cytoplazmatické membráně. Umožňují přenos látek, které nemohou membránou volně procházet.' },
+    { id: 12, cat: "Buňka", sub: "Buněčný transport a metabolismus", q: "Rychlost prosté difúze malých nepolárních molekul přes plazmatickou membránu přímo závisí především:", opts: ["na velikosti koncentračního spádu (gradientu)", "na rychlosti štěpení ATP transportními proteiny", "na enzymatické aktivitě membránových receptorů", "na množství dostupné metabolické energie v buňce"], ans: 0 },
+    { id: 13, cat: "Buňka", sub: "Buněčné dělení a rozmnožování", q: "Pojmem izogamety označujeme:", opts: ["haploidní nepohlavní výtrusy vznikající meiózou", "diploidní nepohlavní spory odolné vůči vyschnutí", "pohlavní buňky výrazně odlišného tvaru a velikosti", "pohlavní buňky morfologicky nerozlišené (stejného tvaru i velikosti)"], ans: 3 },
+    { id: 15, cat: "Buňka", sub: "Genetika", q: "Vazba genů na témže chromozomu (Morganovy zákony) může oproti volné kombinovatelnosti změnit:", opts: ["štěpný poměr fenotypů při zpětném křížení u monohybridismu", "štěpný poměr fenotypů při zpětném křížení u dihybridismu", "samotnou biochemickou funkci sledovaných alel", "fenotypové poměry v F₂ generaci při křížení monohybridů"], ans: 1 },
+    { id: 17, cat: "Buňka", sub: "Genetika", q: "Má-li matka krevní skupinu 0 a otec rovněž krevní skupinu 0, jaké krevní skupiny mohou mít jejich biologické děti?", opts: ["výhradně 0", "0, A nebo AB", "0, A, B nebo AB", "pouze 0 nebo A"], ans: 0 },
+    { id: 21, cat: "Buňka", sub: "Stavba buňky", q: "Některá běžně užívaná antibiotika (například makrolidy) léčí bakteriální infekce tím, že blokují proteosyntézu bakterie. Na kterou bakteriální strukturu tato antibiotika cílí?", opts: ["Golgiho aparát", "Endoplazmatické retikulum", "Ribozomy", "Mitochondrie"], ans: 2 },
+    { id: 27, cat: "Buňka", sub: "Molekulární biologie", q: "Při transkripci nebo v dvoušroubovicových úsecích RNA se dusíkatá báze adenin komplementárně páruje s:", opts: ["thyminem", "uracilem", "guaninem", "cytosinem"], ans: 1 },
+    { id: 28, cat: "Buňka", sub: "Genetika", q: "Soubor všech chromozomů v jádře somatické buňky, charakteristický svým počtem, tvarem a velikostí pro daný biologický druh, se nazývá:", opts: ["fenotyp", "genotyp", "karyotyp", "genofond"], ans: 2 },
+    { id: 40, cat: "Buňka", sub: "Genetika", q: "Turnerův syndrom (karyotyp 45, X) je genetická odchylka, která je:", opts: ["autozomálně dominantně dědičným onemocněním.", "podmíněna numerickou odchylkou v počtu gonozomů (monozomií X).", "polygenně podmíněnou poruchou metabolismu.", "způsobena trizomií 21. autozomálního páru."], ans: 1 },
+    { id: 41, cat: "Buňka", sub: "Molekulární biologie", q: "Kostra jednoho polynukleotidového řetězce DNA je tvořena střídáním pentózy (deoxyribózy) a fosfátu, které jsou navzájem spojeny:", opts: ["vodíkovými můstky", "fosfodiesterovými (diesterickými) vazbami", "peptidickými vazbami", "N-glykosidickými vazbami"], ans: 1 },
+    { id: 48, cat: "Buňka", sub: "Buněčný transport a metabolismus", q: "Které tvrzení správně charakterizuje katabolismus?", opts: ["Soubor syntetických reakcí převládajících v rostoucích buňkách.", "Schopnost enzymů snižovat aktivační energii chemických reakcí.", "Děje, při nichž se ze složitých látek spotřebovává energie na stavbu molekul.", "Rozkladné metabolické děje, při nichž ze složitějších látek vznikají jednodušší a uvolňuje se energie."], ans: 3 },
+    { id: 52, cat: "Buňka", sub: "Molekulární biologie", q: "Iniciační aminokyselinou, kterou začíná syntéza polypetidového řetězce (translace) u eukaryotických organismů, je:", opts: ["fenylalanin", "methionin", "glutamin", "formylmethionin"], ans: 1 },
+    { id: 56, cat: "Buňka", sub: "Viry a bakterie", q: "Jako lytický cyklus se v virologii označuje takový průběh infekce, při němž:", opts: ["dojde k namnožení bakteriofága v buňce a k jejímu následnému rozpadu (lýze) s uvolněním virionů", "červené krvinky prasknou v hypotonickém roztoku", "se molekula glukózy štěpí v cytoplazmě na pyruvát", "se protoplast rostlinné buňky odtrhne od buněčné stěny"], ans: 0 },
+    { id: 58, cat: "Buňka", sub: "Genetika", q: "Dihybridní jedinec s genotypem AaBb tvoří při volné kombinovatelnosti alel (geny leží na různých chromozomech):", opts: ["čtyři typy gamet (AB, Ab, aB, ab) se shodnou pravděpodobností 25 %", "pouze dva typy gamet (AB a ab) v poměru 1 : 1", "diploidní gamety nesoucí obě alely (Aa a Bb)", "75 % gamet nesoucích dominantní alely a 25 % s recesivními alelami"], ans: 0 },
+    { id: 63, cat: "Buňka", sub: "Buněčný transport a metabolismus", q: "Bezprostřední biofyzikální podstatou podráždění vzrušivé buňky (vzniku akčního potenciálu) na vnější podnět je:", opts: ["úplné zastavení osmotického průchodu vody přes membránu", "převrácení hydrofilní a hydrofobní vrstvy fosfolipidové dvojvrstvy", "masivní nasátí vody do buňky prostřednictvím akvaporinů", "náhlá změna propustnosti cytoplazmatické membrány pro ionty (zejména Na⁺ a K⁺)"], ans: 3 },
+    { id: 66, cat: "Buňka", sub: "Molekulární biologie", q: "Glykogen je z biochemického a fyziologického hlediska:", opts: ["stavební polysacharid buněčných stěn vyšších rostlin", "hydrofobní složka zásobních triacylglycerolů", "peptidický hormon slinivky břišní zvyšující glykémii", "zásobní polysacharid živočichů a hub ukládaný zejména v játrech a svalech"], ans: 3 },
+    { id: 69, cat: "Buňka", sub: "Viry a bakterie", q: "Kulovité bakterie (koky), které po dělení zůstávají spojené za sebou a vytvářejí charakteristické řetízky, se nazývají:", opts: ["diplokoky", "streptokoky", "stafylokoky", "spirily"], ans: 1 },
+    { id: 70, cat: "Buňka", sub: "Viry a bakterie", q: "Fáze eklipsy v reprodukčním cyklu viru představuje:", opts: ["klidové období mezi prvním a druhým zracím dělením pohlavních buněk", "fázi přímého dělení jádra bez vzniku dělicího vřeténka", "úsek interfáze buněčného cyklu, kdy probíhá replikace DNA", "období od proniknutí virové nukleové kyseliny do buňky až po sestavení prvních nových virionů"], ans: 3 },
+
+    // ČLOVĚK
+    { id: 1, cat: "Člověk", sub: "Smyslová soustava", q: "Černobílé vidění za šera a při nízké intenzitě osvětlení zajišťují v lidské sítnici především:", opts: ["čípky", "tyčinky", "buňky slepé skvrny", "světlolomná komorová voda"], ans: 1 },
+    { id: 4, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Pro určení krevních skupin v systému AB0 a Rh jsou rozhodující specifické znaky (aglutinogeny) lokalizované:", opts: ["volně v cytoplazmě erytrocytů", "na vnějším povrchu plazmatické membrány erytrocytů", "rozpuštěné v krevní plazmě", "v sekretu slinných žláz"], ans: 1 },
+    { id: 6, cat: "Člověk", sub: "Rozmnožovací a hormonální soustava", q: "V lidských vaječnících (ovariích) se tvoří ženské pohlavní hormony:", opts: ["estrogeny a progesteron", "výhradně progesteron", "folitropin (FSH) a lutropin (LH)", "výhradně estrogeny"], ans: 0 },
+    { id: 8, cat: "Člověk", sub: "Trávicí soustava a metabolismus", q: "Mezi hlavní funkční složky lidské žaludeční šťávy, která vytváří silně kyselé prostředí a aktivuje pepsinogen, patří:", opts: ["enzym ptyalin (slinná amyláza)", "kyselina chlorovodíková (HCl)", "kyselina sírová", "pankreatický enzym trypsin"], ans: 1 },
+    { id: 14, cat: "Člověk", sub: "Pohybová soustava", q: "Charakteristický horní obrys šíje a zadní strany krku u člověka tvoří:", opts: ["dvojhlavý sval pažní (m. biceps brachii)", "sval trapézový (m. trapezius)", "široký sval zádový (m. latissimus dorsi)", "hlubé svaly šíjové"], ans: 1 },
+    { id: 16, cat: "Člověk", sub: "Trávicí soustava a metabolismus", q: "Na celkové tělesné hmotnosti dospělého člověka se z chemického hlediska nejvyšším procentem (cca 60 %) podílí:", opts: ["sacharidy", "voda", "bílkoviny", "tuky"], ans: 1 },
+    { id: 20, cat: "Člověk", sub: "Rozmnožovací a hormonální soustava", q: "Spermatogeneze (tvorba zralých mužských pohlavních buněk v semenotvorných kanálcích varlat) začíná u člověka:", opts: ["v období puberty", "až po ukončení tělesného růstu v dospělosti", "bezprostředně po narození", "již během nitroděložního vývoje plodu"], ans: 0 },
+    { id: 24, cat: "Člověk", sub: "Vylučovací soustava", q: "Glomerulární filtrát (primární moč) je tekutina vznikající v Bowmanově váčku nefronu ultrafiltrací:", opts: ["tělní mízy (lymfy)", "definitivní moči ve sběracích kanálcích", "krevní plazmy z vlásečnic glomerulu", "sekretu nadledvin"], ans: 2 },
+    { id: 32, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Krevní destičky (trombocyty) jsou bezjaderné fragmenty buněk, které se v lidském těle uplatňují především při:", opts: ["specifické buněčné imunitě proti virům", "přenosu dýchacích plynů mezi plícemi a tkáněmi", "udržování osmotického tlaku krevní plazmy", "zástavě krvácení (hemokoagulaci a tvorbě destičkové zátky)"], ans: 3 },
+    { id: 34, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Klidový tepový (systolický) objem jedné srdeční komory dospělého člověka činí přibližně:", opts: ["40 litrů", "500 ml", "60 až 80 ml", "5 litrů"], ans: 2 },
+    { id: 36, cat: "Člověk", sub: "Smyslová soustava", q: "Zdravé lidské ucho dokáže zachytit zvukové vlnění ve frekvenčním rozsahu přibližně:", opts: ["do 100 000 Hz", "16 až 20 000 Hz", "nad 20 000 Hz (ultrazvuk)", "pod 16 Hz (infrazvuk)"], ans: 1 },
+    { id: 38, cat: "Člověk", sub: "Vylučovací soustava", q: "Párové močovody (uretery) odvádějí definitivní moč z ledvinných pánviček přímo do:", opts: ["močového měchýře", "močové trubice", "předstojné žlázy (prostaty)", "nadvarlete"], ans: 0 },
+    { id: 39, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Pro fyziologický počet bílých krvinek (leukocytů) v periferní krvi dospělého člověka platí, že:", opts: ["mezi muži a ženami neexistují fyziologické rozdíly (4–10 × 10⁹/l)", "nejpočetnější skupinou v diferenciálním rozpočtu jsou bazofily", "ženy mají fyziologicky dvojnásobný počet leukocytů než muži", "muži mají výrazně vyšší počet leukocytů než ženy"], ans: 0 },
+    { id: 42, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Míza (lymfa) je bezbarvá až nažloutlá tekutina vznikající z tkáňového moku, která:", opts: ["vyplňuje mozkové komory a míšní kanál", "chrání centrální nervovou soustavu v subarachnoidálním prostoru", "proudí v mízních cévách a přes hrudní mízovod se vrací do žilní krve", "zajišťuje tření v kloubních pouzdrech"], ans: 2 },
+    { id: 43, cat: "Člověk", sub: "Krycí soustava", q: "Lidská kůže je při ozáření UV složkou slunečního záření klíčovým místem syntézy vitaminu:", opts: ["D (kalciferolu)", "B₁₂ (kobalaminu)", "C (kyseliny askorbové)", "A (retinolu)"], ans: 0 },
+    { id: 46, cat: "Člověk", sub: "Pohybová soustava", q: "Nejsložitějším a mechanicky nejvíce zatěžovaným skloubením v lidském těle, doplněným o menisky a zkřížené vazy, je kloub:", opts: ["kolenní", "loketní", "kyčelní", "ramenní"], ans: 0 },
+    { id: 49, cat: "Člověk", sub: "Vylučovací soustava", q: "Základní stavební a funkční jednotkou lidské ledviny, v níž dochází k filtraci krve a zpětnému vstřebávání látek, je:", opts: ["Bowmanův váček", "Henleova klička", "nefron", "ledvinný kalich"], ans: 2 },
+    { id: 51, cat: "Člověk", sub: "Trávicí soustava a metabolismus", q: "Společný vývod žlučových cest a slinivky břišní ústí u člověka:", opts: ["do středního úseku tenkého střeva (lačníku)", "přímo do Langerhansových ostrůvků", "do vzestupného tračníku tlustého střeva", "do sestupné části dvanáctníku (duodena)"], ans: 3 },
+    { id: 53, cat: "Člověk", sub: "Pohybová soustava", q: "Stah kosterního svalového vlákna (zasouvání aktinových a myozinových filament) je bezprostředně spuštěn uvolněním iontů:", opts: ["Mg²⁺ ze sarkoplazmatického retikula", "Na⁺ z buněčného jádra", "Ca²⁺ ze sarkoplazmatického retikula", "K⁺ z mitochondrií"], ans: 2 },
+    { id: 54, cat: "Člověk", sub: "Trávicí soustava a metabolismus", q: "Úplný dočasný (mléčný) chrup dítěte obsahuje celkem:", opts: ["24 zubů", "18 zubů", "22 zubů", "20 zubů"], ans: 3 },
+    { id: 57, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Okysličená krev z plicního oběhu přitéká čtyřmi plicními žilami do:", opts: ["pravé srdeční komory", "pravé srdeční síně", "levé srdeční komory", "levé srdeční síně"], ans: 3 },
+    { id: 62, cat: "Člověk", sub: "Nervová soustava", q: "Pocit žízně a regulace osmotického tlaku tělesných tekutin (včetně tvorby antidiuretického hormonu) jsou řízeny centry v:", opts: ["hypotalamu (mezimozku)", "prodloužené míše", "týlním laloku mozkové kůry", "mozečku"], ans: 0 },
+
+    // ZVÍŘATA
+    { id: 10, cat: "Zvířata", sub: "Bezobratlí", q: "Trávicí žláza hepatopankreas (slinivkojaterní žláza), která spojuje funkci jater a slinivky, je typická například pro:", opts: ["ptáky", "měkkýše a korýše", "vačnatce", "kroužkovce"], ans: 1 },
+    { id: 18, cat: "Zvířata", sub: "Bezobratlí", q: "Kulovité patologické útvary na listech dubu zvané duběnky vznikají jako reakce pletiv na kladení vajíček a vývoj larev:", opts: ["parazitických hub", "půdních bakterií", "blanokřídlého hmyzu (žlabatek)", "roztočů"], ans: 2 },
+    { id: 19, cat: "Zvířata", sub: "Obratlovci", q: "Výrazné zvrásnění (gyrifikace) šedé kůry koncového mozku, které zvětšuje její povrch, se v živočišné říši objevuje:", opts: ["u všech skupin ptáků", "u všech zástupců savců včetně hlodavců", "pouze u vývojově pokročilejších savců (např. kytovců, šelem, primátů)", "výhradně u člověka a lidoopů"], ans: 2 },
+    { id: 22, cat: "Zvířata", sub: "Obratlovci", q: "Počet sluchových kůstek (kladívko, kovadlinka, třmínek) ve středním uchu savců je:", opts: ["4", "1", "2", "3"], ans: 3 },
+    { id: 23, cat: "Zvířata", sub: "Obratlovci", q: "Zralé červené krvinky (erytrocyty) savců se od erytrocytů ostatních obratlovců liší tím, že:", opts: ["mají jádra piškotovitě zaškrcená", "jsou bezjaderné (jádro během zrání zaniká)", "mají velká kulatá jádra", "mají jádra rozdělená do několika laloků"], ans: 1 },
+    { id: 26, cat: "Zvířata", sub: "Obratlovci", q: "Mezi zárodečné obaly blanatých obratlovců (plazů, ptáků a savců), který uzavírá plodovou vodu, patří:", opts: ["mezoderm", "amnion", "entoderm", "ektoderm"], ans: 1 },
+    { id: 29, cat: "Zvířata", sub: "Obratlovci", q: "Do řádu bezocasých obojživelníků (Anura), jejichž dospělci nemají ocas a mají zadní končetiny přizpůsobené ke skákání, patří:", opts: ["úhoři", "žáby", "mloci a čolci", "chameleoni"], ans: 1 },
+    { id: 33, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Bičíkovce Trypanosoma spavičná (původce africké spavé nemoci) přenáší na člověka:", opts: ["bodalka tse-tse", "komár rodu Anopheles", "veš šatní", "blecha morová"], ans: 0 },
+    { id: 35, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Parazitický prvok měňavka úplavičná (Entamoeba histolytica) vyvolává u člověka:", opts: ["hnisavý zánět mozkových blan", "chronický zánět močového měchýře", "atypický zápal plic", "těžké střevní onemocnění (amébovou úplavici)"], ans: 3 },
+    { id: 37, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Škrkavka dětská (Ascaris lumbricoides), jejíž tělo má na průřezu kruhový tvar a pseudocoelní tělní dutinu, patří mezi:", opts: ["tasemnice", "žebernatky", "motolice", "hlístice"], ans: 3 },
+    { id: 44, cat: "Zvířata", sub: "Obratlovci", q: "Mezi paryby (Chondrichthyes), které mají chrupavčitou kostru a nemají plynový měchýř, patří:", opts: ["žralok a rejnok", "úhoř říční", "jeseter malý", "kapr obecný"], ans: 0 },
+    { id: 45, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Přichycovací hlavičku (skolex) vybavenou přísavkami a věncem háčků nacházíme u dospělců:", opts: ["škrkavky dětské", "tasemnice dlouhočlenné", "motolice jaterní", "ploštěnky potoční"], ans: 1 },
+    { id: 50, cat: "Zvířata", sub: "Obratlovci", q: "Mezi typické tažné (stěhovavé) ptáky, kteří na zimu odlétají do tropické Afriky, patří:", opts: ["dlask tlustozobý", "sýkora koňadra", "koroptev polní", "rorýs obecný"], ans: 3 },
+    { id: 60, cat: "Zvířata", sub: "Bezobratlí", q: "Sladkovodní láčkovec nezmar hnědý, u něhož se nevyskytuje stadium medúzy, patří do třídy:", opts: ["korálnatců", "žebernatek", "medúzovců", "polypovców"], ans: 3 },
+    { id: 61, cat: "Zvířata", sub: "Obratlovci", q: "Slizniční klky a mikroklky tenkého střeva, které mnohonásobně zvětšují resorpční plochu pro vstřebávání živin, jsou typické pro:", opts: ["členovce", "měkkýše", "obratlovce", "ploštěnce"], ans: 2 },
+    { id: 64, cat: "Zvířata", sub: "Bezobratlí", q: "Rozdělení článkovaného těla na tři základní oddíly – hlavu, hruď a zadeček – je charakteristické pro:", opts: ["hmyz", "ostnokožce", "kroužkovce", "měkkýše"], ans: 0 },
+    { id: 65, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Obligátní parazité získávají organické látky a energii:", opts: ["chemosyntézou z anorganických sloučenin", "na úkor jiných živých organismů (hostitelů)", "rozkladem odumřelé organické hmoty (saprofyticky)", "vlastní fotosyntézou"], ans: 1 },
+    { id: 68, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Výtrusovci z řádu krvinkovek (Haemosporida, rod Plasmodium) jsou původci:", opts: ["malárie", "klíšťové encefalitidy", "infekční hepatitidy", "bacilární úplavice"], ans: 0 },
+
+    // ROSTLINY A EKOLOGIE
+    { id: 5, cat: "Rostliny a ekologie", sub: "Krytosemenné rostliny", q: "Suchým nepukavým plodem jasanu ztepilého, vybaveným blanitým křidélkem pro šíření větrem, je:", opts: ["peckovice", "nažka", "tobolka", "malvice"], ans: 1 },
+    { id: 25, cat: "Rostliny a ekologie", sub: "Vodní režim a výživa rostlin", q: "Osmotický tlak uvnitř rostlinné buňky je dán především:", opts: ["mechanickou pevností celulózní buněčné stěny", "koncentrací osmoticky aktivních látek rozpuštěných v buněčné šťávě vakuol", "aktivním kořenovým vztlakem", "počtem chloroplastů v asimilačním pletivu"], ans: 1 },
+    { id: 30, cat: "Rostliny a ekologie", sub: "Vodní režim a výživa rostlin", q: "Primární světelná fáze fotosyntézy (fotolýza vody a syntéza ATP) probíhá na membránách:", opts: ["hladkého endoplazmatického retikula", "cytoplazmatické membrány", "tylakoidů chloroplastů", "vnitřní mitochondriální membrány"], ans: 2 },
+    { id: 31, cat: "Rostliny a ekologie", sub: "Růst a vývoj rostlin", q: "Dělivý (meristematický) růst rostlinných orgánů je založen na:", opts: ["osmotickém zvětšování objemu vakuol", "meiotickém dělení buněk ve výtrusnicích", "mitotickém dělení buněk vrcholových a postranních meristémů", "ukládání ligninu do buněčných stěn"], ans: 2 },
+    { id: 47, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Podvojné organismy vzniklé trvalým symbiotickým soužitím hub se zelenými řasami nebo sinicemi jsou:", opts: ["lišejníky", "kapradiny", "mechorosty", "rašeliníky"], ans: 0 },
+    { id: 55, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Mezi spájivé houby (Zygomycetes), jejichž mycelium není přehrádkované a při pohlavním rozmnožování tvoří zygosporu, patří:", opts: ["čirůvka fialová", "plíseň hlavičková (Mucor mucedo)", "paličkovice nachová", "kvasinka vinná"], ans: 1 },
+    { id: 59, cat: "Rostliny a ekologie", sub: "Ekologie", q: "Přechodná hraniční zóna mezi dvěma sousedními společenstvy či ekosystémy (např. okraj lesa a louky), vyznačující se vyšší druhovou rozmanitostí, se nazývá:", opts: ["litoriál", "ekoton", "exkláva", "ekologická nika"], ans: 1 },
+    { id: 67, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Holubinka trávozelená (Russula aeruginea), rostoucí v listnatých i jehličnatých lesích:", opts: ["patří mezi prudce jedovaté houby obsahující faloidin", "obsahuje v klobouku symbiotické zelené řasy", "provádí fotosyntézu pomocí chlorofylu", "patří mezi jedlé stopkovýtrusné houby s lupenatým rouškem"], ans: 3 },
+
+    // ==========================================
+    // 71 - 265 (Zbytek otázek zachován pro úplnost)
+    // ==========================================
+    { id: 71, cat: "Buňka", sub: "Vlastnosti života a biologie", q: "Biologický obor zabývající se mikroskopickou stavbou jednotlivých živočišných a lidských tkání se nazývá:", opts: ["histologie", "cytologie", "anatomie", "fyziologie"], ans: 0 },
+    { id: 72, cat: "Buňka", sub: "Vlastnosti života a biologie", q: "Pojem fylogeneze označuje:", opts: ["historický (evoluční) vývoj celé skupiny organismů", "individuální vývoj jedince od oplození až po smrt", "soubor všech enzymatických reakcí v buňce", "schopnost organismu udržovat stálé vnitřní prostředí"], ans: 0 },
+    { id: 73, cat: "Buňka", sub: "Molekulární biologie", q: "Stavební funkci v buněčných stěnách hub i ve vnější kostře členovců plní dusíkatý polysacharid:", opts: ["chitin", "celulóza", "glykogen", "škrob"], ans: 0 },
+    { id: 74, cat: "Buňka", sub: "Molekulární biologie", q: "Polopropustnou (semipermeabilní) biomembránou procházejí ionty solí a větší polární molekuly:", opts: ["prostřednictvím specifických transportních bílkovin", "pouze pasivním rozpuštěním ve vrstvě fosfolipidů", "přímým difúzí bez účasti membránových struktur", "prostřednictvím glykogenu na vnějším povrchu"], ans: 0 },
+    { id: 75, cat: "Buňka", sub: "Vlastnosti života a biologie", q: "Který z následujících oborů patří mezi aplikované (užité) biologické vědy?", opts: ["parazitologie", "mykologie", "ichtyologie", "entomologie"], ans: 0 },
+    { id: 76, cat: "Buňka", sub: "Molekulární biologie", q: "Základní řetězec molekuly DNA je tvořen kovalentním střídáním:", opts: ["deoxyribózy a zbytků kyseliny fosforečné", "dusíkatých bází a aminokyselin", "mastných kyselin a glycerolu", "peptidických vazbách a fosfolipidů"], ans: 0 },
+    { id: 77, cat: "Buňka", sub: "Stavba buňky", q: "Syntéza rRNA a kompletace podjednotek nových ribozomů v eukaryotické buňce probíhá v:", opts: ["jadérku (nucleolus)", "Golgiho komplexu", "hladkém endoplazmatickém retikulu", "mitochondriální matrix"], ans: 0 },
+    { id: 78, cat: "Buňka", sub: "Stavba buňky", q: "Posttranslační úpravu bílkovin, jejich třídění do sekrečních váčků a transport ven z buňky zajišťuje:", opts: ["Golgiho komplex", "cytoskelet", "jaderná membrána", "leukoplast"], ans: 0 },
+    { id: 79, cat: "Buňka", sub: "Buněčný transport a metabolismus", q: "Při aerobním buněčném dýchání dochází v mitochondriích k oxidaci organických látek za vzniku makroergní sloučeniny:", opts: ["ATP", "RNA", "NADP", "DNA"], ans: 0 },
+    { id: 80, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Červené, fialové až modré zbarvení květů a plodů (např. borůvek či červeného zelí) způsobují ve vodě rozpustná barviva:", opts: ["antokyany obsažené v buněčné šťávě vakuol", "karotenoidy uložené v chromoplastech", "chlorofyly vázané na membrány tylakoidů", "krystaly šťavelanu vápenatého"], ans: 0 },
+    { id: 81, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Oranžová a červená barviva karotenoidy (např. v kořeni mrkve nebo plodech rajčat) jsou na rozdíl od antokyanů rozpustná pouze v:", opts: ["tucích a nepolárních organických rozpouštědlech", "silně kyselých vodných roztocích", "destilované vodě za varu", "izotonickém roztoku chloridu sodného"], ans: 0 },
+    { id: 82, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Bezbarvé plastidy sloužící v nezelených zásobních orgánech rostlin (např. v hlízách) k ukládání škrobu se nazývají:", opts: ["leukoplasty", "chromoplasty", "chloroplasty", "lyzozomy"], ans: 0 },
+    { id: 83, cat: "Buňka", sub: "Buněčný transport a metabolismus", q: "Pokud lidské červené krvinky umístíme do silně hypotonického prostředí (např. destilované vody), nasají vodu a prasknou. Tento jev nazýváme:", opts: ["plazmoptýza (osmotická hemolýza)", "plazmolýza", "plazmorhýza", "fagocytóza"], ans: 0 },
+    { id: 84, cat: "Buňka", sub: "Buněčný transport a metabolismus", q: "Ztráta vody, svraštění živočišné buňky a zvlnění jejího povrchu v hypertonickém prostředí se odborně nazývá:", opts: ["plazmorhýza", "plazmolýza", "plazmoptýza", "cytokinéze"], ans: 0 },
+    { id: 85, cat: "Rostliny a ekologie", sub: "Vodní režim a výživa rostlin", q: "Při umístění rostlinné buňky do hypertonického prostředí se protoplast vlivem ztráty vody odtrhne od pevné buněčné stěny. Tento jev je:", opts: ["plazmolýza", "plazmoptýza", "plazmorhýza", "turgor"], ans: 0 },
+    { id: 86, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Fyziologický roztok, který je osmoticky vyrovnaný (izotonický) s vnitřním prostředím lidského těla a používá se k infuzím, tvoří:", opts: ["0,9% vodný roztok NaCl", "5% vodný roztok NaCl", "0,9% vodný roztok glukózy", "čistá redestilovaná voda"], ans: 0 },
+    { id: 87, cat: "Buňka", sub: "Buněčný transport a metabolismus", q: "Konzervace potravin silným nasolením nebo proslazením (vytvořením hypertonického prostředí) chrání potravinu před kažením tím, že:", opts: ["odčerpá vodu z buněk mikroorganismů a zastaví jejich metabolismus i množení", "okamžitě rozpustí peptidoglykanovou stěnu všech bakterií", "sníží pH prostředí pod hodnotu 1,5", "denaturuje virové nukleové kyseliny"], ans: 0 },
+    { id: 88, cat: "Buňka", sub: "Buněčné dělení a rozmnožování", q: "Zúžené místo chromozomu, v němž jsou obě sesterské chromatidy spojeny a kam se upínají vlákna dělicího vřeténka, je:", opts: ["centromera", "centriola", "jadérko", "telomera"], ans: 0 },
+    { id: 89, cat: "Buňka", sub: "Buněčné dělení a rozmnožování", q: "K rozdělení sesterských chromatid v místě centromery a jejich putování k opačným pólům buňky dochází během mitotické:", opts: ["anafáze", "profáze", "interfáze", "telofáze"], ans: 0 },
+    { id: 90, cat: "Buňka", sub: "Buněčné dělení a rozmnožování", q: "Spiralizace (kondenzace) chromozomů, rozpuštění jadérka a rozpad jaderného obalu jsou charakteristickými znaky:", opts: ["profáze", "metafáze", "anafáze", "telofáze"], ans: 0 },
+    { id: 91, cat: "Buňka", sub: "Buněčné dělení a rozmnožování", q: "Výsledkem meiotického (redukčního) dělení jedné diploidní mateřské buňky (2n) jsou:", opts: ["čtyři geneticky odlišné haploidní dceřiné buňky (n)", "dvě geneticky shodné diploidní dceřiné buňky (2n)", "dvě haploidní dceřiné buňky (n)", "čtyři diploidní dceřiné buňky (2n)"], ans: 0 },
+    { id: 92, cat: "Buňka", sub: "Buněčné dělení a rozmnožování", q: "Hlavní genetickou výhodou diploidní sady chromozomů (2n) v tělních buňkách oproti jediné molekule DNA u prokaryot je skutečnost, že:", opts: ["při recesivní mutaci jednoho genu zůstává zachována funkční alela na homologním chromozomu", "diploidní buňky se mohou dělit mnohonásobně rychleji než bakterie", "umožňuje přímý přenos získaných vlastností do pohlavních buněk", "zabraňuje osmotickému prasknutí buňky v hypotonickém prostředí"], ans: 0 },
+    { id: 93, cat: "Buňka", sub: "Stavba buňky", q: "Jednobuněční bičíkatí eukaryotní organismy typu krásnoočka, kombinující znaky rostlin a živočichů, se v moderních systémech řadí do říše:", opts: ["Protista (prvoci a jednobuněčné řasy)", "Prokaryota", "Fungi", "Monera"], ans: 0 },
+    { id: 94, cat: "Buňka", sub: "Buněčný transport a metabolismus", q: "Organismy, které využívají kyslík, ale při jeho nedostatku dokážou dlouhodobě získávat energii anaerobně (např. kvasinky či střevní parazité), jsou:", opts: ["fakultativně anaerobní", "obligátně aerobní", "fotoautotrofní", "chemoautotrofní"], ans: 0 },
+    { id: 95, cat: "Buňka", sub: "Buněčné dělení a rozmnožování", q: "Hlavní evoluční nevýhodou výhradně nepohlavního rozmnožování (např. pučením či vegetativním dělením) je:", opts: ["genetická uniformita potomků a nižší schopnost adaptace na měnící se prostředí", "nutnost vyhledání sexuálního partnera a pomalý nárůst populace", "vznik haploidních jedinců neschopných dalšího dělení", "vysoká energetická náročnost tvorby pohlavních buněk"], ans: 0 },
+    { id: 96, cat: "Zvířata", sub: "Bezobratlí", q: "Mezi bezobratlé živočichy, kteří jsou hermafrodity (jeden jedinec produkuje samčí i samičí gamety), patří například:", opts: ["žížala obecná, hlemýžď zahradní a tasemnice", "pavouci, včely a obojživelníci", "škrkavka dětská, rak říční a žralok", "saranče, chroust a želva"], ans: 0 },
+    { id: 97, cat: "Buňka", sub: "Buněčné dělení a rozmnožování", q: "Pohlavní buňky tvarově i velikostně rozlišené na menší pohyblivé samčí gamety a větší nepohyblivé samičí gamety se nazývají:", opts: ["anizogamety (heterogamety)", "izogamety", "spory", "zygoty"], ans: 0 },
+    { id: 98, cat: "Buňka", sub: "Viry a bakterie", q: "Viry se řadí mezi nebuněčné organismy (pomezí živé a neživé přírody), protože na rozdíl od buněčných organismů:", opts: ["nemají buněčnou stavbu, proteosyntetický aparát ani vlastní metabolismus", "neobsahují žádné nukleové kyseliny ani bílkoviny", "jsou tvořeny výhradně polysacharidy a anorganickými krystaly", "dokážou se samostatně množit v neživém živném roztoku"], ans: 0 },
+    { id: 99, cat: "Buňka", sub: "Viry a bakterie", q: "Lipoproteinový membránový obal, který kryje kapsid některých virionů (např. viru chřipky nebo HIV), pochází:", opts: ["z cytoplazmatické membrány hostitelské buňky při pučení virionu", "z peptidoglykanové stěny napadených bakterií", "z vlastní syntézy v ribozomech virionu", "z krystalické mřížky bílkovinného kapsidu"], ans: 0 },
+    { id: 100, cat: "Člověk", sub: "Trávicí soustava a metabolismus", q: "Žloutenka (ikterus) provázející virovou hepatitidu je způsobena hromaděním bilirubinu v krvi a tkáních, protože poškozená jaterní tkáň nedokáže zpracovávat:", opts: ["žlučové barvivo vznikající rozpadem hemoglobinu z červených krvinek", "karotenoidy přijaté v rostlinné potravě", "přebytečný glykogen uvolňovaný ze svalů", "bílkovinné kapsidy rozpadlých virionů"], ans: 0 },
+    { id: 101, cat: "Buňka", sub: "Viry a bakterie", q: "Proč jsou běžná antibakteriální antibiotika (např. peniciliny či makrolidy) neúčinná při léčbě chřipky?", opts: ["Viry nemají buněčnou stěnu ani vlastní ribozomy, na které tato antibiotika cílí.", "Viry dokážou molekuly antibiotik okamžitě rozložit svými trávicími enzymy.", "Antibiotika působí pouze v kyselém prostředí žaludku, kam viry nepronikají.", "Virový obal je tvořen celulózou nepropustnou pro léčiva."], ans: 0 },
+    { id: 102, cat: "Člověk", sub: "Nervová soustava", q: "Která z následujících virových onemocnění napadají primárně centrální nervovou soustavu člověka?", opts: ["vzteklina a klíšťová encefalitida", "příušnice a zarděnky", "plané neštovice a hepatitida A", "spalničky a rýma"], ans: 0 },
+    { id: 103, cat: "Buňka", sub: "Viry a bakterie", q: "Malé kruhové molekuly DNA v bakteriální buňce, které nesou doplňkovou genetickou informaci (např. geny rezistence k antibiotikům) a lze je přenášet konjugací, jsou:", opts: ["plazmidy", "nukleoidy", "fimbrie", "ribozomy"], ans: 0 },
+    { id: 104, cat: "Buňka", sub: "Viry a bakterie", q: "Vysoce odolná klidová stadia některých grampozitivních bakterií (např. rodu Clostridium či Bacillus) umožňující přežití extrémních teplot a vyschnutí se nazývají:", opts: ["endospory", "cysty", "plazmidy", "koky"], ans: 0 },
+    { id: 105, cat: "Buňka", sub: "Viry a bakterie", q: "Který z uvedených bakteriálních dějů vyžaduje ke svému průběhu přítomnost vzdušného kyslíku (aerobní podmínky)?", opts: ["octové kvašení (oxidace etanolu na kyselinu octovou)", "mléčné kvašení (přeměna laktózy na kyselinu mléčnou)", "máselné kvašení (přeměna cukrů na kyselinu máselnou)", "anaerobní rozklad celulózy v bachoru přežvýkavců"], ans: 0 },
+    { id: 106, cat: "Buňka", sub: "Viry a bakterie", q: "Hlízkové (nitrogenní) bakterie rodu Rhizobium žijící v symbióze na kořenech bobovitých rostlin jsou pro koloběh látek klíčové, protože:", opts: ["fixují vzdušný dusík (N₂) a přeměňují ho na amonné ionty využitelné rostlinami", "rozkládají celulózu dřeva na oxid uhličitý a vodu", "produkují antibiotika chránící kořeny před plísněmi", "uvolňují do půdy plynný kyslík potřebný pro dýchání kořenů"], ans: 0 },
+    { id: 107, cat: "Buňka", sub: "Viry a bakterie", q: "Přemnožení sinic („vodní květ“) v eutrofizovaných vodách ohrožuje vodní živočichy především tím, že:", opts: ["po odumření se sinice rozkládají a spotřebují rozpuštěný kyslík ve vodě, což vede k úhynu ryb", "sinice spotřebují veškerý oxid uhličitý a zastaví fotosyntézu ponořených rostlin", "sinice mění sladkou vodu na silně hypertonický solný roztok", "sinice parazitují přímo v žábrách sladkovodních ryb"], ans: 0 },
+    { id: 108, cat: "Člověk", sub: "Trávicí soustava a metabolismus", q: "Symbiotické bakterie střevního mikrobiomu v lidském tlustém střevě jsou pro hostitele prospěšné mimo jiné tím, že:", opts: ["syntetizují některé vitaminy (např. vitamin K a B₁₂) a brání přemnožení patogenů", "produkují kyselinu chlorovodíkovou potřebnou k trávení bílkovin", "štěpí škrob na jednoduché cukry pomocí enzymu ptyalinu", "vychytávají z krve nadbytečnou glukózu a mění ji na glykogen"], ans: 0 },
+    { id: 109, cat: "Člověk", sub: "Trávicí soustava a metabolismus", q: "Zubní kaz vzniká v důsledku činnosti bakterií zubního plaku, které zkvašují jednoduché cukry na:", opts: ["organické kyseliny (zejména kyselinu mléčnou), jež odvápňují a narušují zubní sklovinu", "zásadité látky rozpouštějící kolagenní vlákna zuboviny", "plynný metan vytvářející tlak uvnitř dřeňové dutiny", "nerozpustný škrob ucpávající zubní kanálky"], ans: 0 },
+    { id: 110, cat: "Buňka", sub: "Viry a bakterie", q: "Která z následujících skupin obsahuje výhradně onemocnění bakteriálního původu?", opts: ["angína, tuberkulóza, lymeská borelióza a tetanus", "spalničky, tetanus, cholera a klíšťová encefalitida", "tuberkulóza, AIDS, syfilis a dětská obrna", "borelióza, plané neštovice, mor a spála"], ans: 0 },
+    { id: 111, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Které rostlinné pletivo je tvořeno buňkami s výrazně a rovnoměrně ztloustlou buněčnou stěnou bez mezibuněčných prostor, jejichž živý obsah po dozrání zpravidla odumírá?", opts: ["sklerenchym", "kolenchym", "parenchym", "palisádový mezofyl"], ans: 0 },
+    { id: 112, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Živé zpevňovací pletivo s nerovnoměrně ztloustlými buněčnými stěnami (např. v rozích nebo na protilehlých stěnách), které vyztužuje rostoucí stonky a řapíky bylin, je:", opts: ["kolenchym", "sklerenchym", "aerenchym", "felogen"], ans: 0 },
+    { id: 113, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Druhotné tloustnutí stonků a kořenů dvouděložných rostlin a jehličnanů zajišťují druhotné meristémy, konkrétně:", opts: ["kambium a felogen", "vrcholové meristémy a rhizodermis", "epidermis a endodermis", "sklerenchym a kolenchym"], ans: 0 },
+    { id: 114, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Pokožka kořene (rhizodermis) se od pokožky nadzemních částí rostliny (epidermis) funkčně i anatomicky liší tím, že:", opts: ["nemá kutikulu a vytváří kořenové vlásky zvětšující resorpční povrch", "je kryta silnou voskovou kutikulou proti ztrátám vody", "obsahuje velké množství průduchů pro příjem oxidu uhličitého", "je tvořena odumřelými korkovými buňkami s lenticelami"], ans: 0 },
+    { id: 115, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Výměnu dýchacích plynů pro živé vnitřní vrstvy dřevnatých stonků, které jsou již kryté nepropustnou korkovou vrstvou, zajišťují:", opts: ["čočinky (lenticely)", "vodní skuliny (hydatody)", "kořenové vlásky", "žahavé trichomy"], ans: 0 },
+    { id: 116, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Které tvrzení přesně vystihuje stavbu a funkci lýkové části (floemu) cévních svazků?", opts: ["Je tvořena živými sítkovicemi a vede organické látky z místa vzniku do místa spotřeby.", "Je tvořena mrtvými cévami a vede vodu s minerálními solemi z kořenů do listů.", "Vyskytuje se výhradně u dřevin a chybí u bylin.", "Je tvořena mrtvými sklerenchymatickými vlákny bez přepážek."], ans: 0 },
+    { id: 117, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Paprsčité (radiální) cévní svazky, v nichž se v kruhu pravidelně střídá dřevní a lýková část, jsou anatomicky typické pro:", opts: ["kořeny cévnatých rostlin", "stonky jednoděložných bylin", "listové čepele dvouděložných rostlin", "stonky jehličnanů"], ans: 0 },
+    { id: 118, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Provzdušňovací pletivo s velkými mezibuněčnými prostorami vyplněnými vzduchem, které bahenním a vodním rostlinám přivádí kyslík do ponořených částí, se nazývá:", opts: ["aerenchym", "sklerenchym", "kolenchym", "kambium"], ans: 0 },
+    { id: 119, cat: "Rostliny a ekologie", sub: "Vegetativní orgány rostlin", q: "Vrcholový dělivý meristém kořenové špičky je při prorůstání půdou mechanicky chráněn:", opts: ["kořenovou čepičkou (kalyptrou)", "silnou voskovou kutikulou", "korkovou vrstvou (borkou)", "palisádovým parenchymem"], ans: 0 },
+    { id: 120, cat: "Rostliny a ekologie", sub: "Vegetativní orgány rostlin", q: "Která z uvedených zásobních přeměn rostlinných orgánů vzniká ztloustnutím postranních kořenů (např. u jiřiny)?", opts: ["kořenové hlízy", "oddenkové hlízy (např. lilek brambor)", "stonkové hlízy (např. brukev kedluben)", "suknice cibule"], ans: 0 },
+    { id: 121, cat: "Rostliny a ekologie", sub: "Vegetativní orgány rostlin", q: "Článkovaný dutý stonek zpevněný kolénky, z nichž vyrůstají listy (typický pro lipnicovité rostliny – trávy), se nazývá:", opts: ["stéblo", "stvol", "lodyha", "oddenek"], ans: 0 },
+    { id: 122, cat: "Rostliny a ekologie", sub: "Vegetativní orgány rostlin", q: "Z jakého vegetativního orgánu vznikají jedlé hlízy lilku bramboru?", opts: ["přeměnou podzemního stonku (oddenkové hlízy)", "přeměnou hlavního kůlového kořene", "zdužnatěním spodních šupinovitých listů", "přeměnou postranních svazčitých kořenů"], ans: 0 },
+    { id: 123, cat: "Rostliny a ekologie", sub: "Vegetativní orgány rostlin", q: "Uvnitř listové čepele většiny dvouděložných rostlin je asimilační mezofyl rozlišen na dvě vrstvy, z nichž horní vrstvu těsně pod pokožkou tvoří:", opts: ["palisádový parenchym s hustě uspořádanými chloroplasty", "houbový parenchym s rozsáhlými mezibuněčnými prostorami", "sklerenchymatická pochva cévních svazků", "korkové pletivo vzniklé činností felogenu"], ans: 0 },
+    { id: 124, cat: "Rostliny a ekologie", sub: "Vegetativní orgány rostlin", q: "Zdužnatělé zásobní suknice cibule kuchyňské jsou z morfologického hlediska přeměněnými:", opts: ["listy vyrůstajícími ze zkráceného stonku (podpučí)", "postranními kořeny", "podzemními oddenky", "květními obaly"], ans: 0 },
+    { id: 125, cat: "Rostliny a ekologie", sub: "Vodní režim a výživa rostlin", q: "Vytlačování přebytečné vody v podobě kapek přes vodní skuliny (hydatody) na okrajích listů při vysoké vzdušné vlhkosti a nasycení pletiv vodou se nazývá:", opts: ["gutace", "kutikulární transpirace", "plazmolýza", "kořenový vztlak"], ans: 0 },
+    { id: 126, cat: "Rostliny a ekologie", sub: "Vodní režim a výživa rostlin", q: "Proč rostlina v období velkého sucha vadne, přestože uzavřela všechny své průduchy?", opts: ["Voda se i nadále nekontrolovaně odpařuje přes kutikulu (kutikulární transpirace).", "Uzavřením průduchů se zastaví příjem vody kořenovými vlásky.", "V cévách dřeva dojde k úplnému rozkladu molekul vody na plyny.", "Kořeny začnou aktivně vylučovat vodu zpět do vyschlé půdy."], ans: 0 },
+    { id: 127, cat: "Rostliny a ekologie", sub: "Vodní režim a výživa rostlin", q: "Proč je současná koncentrace oxidu uhličitého v atmosféře (přibližně 0,04 %) pro mnohé rostliny limitujícím faktorem fotosyntézy?", opts: ["Maximální rychlosti dosahuje fotosyntéza až při koncentracích CO₂ nad 0,1 %.", "Vyšší koncentrace CO₂ v atmosféře by okamžitě uzavřela průduchy.", "Chlorofyl a dokáže vázat CO₂ pouze při koncentraci nad 5 %.", "Oxid uhličitý je v atmosféře vázán v nerozpustných solích."], ans: 0 },
+    { id: 128, cat: "Rostliny a ekologie", sub: "Vodní režim a výživa rostlin", q: "Které části viditelného světelného spektra jsou chlorofyly nejúčinněji absorbovány a využívány pro průběh fotosyntézy?", opts: ["modrofialová a červená oblast spektra", "zelená a žlutá oblast spektra", "výhradně infračervené záření nad 750 nm", "výhradně ultrafialové záření pod 380 nm"], ans: 0 },
+    { id: 129, cat: "Rostliny a ekologie", sub: "Vodní režim a výživa rostlin", q: "Jmelí bílé (Viscum album) má zelené listy a provádí fotosyntézu, ale svými přísavkami (haustorii) proniká do xylemu hostitelské dřeviny, odkud čerpá vodu a minerální látky. Tento způsob výživy se označuje jako:", opts: ["poloparazitismus (hemiparazitismus)", "holoparazitismus (úplný parazitismus)", "saprofytismus", "komensalismus"], ans: 0 },
+    { id: 130, cat: "Rostliny a ekologie", sub: "Vodní režim a výživa rostlin", q: "Masožravé rostliny (např. rosnatka, mucholapka, láčkovka) rostou zpravidla na rašeliništích a v půdách chudých na minerální živiny. Lapáním a enzymatickým trávením drobného hmyzu získávají především:", opts: ["dusíkaté látky potřebné k syntéze bílkovin a nukleových kyselin", "hlavní zdroj uhlíku místo atmosférického oxidu uhličitého", "molekuly ATP jako přímý zdroj energie místo fotosyntézy", "vodu nezbytnou k udržení buněčného turgoru"], ans: 0 },
+    { id: 131, cat: "Rostliny a ekologie", sub: "Růst a vývoj rostlin", q: "Skupina rostlinných hormonů (fytohormonů), které jsou vylučovány zejména vrcholovými meristémy, podporují prodlužovací růst stonku a v praxi se využívají ke stimulaci zakořeňování řízků, jsou:", opts: ["auxiny", "kyselina abscisová", "ethen (etylen)", "herbicidy"], ans: 0 },
+    { id: 132, cat: "Rostliny a ekologie", sub: "Růst a vývoj rostlin", q: "Plynný fytohormon, který v rostlinách urychluje zrání plodů a podílí se na opadávání listů a květních obalů, je:", opts: ["ethen (etylen)", "auxin", "cytokinin", "giberelin"], ans: 0 },
+    { id: 133, cat: "Rostliny a ekologie", sub: "Růst a vývoj rostlin", q: "Období fyziologického vegetačního klidu (např. u semen nebo pupenů dřevin během zimy), během něhož jsou utlumeny růstové procesy, se odborně nazývá:", opts: ["dormance", "gutace", "etiolizace", "heterofylie"], ans: 0 },
+    { id: 134, cat: "Rostliny a ekologie", sub: "Růst a vývoj rostlin", q: "Znečištění půdy nadměrným solením (např. v okolí zimních komunikací) poškozuje dřeviny a byliny především tím, že:", opts: ["vytvoří v půdě hypertonické prostředí a znemožní kořenům osmotický příjem vody", "rozpustí celulózní buněčné stěny kořenové čepičky", "způsobí okamžitou mutaci chlorofylu a v listech", "zvýší pH půdy natolik, že dojde k rozkladu xylemu"], ans: 0 },
+    { id: 135, cat: "Rostliny a ekologie", sub: "Řasy", q: "Kterou kombinaci fotosyntetických barviv obsahují zelené řasy a z nich odvozené vyšší rostliny?", opts: ["chlorofyl a + chlorofyl b + karotenoidy", "chlorofyl a + chlorofyl d + fykoerytrin", "chlorofyl a + chlorofyl c + fukoxantin", "pouze bakteriochlorofyl a fykocyanin"], ans: 0 },
+    { id: 136, cat: "Rostliny a ekologie", sub: "Řasy", q: "Červené řasy neboli ruduchy (Rhodophyta) dokážou díky pomocným barvivům (fykoerytrinu a fykocyaninu) fotosyntetizovat i ve větších mořských hloubkách. Dalším jejich typickým znakem je, že:", opts: ["v celém svém životním cyklu nikdy nevytvářejí bičíkatá stadia", "mají schránky vyztužené oxidem křemičitým (SiO₂)", "tvoří výhradně jednobuněčné bičíkaté stélky", "žijí pouze ve sladkovodních tůních a rašeliništích"], ans: 0 },
+    { id: 137, cat: "Rostliny a ekologie", sub: "Řasy", q: "Jednobuněčné řasy ze třídy rozsivek (Bacillariophyceae), tvořící významnou složku mořského i sladkovodního fytoplanktonu, mají charakteristickou dvoudílnou schránku vyztuženou:", opts: ["oxidem křemičitým (SiO₂)", "chitinem", "celulózou a ligninem", "rohovinou (keratinem)"], ans: 0 },
+    { id: 138, cat: "Rostliny a ekologie", sub: "Řasy", q: "Krásnoočka (Euglenophyta) nemají pevnou buněčnou stěnu, pohybují se pomocí bičíku řízeného světločivnou skvrnou (stigmatem) a za nedostatku světla dokážou přejít na heterotrofní výživu. V přírodě slouží jako bioindikátory:", opts: ["vod silně znečištěných a přesycených organickými látkami", "nejčistších horských pramenů a ledovcových jezer", "silně kyselých rašelinišť chudých na dusík", "mořských hlubin bez přístupu světla"], ans: 0 },
+    { id: 139, cat: "Rostliny a ekologie", sub: "Řasy", q: "Která třída zelených řas, vyznačující se pletivnou stélkou vyztuženou uhličitanem vápenatým (CaCO₃), představuje vývojově nejbližší příbuzné suchozemských vyšších rostlin?", opts: ["parožnatky (Charophyceae)", "zelenivky (Chlorophyceae)", "rozsivky (Bacillariophyceae)", "chaluhy (Phaeophyceae)"], ans: 0 },
+    { id: 140, cat: "Rostliny a ekologie", sub: "Mechorosty a kapraďorosty", q: "Společným znakem rodozměny všech vyšších rostlin (od mechorostů až po krytosemenné) je skutečnost, že:", opts: ["gametofyt je haploidní (n), zatímco sporofyt je diploidní (2n) a ve výtrusnicích probíhá meióza", "gametofyt je diploidní (2n) a pohlavní buňky vznikají meiózou", "sporofyt je haploidní (n) a výtrusy vznikají mitotickým dělením", "obě generace jsou po celý život diploidní (2n)"], ans: 0 },
+    { id: 141, cat: "Rostliny a ekologie", sub: "Mechorosty a kapraďorosty", q: "Mechorosty (Bryophyta) se od všech ostatních žijících skupin vyšších rostlin zásadně liší tím, že:", opts: ["v jejich životním cyklu převládá zelený gametofyt nad nezeleným sporofytem", "mají plně vyvinuté cévní svazky tvořené cévami a sítkovicemi", "vytvářejí semena uzavřená v dřevnatých šišticích", "jejich sporofyt tvoří mohutný podzemní oddenek"], ans: 0 },
+    { id: 142, cat: "Rostliny a ekologie", sub: "Mechorosty a kapraďorosty", q: "Z haploidního výtrusu mechu vyklíčí v půdě nejprve jednoduchý vláknitý útvar připomínající zelenou řasu, z něhož teprve vyrůstá vlastní lodyžka s lístky. Tento útvar se nazývá:", opts: ["prvoklíček (protonema)", "prokel (prothallium)", "štět s tobolkou", "rhizoid"], ans: 0 },
+    { id: 143, cat: "Rostliny a ekologie", sub: "Mechorosty a kapraďorosty", q: "Rašeliník (Sphagnum) dokáže zadržet obrovské množství vody (až dvacetinásobek své hmotnosti), protože jeho lístky obsahují:", opts: ["velké prázdné mrtvé buňky (hyalocyty) s otvory ve stěnách", "mohutné vakuoly vyplněné slizem", "hustou síť dřevních cév a cévic", "rozsáhlé podzemní hlízy"], ans: 0 },
+    { id: 144, cat: "Rostliny a ekologie", sub: "Mechorosty a kapraďorosty", q: "Zelený, samostatně žijící srdčitý gametofyt kapradin, nesoucí na spodní straně pelatky a zárodečníky, se nazývá:", opts: ["prokel (prothallium)", "prvoklíček", "výtrusnicový klas", "ostěra"], ans: 0 },
+    { id: 145, cat: "Rostliny a ekologie", sub: "Mechorosty a kapraďorosty", q: "Přeslička rolní (Equisetum arvense) vytváří během roku dva typy lodyh, z nichž nezelená jarní lodyha slouží k:", opts: ["nesení koncového výtrusnicového klasu a tvorbě výtrusů", "intenzivní fotosyntéze a ukládání škrobu do oddenku", "vegetativnímu šíření pomocí nadzemních šlahounů", "zachycování vzdušné vlhkosti pomocí kořenových vlásků"], ans: 0 },
+    { id: 146, cat: "Rostliny a ekologie", sub: "Mechorosty a kapraďorosty", q: "Která vývojově významná adaptace se objevuje u některých kapraďorostů (např. vodních kapradin a vranečků) a stala se základem rozmnožování semenných rostlin?", opts: ["různovýtrusnost (tvorba drobných samčích a velkých samičích výtrusů)", "ztráta chlorofylu a přechod na saprofytický způsob života", "redukce sporofytu na pouhý štět s tobolkou", "vznik dvojitého oplození v semeníku"], ans: 0 },
+    { id: 147, cat: "Rostliny a ekologie", sub: "Nahosemenné rostliny", q: "Proč se jehličnany, jinany a cykasy označují jako rostliny nahosemenné?", opts: ["Jejich vajíčka (a později semena) leží volně na plodolistech a nejsou uzavřena v semeníku ani v plodu.", "Jejich semena postrádají osemení a klíčí okamžitě po oplození na mateřské rostlině.", "Nemají vyvinuté cévní svazky ani kořenový systém.", "Nevytvářejí pylová zrna a k oplození potřebují vodní prostředí."], ans: 0 },
+    { id: 148, cat: "Rostliny a ekologie", sub: "Nahosemenné rostliny", q: "Pylová zrna jehličnanů (např. borovice či smrku) jsou přizpůsobena k opylení větrem tím, že jsou vybavena:", opts: ["dvěma dutými vzdušnými vaky", "lepkavým povrchem a ostny", "pohyblivými bičíky pro pohyb v rose", "dužnatým červeným míškem"], ans: 0 },
+    { id: 149, cat: "Rostliny a ekologie", sub: "Nahosemenné rostliny", q: "Který z našich původních jehličnanů má jehlice opadavé (vyrůstající ve svazečcích na zkrácených větévkách – brachyblastech)?", opts: ["modřín opadavý", "tis červený", "jedle bělokorá", "jalovec obecný"], ans: 0 },
+    { id: 150, cat: "Rostliny a ekologie", sub: "Nahosemenné rostliny", q: "Tis červený (Taxus baccata) je dvoudomý jehličnan, u něhož je celá rostlina prudce jedovatá (obsahuje alkaloid taxin) s výjimkou:", opts: ["červeného dužnatého míšku obklopujícího semeno", "mladých jarních výhonků na vrcholu větví", "kůry a dřeva starších kmenů", "samčích šištic produkujících pyl"], ans: 0 },
+    { id: 151, cat: "Rostliny a ekologie", sub: "Nahosemenné rostliny", q: "Jinan dvoulaločný (Ginkgo biloba), považovaný za „živoucí fosilii“, se od jehličnanů na první pohled odlišuje:", opts: ["plochými opadavými listy s typickou vějířovitou žilnatinou", "tvorbou pravých plodů typu peckovice", "jednodomostí a opylením pomocí hmyzu", "bylinným vzrůstem bez druhotného tloustnutí stonku"], ans: 0 },
+    { id: 152, cat: "Rostliny a ekologie", sub: "Krytosemenné rostliny", q: "Z které části květu krytosemenných rostlin se po oplození vyvíjí vlastní semeno a z které oplodí?", opts: ["semeno vzniká z vajíčka, zatímco oplodí vzniká přeměnou stěny semeníku", "semeno vzniká z prašníku a oplodí z korunních lístků", "semeno vzniká z čnělky a oplodí z kalichu", "semeno vzniká z květního lůžka a oplodí z endospermu"], ans: 0 },
+    { id: 153, cat: "Rostliny a ekologie", sub: "Krytosemenné rostliny", q: "Který soubor znaků jednoznačně charakterizuje jednoděložné krytosemenné rostliny (např. trávy, cibuloviny, orchideje)?", opts: ["svazčité kořeny, roztroušené cévní svazky bez kambia, souběžná žilnatina listů a trojčetné květy", "hlavní a vedlejší kořeny, cévní svazky v kruhu s kambiem, zpeřená žilnatina a pětičetné květy", "absenci cévních svazků, lupenitá stélka a rozmnožování výtrusy", "dřevnatý kmen s letokruhy, jehlicovité listy a nahá semena v šišticích"], ans: 0 },
+    { id: 154, cat: "Rostliny a ekologie", sub: "Krytosemenné rostliny", q: "Který typ suchého pukavého plodu (typický pro brukvovité rostliny, např. řepku olejku) vzniká ze dvou plodolistů, puká dvěma chlopněmi od stopky a uprostřed zůstává blanitá přepážka nesoucí semena?", opts: ["šešule (případně krátká šešulka)", "lusk", "měchýřek", "tobolka"], ans: 0 },
+    { id: 155, cat: "Rostliny a ekologie", sub: "Krytosemenné rostliny", q: "Z botanického hlediska jsou konzumní části okurky, rajčete, pomeranče i borůvky řazeny mezi dužnaté plody typu:", opts: ["bobule", "peckovice", "malvice", "nažka"], ans: 0 },
+    { id: 156, cat: "Rostliny a ekologie", sub: "Krytosemenné rostliny", q: "Šípek růže šípkové a plod jahodníku patří mezi nepravé plody (souplodí), protože jejich dužnatou jedlou část tvoří:", opts: ["zdužnatělé květní lůžko (češule), na němž nebo uvnitř něhož jsou uloženy drobné nažky", "zdužnatělé korunní lístky obalující jediný semeník", "srůst několika bobulí z celého květenství", "zdužnatělé osemení jediné peckovice"], ans: 0 },
+    { id: 157, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Z hlediska buněčné stavby a metabolismus mají pravé houby (Eumycota) společné znaky se živočichy. Které z následujících znaků to jsou?", opts: ["heterotrofní způsob výživy a zásobní látka glykogen (nikoliv škrob)", "přítomnost chloroplastů s chlorofylem a + b a celulózní buněčná stěna", "schopnost autotrofní chemosyntézy a absence buněčného jádra", "tvorba cévních svazků a kořenového systému"], ans: 0 },
+    { id: 158, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Oddělení řasovek neboli oomycet (Oomycota, např. plíseň bramborová či vřetenatka révová) se od pravých hub liší především tím, že jejich buněčná stěna je tvořena:", opts: ["celulózou (nikoliv chitinem) a mají pohyblivé bičíkaté výtrusy", "peptidoglykanem a neobsahují buněčné jádro", "oxidem křemičitým a uhličitanem vápenatým", "výhradně chitinem a nemají mycelium"], ans: 0 },
+    { id: 159, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Námel (tvrdé černé sklerocium paličkovice nachové v klasech obilnin) a plíseň kropidlák (Aspergillus) jsou pro člověka i hospodářská zvířata nebezpečné, protože produkují:", opts: ["prudce jedovaté, halucinogenní nebo karcinogenní mykotoxiny (např. aflatoxiny)", "bakteriální exotoxiny vyvolávající tetanus", "nadměrné množství kyseliny mléčné způsobující acidózu", "radioaktivní izotopy těžkých kovů"], ans: 0 },
+    { id: 160, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Kvasinky (např. Saccharomyces cerevisiae) dokážou v anaerobních podmínkách získávat energii rozkladem glukózy při alkoholovém kvašení, jehož produkty jsou:", opts: ["etanol a oxid uhličitý (CO₂)", "kyselina mléčná a plynný vodík", "kyselina octová a voda", "metan a amoniak"], ans: 0 },
+    { id: 161, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Při pohlavním rozmnožování vřeckovýtrusých hub (Ascomycetes) vzniká ve výtrusorodé vrstvě (roušku) vřecko (askus), v němž se po meióze a následné mitóze vytvoří standardně:", opts: ["8 haploidních výtrusů (askospor)", "4 diploidní zygospory", "2 pohyblivé bičíkaté zoospory", "16 dvoujaderných bazidiospor"], ans: 0 },
+    { id: 162, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "V čem spočívá vzájemně prospěšný význam ektomykorhizy (např. mezi hřibem smrkovým a kořeny smrku)?", opts: ["Houba zvětšuje resorpční povrch pro příjem vody a minerálů a od stromu získává organické asimiláty.", "Houba dodává stromu glukózu z vlastní fotosyntézy a strom chrání houbu před vyschnutím.", "Houba fixuje vzdušný dusík v kořenových hlízkách a strom jí poskytuje kyslík.", "Houba rozkládá odumřelé dřevo kmene a strom využívá vzniklý humus."], ans: 0 },
+    { id: 163, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Jakou roli hraje houbové vlákno (mykobiont) a jakou řasa či sinice (fotobiont) ve stélce lišejníku?", opts: ["Houba zadržuje vodu s minerály a chrání řasu, zatímco řasa či sinice dodává houbě produkty fotosyntézy.", "Řasa zadržuje vodu ve své buněčné stěně a houba provádí fotosyntézu.", "Oba organismy žijí saprofyticky a rozkládají podkladovou horninu na glukózu.", "Houba parazituje na kořenech vyšších rostlin a řasa slouží pouze k nepohlavnímu šíření."], ans: 0 },
+    { id: 164, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Specializovaná rozmnožovací tělíska lišejníků, tvořící se na povrchu stélky v podobě drobných klubíček houbových vláken obalujících buňky řasy či sinice, se nazývají:", opts: ["soredie", "konidie", "askospory", "gemy"], ans: 0 },
+    { id: 165, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Většina lišejníků (např. provazovka vousatá) je extrémně citlivá na přítomnost oxidu siřičitého (SO₂) v ovzduší, a proto se v ekologii využívá jako:", opts: ["bioindikátor čistoty ovzduší", "indikátor vápnitých zásaditých půd", "producent průmyslových antibiotik", "biologický ukazatel eutrofizace vod"], ans: 0 },
+    { id: 166, cat: "Rostliny a ekologie", sub: "Rostlinná pletiva", q: "Které pletivo odděluje v otevřených bočních cévních svazcích dvouděložných rostlin dřevní a lýkovou část a svým dělením vytváří druhotné dřevo dovnitř a druhotné lýko vně?", opts: ["kambium", "felogen", "pericykl", "endodermis"], ans: 0 },
+    { id: 167, cat: "Rostliny a ekologie", sub: "Mechorosty a kapraďorosty", q: "Z jakých pravěkých rostlinných skupin vznikla v mladších prvohorách (karbonu) rozsáhlá ložiska černého uhlí?", opts: ["ze stromových plavuní, přesliček a kapradin", "z mořských ruduch a vápenatých rozsivek", "z kvetoucích dvouděložných dřevin a trav", "z mechorostů a prvoklíčků rašeliníků"], ans: 0 },
+    { id: 168, cat: "Rostliny a ekologie", sub: "Krytosemenné rostliny", q: "Který soubor znaků je typický pro květy rostlin opylovaných větrem (anemogamních, např. trav, břízy či lísky)?", opts: ["nenápadné nebo chybějící květní obaly, velké množství lehkého hladkého pylu a rozvětvené blizny", "pestře zbarvená koruna, tvorba sladkého nektaru a lepkavá pylová zrna s ostny", "robustní sytě červené květy bez vůně opylované kolibříky", "pylová zrna s voskovým obalem plovoucí na vodní hladině"], ans: 0 },
+    { id: 169, cat: "Rostliny a ekologie", sub: "Krytosemenné rostliny", q: "Rostliny, u nichž se na jednom jedinci vyskytují výhradně květy samčí (prašníkové) a na druhém jedinci výhradně květy samičí (pestíkové) – např. vrba, chmel či kopřiva – se nazývají:", opts: ["dvoudomé", "jednodomé", "oboupohlavné", "různočnělečné"], ans: 0 },
+    { id: 170, cat: "Rostliny a ekologie", sub: "Houby a lišejníky", q: "Která z následujících skupin hub zahrnuje významné parazitické druhy střídající během svého životního cyklu dva různé rostlinné hostitele (např. obilninu a dřišťál nebo hrušeň a jalovec)?", opts: ["rzi (stopkovýtrusé houby)", "kvasinky (endomycety)", "hlenky (Myxomycota)", "spájivé plísně (Zygomycetes)"], ans: 0 },
+    { id: 171, cat: "Zvířata", sub: "Bezobratlí", q: "Která organela vznikající z Golgiho komplexu se typicky vyskytuje v živočišných buňkách (slouží k vnitrobuněčnému trávení), zatímco buněčnou stěnu a plastidy v nich nikdy nenajdeme?", opts: ["lysozom", "leukoplast", "glyoxysom", "zásobní vakuola"], ans: 0 },
+    { id: 172, cat: "Zvířata", sub: "Bezobratlí", q: "V zoologické fyziologii je nutné přesně odlišovat vylučování (exkreci) od defekace. Co představuje samotné vylučování živočichů?", opts: ["odstraňování odpadních zplodin buněčného metabolismus (např. amoniaku či močoviny) vznikajících v tkáních", "vyprazdňování nestrávených zbytků potravy z trávicí trubice řitním otvorem", "vydechování atmosférického dusíku z dýchacích cest", "vylučování trávicích enzymů slinivkou břišní do střeva"], ans: 0 },
+    { id: 173, cat: "Zvířata", sub: "Bezobratlí", q: "Který z uvedených stavebních polysacharidů se v živočišné říši nikdy nevytváří, zatímco u rostlin tvoří základ buněčných stěn?", opts: ["celulóza", "chitin", "glykogen", "hyaluronan"], ans: 0 },
+    { id: 174, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Zesílená pružná povrchová vrstva cytoplazmatické membrány, která udržuje stálý tvar buňky většiny prvoků, se nazývá:", opts: ["pelikula", "kutikula", "kapsid", "mezoglea"], ans: 0 },
+    { id: 175, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Osmoregulaci a odstraňování přebytečné vody, která neustále proniká do těla sladkovodních prvoků (např. trepky či měňavky) z hypotonického prostředí, zajišťují:", opts: ["stažitelné (pulzující) vakuoly", "potravní vakuoly", "plaménkové buňky", "metanefridie"], ans: 0 },
+    { id: 176, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Koloniální bičíkovci trubénky (Choanoflagellata), jejichž buňky mají kolem bičíku plazmatický límeček k zachytávání potravy, jsou z evolučního hlediska považováni za přímé předchůdce:", opts: ["mnohobuněčných živočichů (zejména houbovců)", "výtrusovců a nálevníků", "mechorostů a kapraďorostů", "členovců a hlavonožců"], ans: 0 },
+    { id: 177, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Pohlavně přenosný parazitický bičíkovec bičenka poševní (Trichomonas vaginalis) vyvolává u žen hnisavé záněty pochvy. Jak probíhá nákaza u mužů?", opts: ["Muži jsou obvykle bezpříznakovými přenašeči parazita.", "U mužů vyvolává těžké záněty jater a sleziny.", "Přenáší se na muže bodnutím komára rodu Anopheles.", "U mužů parazituje výhradně v červených krvinkách."], ans: 0 },
+    { id: 178, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Který parazitický bičíkovec se přisává velkou zdvojenou přísavkou ke sliznici tenkého střeva člověka, kde dráždí epitel a vyvolává úporné průjmy a nevolnosti?", opts: ["lamblie střevní (Giardia intestinalis)", "trypanozoma spavičná", "měňavka zubní", "kožovec rybí"], ans: 0 },
+    { id: 179, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Mořští kořenonožci dírkonošci (Foraminifera) vytvářejí vápenaté schránky z CaCO₃, z jejichž usazenin vznikaly vápence. Naproti tomu mořští mřížovci (Radiolaria) mají ozdobné schránky tvořené:", opts: ["oxidem křemičitým (SiO₂)", "chitinem", "celulózou", "rohovinou"], ans: 0 },
+    { id: 180, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Proč představuje parazitický výtrusovec Toxoplasma gondii (jehož definitvním hostitelem je kočka) vážné zdravotní riziko především pro těhotné ženy?", opts: ["Může prostoupit placentou na plod a způsobit vážné vývojové poškození dítěte.", "Způsobuje u těhotných žen okamžitý rozpad červených krvinek a malárii.", "Vytváří velké mechanické cysty ucpávající dýchací cesty matky.", "Přenáší se na plod při kojení z trávicí traktu matky."], ans: 0 },
+    { id: 181, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Nálevníci (Ciliophora, např. trepka velká) mají jaderný dualismus (dvě odlišná jádra). Jakou funkci plní malé jádro (mikronukleus)?", opts: ["Zajišťuje výměnu a přenos genetické informace při pohlavním procesu (konjugaci).", "Řídí veškerý běžný metabolismus a pohyb brv buňky.", "Vylučuje přebytečnou vodu z hypotonického prostředí.", "Slouží k zachycování bakterií v buněčných ústech."], ans: 0 },
+    { id: 182, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Bachořci jsou symbiotičtí nálevníci žijící v předžaludku (bachoru) přežvýkavců, kteří svému hostiteli pomáhají tím, že:", opts: ["štěpí rostlinnou celulózu na jednodušší využitelné látky", "pohlcují parazitické tasemnice a motolice v žaludku", "produkují kyselinu chlorovodíkovou k trávení bílkovin", "vážou vzdušný dusík na esenciální aminokyseliny"], ans: 0 },
+    { id: 183, cat: "Zvířata", sub: "Bezobratlí", q: "Jaké je správné pořadí raných embryonálních stadií při zárodečném vývoji mnohobuněčných živočichů?", opts: ["zygota → morula → blastula → gastrula", "zygota → gastrula → morula → blastula", "morula → zygota → blastula → gastrula", "blastula → morula → zygota → gastrula"], ans: 0 },
+    { id: 184, cat: "Zvířata", sub: "Bezobratlí", q: "Z kterého zárodečného listu gastruly se během embryonálního vývoje živočichů zakládá pokožka (tělní pokryv) a nervová soustava?", opts: ["z ektodermu", "z entodermu", "z mezoglei", "z coelomu"], ans: 0 },
+    { id: 185, cat: "Zvířata", sub: "Bezobratlí", q: "Který kmen trojvrstevných živočichů má nepravou tělní dutinu zvanou pseudocoel, která vzniká jako volný prostor mezi vrstvou mezodermu pod pokožkou a entodermem trávicí trubice?", opts: ["hlístice (Nematoda)", "ploštěnci (Plathelminthes)", "kroužkovci (Annelida)", "měkkýši (Mollusca)"], ans: 0 },
+    { id: 186, cat: "Zvířata", sub: "Bezobratlí", q: "Pravá druhotná tělní dutina (coelom), která je ze všech stran ohraničena vlastními buňkami mezodermu a vzniká odškrcením váčků z entodermu, se vyskytuje u:", opts: ["měkkýšů, kroužkovců, členovců, ostnokožců a strunatců", "houbovců, žahavců a žebernatek", "výhradně u ploštěnců a hlístic", "pouze u obratlovců s vnitřní kostrou"], ans: 0 },
+    { id: 187, cat: "Zvířata", sub: "Bezobratlí", q: "Které specializované buňky entodermu houbovců (Porifera) svým pohybem bičíku udržují proudění vody tělem a zachytávají mikroskopickou potravu?", opts: ["límečkovité buňky (choanocyty)", "měňavkovité buňky (amebocyty)", "žahavé buňky (knidocyty)", "plaménkové buňky"], ans: 0 },
+    { id: 188, cat: "Zvířata", sub: "Bezobratlí", q: "Sladkovodní houbovci mírného pásu (např. houba říční a rybniční) přežívají nepříznivé zimní období pomocí kulovitých vnitřních pupenů obalených ochrannými jehlicemi, které se nazývají:", opts: ["gemule", "soredie", "cysty", "endospory"], ans: 0 },
+    { id: 189, cat: "Zvířata", sub: "Bezobratlí", q: "Jaký typ nervové soustavy se v živočišné říši poprvé objevuje u kmene žahavců (Cnidaria)?", opts: ["rozptýlená (difúzní) nervová soustava", "uzlinová žebříčkovitá nervová soustava", "provazcovitá nervová soustava", "trubicovitá nervová soustava"], ans: 0 },
+    { id: 190, cat: "Zvířata", sub: "Bezobratlí", q: "Rovnovážný orgán medúz (a mnoha dalších volně pohyblivých živočichů), tvořený dutinkou s hmatovými brvami a vápenatým tělískem reagujícím na gravitaci, je:", opts: ["statocysta", "postranní čára", "osfradium", "čichová jamka"], ans: 0 },
+    { id: 191, cat: "Zvířata", sub: "Bezobratlí", q: "Nepohlavní rozmnožování přisedlého stadia polypa u medúzovců, při němž se z jeho horního konce příčným zaškrcováním oddělují mladé medúzky, se nazývá:", opts: ["strobilace", "konjugace", "partenogeneze", "ekdyse"], ans: 0 },
+    { id: 192, cat: "Zvířata", sub: "Bezobratlí", q: "Mořští žebernatky (Ctenophora) se podobají medúzám žahavců, ale zásadně se od nich liší tím, že:", opts: ["nikdy nemají žahavé buňky, plavou pomocí 4 párů brvitých žeber a nemají stadium polypa", "žijí výhradně ve sladkých vodách a mají tělo vyztužené vápenatými jehlicemi", "jsou trvale přisedlé ke dnu a potravu filtrují límečkovitými buňkami", "mají uzavřenou cévní soustavu a dýchají žábrami"], ans: 0 },
+    { id: 193, cat: "Zvířata", sub: "Bezobratlí", q: "Vylučovací soustavou ploštěnců (Plathelminthes) jsou protonefridie s plaménkovými buňkami. Proč musí volně žijící ploštěnci obývat výhradně vodní nebo velmi vlhké prostředí?", opts: ["Protonefridie nedokážou zpětně vstřebávat vodu z kanálků, takže živočich vylučuje odpad s velkou ztrátou vody.", "Jejich pokožka je kryta silnou kutikulou, která na vzduchu okamžitě praská.", "Dýchají výhradně vnějšími keříčkovitými žábrami, které na vzduchu slepí.", "Jejich svalový vak funguje pouze při vztlaku v hustém vodním prostředí."], ans: 0 },
+    { id: 194, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Jakým způsobem se člověk nebo býložravec nejčastěji nakazí motolicí jaterní (Fasciola hepatica)?", opts: ["spolknutím nepohyblivých cyst usazených na pobřežních rostlinách a stéblech trav", "bodnutím tropické mouchy bodalky tse-tse", "konzumací nedostatečně tepelně upraveného vepřového masa s boubeli", "vdechnutím zralých vajíček rozvířených v prachu"], ans: 0 },
+    { id: 195, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Tropický parazit krevnička močová (Schistosoma haematobium), jehož larvy uvolněné z vodních plžů se aktivně zavrtávají do kůže člověka při koupání, patří mezi:", opts: ["motolice (Trematoda)", "hlístice (Nematoda)", "kroužkovce (Annelida)", "výtrusovce (Apicomplexa)"], ans: 0 },
+    { id: 196, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Který parazitický ploštěnec cizopasí v dospělosti v tenkém střevě člověka, má hlavičku pouze s přísavkami (bez věnce háčků) a jeho mezihostitelem je skot (boubel v hovězím mase)?", opts: ["tasemnice bezbranná (Taenia saginata)", "tasemnice dlouhočlenná (Taenia solium)", "škrkavka dětská (Ascaris lumbricoides)", "svalovec stočený (Trichinella spiralis)"], ans: 0 },
+    { id: 197, cat: "Zvířata", sub: "Bezobratlí", q: "Jaký významný evoluční pokrok v stavbě trávicí soustavy se u trojvrstevných živočichů poprvé objevuje u hlístic (Nematoda) oproti ploštěncům?", opts: ["průchodná trávicí trubice se dvěma otvory (ústním a řitním) umožňující kontinuální příjem potravy", "vznik hepatopankreatu a raduly v ústní dutině", "rozvětvená slepá trávicí dutina s jediným břišním otvorem", "úplná redukce trávicí soustavy a vstřebávání živin pokožkou"], ans: 0 },
+    { id: 198, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Kterým směrem putují larvy škrkavky dětské v lidském těle po vylíhnutí z vajíčka ve střevě, než v tenkém střevě definitivně dospějí?", opts: ["střevo → krevní oběh → játra → plíce → průdušnice a hltan (vykašlání a spolknutí) → tenké střevo", "střevo → mízní cévy → mozkomíšní mok → svalovina končetin", "střevo → ledviny → močový měchýř → močová trubice", "zůstávají po celý vývoj v dutině tlustého střeva a slepého střeva"], ans: 0 },
+    { id: 199, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Který drobný střevní parazitický hlístec (2–10 mm) cizopasí v tlustém střevě a konečníku především u dětí, kde samice v noci kladou vajíčka v okolí řitního otvoru a způsobují úporné svědění?", opts: ["roup dětský (Enterobius vermicularis)", "svalovec stočený (Trichinella spiralis)", "vlasovec mízní (Wuchereria bancrofti)", "háďátko řepné (Heterodera schachtii)"], ans: 0 },
+    { id: 200, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Svalovec stočený (Trichinella spiralis) je pro člověka život ohrožujícím parazitem (úmrtnost až 30 %), protože jeho larvy:", opts: ["vycestují krví ze střeva do příčně pruhovaných svalů (včetně dýchacích), kde se zapouzdří a ničí svalovinu", "ucpávají mízní cévy dolních končetin a vyvolávají tzv. sloní nemoc", "pronikají zrakovým nervem do sítnice a způsobují trvalou slepotu", "rozkládají červené krvinky v játrech a vyvolávají cyklické malarické záchvaty"], ans: 0 },
+    { id: 201, cat: "Zvířata", sub: "Bezobratlí", q: "Základní tělní plán původních měkkýšů (Mollusca) je rozčleněn na tři funkční oddíly:", opts: ["hlavu, svalnatou nohu a útrobní vak krytý pláštěm", "hlavohruď, článkovaný zadeček a křídla", "hlavičku (skolex), krček a ploché články", "ústní terč, ambulakrální panožky a vápenatý krunýř"], ans: 0 },
+    { id: 202, cat: "Zvířata", sub: "Bezobratlí", q: "Z jakých tří vrstev se skládá vápenatá schránka (ulita či lastura) vylučovaná pláštěm měkkýšů (směrem zvenčí dovnitř)?", opts: ["barevná organická vrstva (periostrakum) → vrstva uhličitanu vápenatého (CaCO₃) → vnitřní perleťová vrstva", "chitinová vrstva → vrstva oxidu křemičitého (SiO₂) → vrstva glykogenu", "perleťová vrstva → celulózní vrstva → vnější rohovinová vrstva", "vrstva fosforečnanu vápenatého → svalová vrstva → slizová vrstva"], ans: 0 },
+    { id: 203, cat: "Zvířata", sub: "Bezobratlí", q: "Drsná chitinová jazyková páska v ústní dutině většiny měkkýšů (chybějící u mlžů), která slouží ke strouhání potravy, se nazývá:", opts: ["radula", "chelicera", "pedipalpa", "aristotelova lucerna"], ans: 0 },
+    { id: 204, cat: "Zvířata", sub: "Bezobratlí", q: "Která skupina měkkýšů má zcela zakrnělou hlavu, postrádá radulu a živí se filtrováním mikroskopické potravy z vody proudící přes žábry v plášťové dutině?", opts: ["mlži (Bivalvia)", "hlavonožci (Cephalopoda)", "plicnatí plži (Pulmonata)", "přednožábří plži (Prosobranchia)"], ans: 0 },
+    { id: 205, cat: "Zvířata", sub: "Bezobratlí", q: "Obrvené parazitické larvy sladkovodních mlžů (např. škeble rybničné), které se přichycují na žábry a ploutve ryb, se nazývají:", opts: ["glochidie", "nymfy", "trochofory", "miracidia"], ans: 0 },
+    { id: 206, cat: "Zvířata", sub: "Bezobratlí", q: "Proč jsou komorové oči hlavonožců (např. chobotnice či sepie) v evoluční biologii uváděny jako klasický příklad konvergentní evoluce s očima obratlovců?", opts: ["Vznikly nezávisle na sobě, přesto mají analogickou stavbu (rohovka, duhovka, čočka, sítnice) umožňující ostré obrazové vidění.", "Vznikly u obou skupin přeměnou složených očí členovců.", "Neobsahují sítnici ani zrakový nerv a vnímají pouze intenzitu světla.", "Umožňují vidění pouze pod vodou díky absenci oční čočky."], ans: 0 },
+    { id: 207, cat: "Zvířata", sub: "Bezobratlí", q: "Který recentní hlavonožec má na rozdíl od chobotnic a krakatic zachovanou vnější spirálně stočenou schránku rozdělenou na komůrky vyplněné plynem k nadnášení?", opts: ["loděnka hlubinná (Nautilus)", "sepie obecná", "kalmar obecný", "slávka jedlá"], ans: 0 },
+    { id: 208, cat: "Zvířata", sub: "Bezobratlí", q: "Co znamená pojem homonomní článkování těla, které je typické pro kroužkovce (Annelida)?", opts: ["Tělní články jsou si navenek i vnitřní stavbou (opakováním metanefridií a uzlin) velmi podobné a jsou odděleny přepážkami.", "Články těla splývají do tří odlišných celků – hlavy, hrudi a zadečku.", "Článkování je pouze povrchové a nezasahuje do vnitřních orgánů ani svaloviny.", "Tělo je tvořeno pouze dvouma nesouměrnými články krytými lasturou."], ans: 0 },
+    { id: 209, cat: "Zvířata", sub: "Bezobratlí", q: "Jaký typ cévní soustavy a jaké krevní barvivo se vyskytuje u kroužkovců (např. u žížaly obecné)?", opts: ["uzavřená cévní soustava s krví obsahující rozpuštěný hemoglobin", "otevřená cévní soustava s bezbarvou hemolymfou", "cévní soustava zcela chybí a látky rozvádí ambulakrální soustava", "uzavřená cévní soustava s hemocyaninem pumpovaným ze zadečku do hlavy"], ans: 0 },
+    { id: 210, cat: "Zvířata", sub: "Bezobratlí", q: "Vylučovacími orgány kroužkovců jsou párové obrvené nálevky v každém článku, které nasávají coelomovou tekutinu a ústí kanálkem v článku následujícím. Nazývají se:", opts: ["metanefridie", "protonefridie", "Malpighiho žlázy", "stažitelné vakuoly"], ans: 0 },
+    { id: 211, cat: "Zvířata", sub: "Bezobratlí", q: "Která z následujících skupin kroužkovců má oddělená pohlaví, dýchá žábrami, žije v moři a pohybuje se pomocí nečlánkovaných párových výběžků zvaných parapodia?", opts: ["mnohoštětinatci (Polychaeta)", "máloštětinatci (Oligochaeta)", "pijavice (Hirudinea)", "opaskovci (Clitellata)"], ans: 0 },
+    { id: 212, cat: "Zvířata", sub: "Bezobratlí", q: "Zduřelá část pokožky v přední třetině těla máloštětinatců a pijavic (opaskovců), která při páření vylučuje sliz a vytváří ochranný kokon pro vajíčka, je:", opts: ["opasek (clitellum)", "plášť", "krunýř", "skolex"], ans: 0 },
+    { id: 213, cat: "Zvířata", sub: "Bezobratlí", q: "Proč musí členovci (Arthropoda) během svého růstu opakovaně prodělávat svlékání (ekdysi)?", opts: ["Pevný vnější chitinový krunýř (exoskelet) neumožňuje plynulé zvětšování objemu těla.", "Starý krunýř se po čase rozpustí v kyselé vodě a ztratí ochrannou funkci.", "Při každém svlékání přibývá členovcům nový pár kráčivých končetin.", "Svlékáním se členovci zbavují odpadních látek nahromaděných v pokožce."], ans: 0 },
+    { id: 214, cat: "Zvířata", sub: "Bezobratlí", q: "Vzdušnice (tracheje) hmyzu a stonožkovců představují unikátní dýchací soustavu, pro niž je typické, že:", opts: ["rozvětvené chitinové trubičky přivádějí atmosférický kyslík přímo k jednotlivým tkáním a buňkám bez účasti hemolymfy", "hemolymfa v nich omývá tenké lamely uložené v dutině na břišní straně zadečku", "výměna plynů probíhá přes žábry ukryté pod hlavohrudním štítem", "kyslík je vázán na hemoglobin v bezjaderných krvinkách"], ans: 0 },
+    { id: 215, cat: "Zvířata", sub: "Bezobratlí", q: "V čem spočívá hlavní fyziologická výhoda Malpighiho žláz (vylučovacích trubic pavoukovců, stonožkovců a hmyzu), která jim umožnila úspěšně osídlit i velmi suchá stanoviště?", opts: ["Ústí do střeva, kde se voda z odpadní tekutiny zpětně vstřebává do těla, takže živočich vylučuje téměř suchý odpad.", "Přeměňují toxický amoniak na plynný dusík, který uniká vzdušnicemi.", "Vylučují přebytečnou vodu přímo přes kutikulu na povrch těla.", "Nasávají vodu ze vzdušné vlhkosti a ředí jí hemolymfu."], ans: 0 },
+    { id: 216, cat: "Zvířata", sub: "Bezobratlí", q: "Kterou kombinaci tělních přívěsků má na hlavohrudi zástupce podkmene klepítkatců (Chelicerata, např. pavouk či štír)?", opts: ["1 pár klepítek (chelicer), 1 pár makadel (pedipalp) a 4 páry kráčivých končetin (bez tykadel)", "2 páry tykadel, 1 pár kusadel a 5 párů kráčivých končetin", "1 pár tykadel, 3 páry kráčivých končetin a 2 páry křídel", "1 pár tykadel a mnoho párů článkovaných končetin po celé délce trupu"], ans: 0 },
+    { id: 217, cat: "Zvířata", sub: "Bezobratlí", q: "Jakým způsobem přijímají potravu pavouci (Araneae)?", opts: ["Vstříknou do kořisti trávicí enzymy a rozpuštěný obsah poté nasají (mimotělní trávení).", "Rozmělní kořist tvrdými vápenatými kusadly a polykají pevné kousky potravy.", "Filtrují drobné organické částečky ze vzduchu pomocí snovacích bradavek.", "Strouhají rostlinná pletiva chitinovou radulou v ústním otvoru."], ans: 0 },
+    { id: 218, cat: "Zvířata", sub: "Bezobratlí", q: "Čím se sekáči (Opiliones) anatomicky a fyziologicky odlišují od pravých pavouků (Araneae)?", opts: ["Hlavohruď a článkovaný zadeček tvoří jeden celek a nemají jedové ani snovace žlázy.", "Mají pouze tři páry kráčivých končetin a jeden pár tykadel.", "Dýchají žábrami a žijí výhradně ve sladkých vodách.", "Vylučují odpadní látky pomocí metanefridií ústících na hlavě."], ans: 0 },
+    { id: 219, cat: "Zvířata", sub: "Paraziti a prvoci", q: "Který drobný roztoč (Acari) zavrtává chodbičky v rohové vrstvě lidské pokožky, kde klade vajíčka a způsobuje silně svědivé parazitární onemocnění zvané svrab?", opts: ["zákožka svrabová (Sarcoptes scabiei)", "trudník tukový (Demodex folliculorum)", "čmelík kuří (Dermanyssus gallinae)", "klíště obecné (Ixodes ricinus)"], ans: 0 },
+    { id: 220, cat: "Zvířata", sub: "Bezobratlí", q: "Kterými znaky se podkmen korýšů (Crustacea) jednoznačně odlišuje od ostatních skupin členovců?", opts: ["mají 2 páry tykadel, dýchají žábrami a vylučují metanefridiemi", "mají 1 pár tykadel, dýchají vzdušnicemi a mají 3 páry nohou", "nemají tykadla, dýchají plicními vaky a mají 4 páry nohou", "mají tělo rozdělené na hlavu, hruď a zadeček bez článkovaných končetin"], ans: 0 },
+    { id: 221, cat: "Zvířata", sub: "Bezobratlí", q: "Perloočky (např. hrotnatka) a mšice dokážou během příznivého letního období velmi rychle namnožit svou populaci tak, že se z neoplozených vajíček líhnou přímo nové samičky. Tento způsob rozmnožování se nazývá:", opts: ["partenogeneze", "strobilace", "pučení", "konjugace"], ans: 0 },
+    { id: 222, cat: "Zvířata", sub: "Bezobratlí", q: "Jaký je hlavní anatomický rozdíl mezi dravými stonožkami (Chilopoda) a býložravými či detritofágními mnohonožkami (Diplopoda)?", opts: ["Stonožky mají zploštělé tělo s 1 párem nohou na článek a jedovou žlázou, zatímco mnohonožky mají válcovité tělo se 2 páry nohou na článek.", "Stonožky mají 2 páry tykadel a dýchají žábrami, zatímco mnohonožky mají 4 páry nohou na hlavohrudi.", "Mnohonožky jsou jedovatí predátoři s klepety, zatímco stonožky tvoří hedvábné pavučiny.", "Stonožky procházejí proměnou dokonalou přes stadium kukly, zatímco mnohonožky se nemění."], ans: 0 },
+    { id: 223, cat: "Zvířata", sub: "Bezobratlí", q: "Co tvoří tzv. žilky v blanitých křídlech hmyzu?", opts: ["vyztužené vzdušnice (tracheje) zajišťující pevnost křídla", "uzavřené cévy vedoucí okysličenou krev s hemoglobinem", "vápenaté jehlice vylučované epidermis", "nervová vlákna spojená se složenýma očima"], ans: 0 },
+    { id: 224, cat: "Zvířata", sub: "Bezobratlí", q: "Která z následujících skupin hmyzu prochází proměnou dokonalou (holometabolií – vajíčko → larva → kukla → dospělec)?", opts: ["motýli, brouci, dvoukřídlí (mouchy, komáři) a blanokřídlí (včely, mravenci)", "vážky, švábi, kobylky a ploštice", "vši, mšice, škvoři a jepice", "kudlanky, strašilky, termiti a cvrčci"], ans: 0 },
+    { id: 225, cat: "Zvířata", sub: "Bezobratlí", q: "První pár předních křídel u brouků (Coleoptera), který je plně chitinově zpevněný, neslouží k aktivnímu letu, ale chrání blanitá křídla a zadeček, se nazývá:", opts: ["krovky", "polokrovky", "kyvadélka (haltery)", "brachyblasty"], ans: 0 },
+    { id: 226, cat: "Zvířata", sub: "Bezobratlí", q: "Jaký je zásadní embryonální rozdíl mezi prvoústými (Protostomia) a druhoústými (Deuterostomia, kam patří ostnokožci a strunatci)?", opts: ["U druhoústých nevzniká z původního otvoru gastruly (blastoporu) ústní otvor, ale ústa se prolamují druhotně na opačném konci.", "Druhoústí živočichové zůstávají po celý život ve stadiu dvouvrstevné gastruly bez mezodermu.", "U prvoústých vzniká kostra vždy z mezodermu, zatímco u druhoústých z chitinu.", "Druhoústí nemají vyvinutou trávicí trubici ani tělní dutinu coelom."], ans: 0 },
+    { id: 227, cat: "Zvířata", sub: "Bezobratlí", q: "Jaký typ tělní souměrnosti nacházíme u dospělých ostnokožců (Echinodermata, např. hvězdic a ježovek) a jaký u jejich larev?", opts: ["Dospělci jsou druhotně paprsčitě souměrní (podle čísla 5), zatímco jejich volně plovoucí larvy jsou dvoustranně souměrné.", "Dospělci jsou dvoustranně souměrní, zatímco larvy nemají žádnou tělní souměrnost.", "Larvy i dospělci všech ostnokožců jsou po celý život přísně dvoustranně souměrné.", "Larvy i dospělci nemají vyvinutý mezoderm ani tělní souměrnost."], ans: 0 },
+    { id: 228, cat: "Zvířata", sub: "Bezobratlí", q: "Unikátní soustava vodních cév (trubic naplněných mořskou vodou) u ostnokožců, která ústí na povrch pohyblivými panožkami a zajišťuje pohyb, dýchání, rozvod látek i vylučování, se nazývá:", opts: ["ambulakrální soustava", "gastrovaskulární soustava", "lymfatická soustava", "tracheální soustava"], ans: 0 },
+    { id: 229, cat: "Zvířata", sub: "Bezobratlí", q: "Z které zárodečné vrstvy vzniká vápenatá schránka a ostny ostnokožců (na rozdíl od vnější chitinové či vápenaté schránky prvoústých)?", opts: ["z mezodermální vrstvy pod pokožkou (jedná se tedy o vnitřní kostru)", "vylučováním jednovrstevné ektodermální pokožky na povrch těla", "přeměnou buněk entodermu trávicí trubice", "symbiotickou činností vápenatých řas na povrchu těla"], ans: 0 },
+    { id: 230, cat: "Zvířata", sub: "Bezobratlí", q: "Která třída ostnokožců má protáhlé vakovité tělo s druhotným návratem ke dvoustranné souměrnosti a výrazně redukovanou vápenatou kostru i ostny?", opts: ["sumýši (Holothuroidea)", "ježovky (Echinoidea)", "hvězdice (Asteroidea)", "lilijice (Crinoidea)"], ans: 0 },
+    { id: 231, cat: "Člověk", sub: "Tkáně", q: "Která lidská tkáň má buňky s výběžky a mezibuněčnou hmotou bohatou na kolagenní a elastická vlákna, přičemž vykazuje vynikající regenerační schopnost?", opts: ["vazivo", "chrupavka", "kostní tkáň", "nervová tkáň"], ans: 0 },
+    { id: 232, cat: "Člověk", sub: "Tkáně", q: "Chrupavková tkáň se v lidském těle od vaziva a kosti liší mimo jiné tím, že:", opts: ["zcela postrádá vlastní cévy i nervy a má velmi špatnou regenerační schopnost", "obsahuje rozsáhlé sítě krevních vlásečnic zajišťující rychlý růst", "je tvořena výhradně odumřelými buňkami bez mezibuněčné hmoty", "se nachází na povrchu všech svalů jako ochranná povázka"], ans: 0 },
+    { id: 233, cat: "Člověk", sub: "Opěrná soustava", q: "Růst dlouhé kosti do délky v průběhu dospívání zajišťuje:", opts: ["růstová chrupavka ležící mezi diafýzou a epifýzami", "okostice (periosteum) na povrchu kosti", "kontinuální dělení osteocytů uvnitř kompaktní kosti", "kostní dřeň v centrální dutině"], ans: 0 },
+    { id: 234, cat: "Člověk", sub: "Opěrná soustava", q: "Dvojesovité zakřivení lidské páteře zahrnuje prohnutí směrem dopředu (lordózu) v oblasti:", opts: ["krční a bederní", "hrudní a křížové", "hrudní a krční", "křížové a kostrční"], ans: 0 },
+    { id: 235, cat: "Člověk", sub: "Pohybová soustava", q: "Co je bezprostředním spouštěčem svalové kontrakce na úrovni myofibril po dopadu nervového vzruchu?", opts: ["průnik kationtů vápenatých (Ca²⁺) k myofibrilám, které vyřadí blokující troponin", "okamžité štěpení molekul glukózy bez přístupu kyslíku", "uvolnění kyseliny mléčné do mezibuněčného prostoru", "okamžitý rozpad hemoglobinu na železo a bilirubin"], ans: 0 },
+    { id: 236, cat: "Člověk", sub: "Pohybová soustava", q: "Při intenzivní svalové zátěži za nedostatku kyslíku probíhá v buňkách anaerobní glykolýza (mléčné kvašení), při níž jako odpadní produkt vzniká:", opts: ["kyselina mléčná", "oxid uhelnatý", "močovina", "kyselina močová"], ans: 0 },
+    { id: 237, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Zralé červené krvinky (erytrocyty) člověka jsou bezjaderné buňky, což jim umožňuje:", opts: ["přenášet větší množství hemoglobinu a tím pádem více kyslíku", "dělit se rychlou mitózou přímo v krevním oběhu", "samostatně fagocytovat cizorodé bakterie", "produkovat specifické protilátky proti infekcím"], ans: 0 },
+    { id: 238, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Specifickou imunitu a tvorbu protilátek (imunoglobulinů) zajišťují v lidské krvi:", opts: ["B-lymfocyty", "červené krvinky (erytrocyty)", "krevní destičky (trombocyty)", "neutrofilní granulocyty"], ans: 0 },
+    { id: 239, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Převodní systém srdeční, který zajišťuje autonomní a pravidelný rytmus srdečních stahů, začíná v:", opts: ["síňovém uzlíku", "síňokomorovém uzlíku", "Purkyňových vláknech", "Tawarových raménkách"], ans: 0 },
+    { id: 240, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Vrátnicová žíla (vena portae) přivádí krev obohacenou o vstřebané živiny z trávicí soustavy přímo do:", opts: ["jater", "pravé srdeční síně", "dolní duté žíly", "levé srdeční komory"], ans: 0 },
+    { id: 241, cat: "Člověk", sub: "Dýchací soustava", q: "Co je hlavním fyziologickým podnětem (signálem) pro spuštění nádechu v dýchacím centru prodloužené míchy?", opts: ["zvýšená koncentrace oxidu uhličitého (CO₂) v krvi", "kritický pokles koncentrace kyslíku v krvi", "úplné vyčerpání vitální kapacity plic", "pokles krevního tlaku v aortě"], ans: 0 },
+    { id: 242, cat: "Člověk", sub: "Dýchací soustava", q: "Vzájemná difúze dýchacích plynů (příjem O₂ a výdej CO₂) mezi vdechovaným vzduchem a krví probíhá ve stěnách:", opts: ["plicních sklípků", "průdušnice", "průdušek", "hltanu"], ans: 0 },
+    { id: 243, cat: "Člověk", sub: "Trávicí soustava a metabolismus", q: "Který enzym obsažený v žaludeční šťávě zahajuje štěpení bílkovin a k jehož aktivaci je nezbytně nutné kyselé prostředí vytvořené kyselinou chlorovodíkovou (HCl)?", opts: ["pepsin", "ptyalin", "trypsin", "lipáza"], ans: 0 },
+    { id: 244, cat: "Člověk", sub: "Trávicí soustava a metabolismus", q: "Žluč, která se tvoří v játrech a shromažďuje se ve žlučníku, plní v dvanáctníku klíčovou úlohu při:", opts: ["emulgaci tuků (jejich rozmělnění na drobné kapénky)", "trávení celulózy a tvorbě vitaminu K", "přeměně močoviny na amoniak", "neutralizaci žaludeční kyseliny HCl pepsinem"], ans: 0 },
+    { id: 245, cat: "Člověk", sub: "Vylučovací soustava", q: "Základní stavební a funkční jednotka ledviny, v níž vzniká ultrafiltrací primární moč, se nazývá:", opts: ["nefron", "nefronový glomerulus", "Henleova klička", "sběrací kanálek"], ans: 0 },
+    { id: 246, cat: "Člověk", sub: "Vylučovací soustava", q: "Kolik procent vody z primární moči se za normálních okolností zpětně vstřebá v kanálcích nefronu, než vznikne definitivní moč?", opts: ["přibližně 99 %", "kolem 50 %", "pouze 10 %", "100 % (voda se nevstřebává)"], ans: 0 },
+    { id: 247, cat: "Člověk", sub: "Krycí soustava", q: "Kožní pigment melanin, který chrání živé buňky pokožky před škodlivým UV zářením, se tvoří:", opts: ["ve spodní hranici pokožky (v pigmentových buňkách)", "v potních a mazových žlázách", "v podkožním tukovém vazivu", "v mrtvé rohové vrstvě pokožky"], ans: 0 },
+    { id: 248, cat: "Člověk", sub: "Krycí soustava", q: "Které kožní žlázy ústí nejčastěji do vlasových váčků (cibulek) a vylučují tukovitou hmotu zvláčňující kůži a vlasy?", opts: ["mazové žlázy", "potní žlázy", "pachové žlázy", "mléčné žlázy"], ans: 0 },
+    { id: 249, cat: "Člověk", sub: "Oběhová soustava a krev", q: "Jaký je hlavní rozdíl ve struktuře mezi tepnami a žilami?", opts: ["Tepny mají mnohem tlustší stěny s vrstvou hladké svaloviny, protože vedou krev pod vysokým tlakem ze srdce.", "Žíly mají silnější stěny a vedou krev pod vyšším tlakem než tepny.", "Tepny obsahují kapsičkové chlopně bránící zpětnému toku krve.", "Stěna žil je tvořena výhradně jednovrstevným endotelem bez svaloviny."], ans: 0 },
+    { id: 250, cat: "Člověk", sub: "Pohybová soustava", q: "Osteocyty jsou základní buňky které tkáně, jejíž pevnost je zvýšena anorganickými solemi vápníku a fosforu?", opts: ["kostní tkáně", "chrupavkové tkáně", "vazivové tkáně", "svalové tkáně"], ans: 0 },
+    { id: 251, cat: "Člověk", sub: "Hormonální soustava", q: "Která část hypofýzy (podvěsku mozkového) produkuje růstový hormon (somatotropin, STH)?", opts: ["adenohypofýza (přední lalok)", "neurohypofýza (zadní lalok)", "šišinka (epifýza)", "hypothalamus"], ans: 0 },
+    { id: 252, cat: "Člověk", sub: "Hormonální soustava", q: "Nedostatek inzulínu v důsledku poškození Langerhansových ostrůvků slinivky břišní vede k onemocnění zvanému:", opts: ["diabetes mellitus (cukrovka)", "diabetes insipidus (žíznivka)", "Basedowova choroba", "křivice (rachitis)"], ans: 0 },
+    { id: 253, cat: "Člověk", sub: "Hormonální soustava", q: "Který hormon kůry nadledvinek (mineralokortikoid) zvyšuje zpětné vstřebávání sodíkových iontů v ledvinách?", opts: ["aldosteron", "kortizol", "adrenalin", "insulin"], ans: 0 },
+    { id: 254, cat: "Člověk", sub: "Nervová soustava", q: "Čím je tvořena myelinová pochva nervového vlákna (neuritu) v periferní nervové soustavě?", opts: ["Schwannovými buňkami", "astrosyty", "červenými krvinkami", "osteocyty"], ans: 0 },
+    { id: 255, cat: "Člověk", sub: "Nervová soustava", q: "Která část mozku primárně koordinuje pohyb, zajišťuje rovnováhu a řídí nácvik automatických pohybů?", opts: ["mozeček", "prodloužená mícha", "střední mozek", "mezimozek"], ans: 0 },
+    { id: 256, cat: "Člověk", sub: "Nervová soustava", q: "Jak se nazývá větev vegetativní nervové soustavy, která připravuje organismus na zátěž a působí podobně jako adrenalin?", opts: ["sympatikus", "parasympatikus", "centrální nervstvo", "bloudivý nerv"], ans: 0 },
+    { id: 257, cat: "Člověk", sub: "Smyslové orgány", q: "Fotoreceptory v sítnici oka citlivé na barvy, které ke své funkci vyžadují vyšší intenzitu světla, se nazývají:", opts: ["čípky", "tyčinky", "gangliové buňky", "otolity"], ans: 0 },
+    { id: 258, cat: "Člověk", sub: "Smyslové orgány", q: "V jaké struktuře vnitřního ucha se nachází vlastní sluchové čidlo (Cortiho orgán) s mechanoreceptory?", opts: ["v blanitém hlemýždi", "v polokruhovitých chodbách", "v Eustachově trubici", "v bubínku"], ans: 0 },
+    { id: 259, cat: "Člověk", sub: "Smyslové orgány", q: "Která oční vada se projevuje tím, že se paprsky světla promítají až za sítnicí a koriguje se čočkami s pozitivní optickou mohutností (spojkami)?", opts: ["dalekozrakost (hypermetropie)", "krátkozrakost (myopie)", "astigmatismus", "šedý zákal"], ans: 0 },
+    { id: 260, cat: "Člověk", sub: "Rozmnožovací soustava", q: "Kde v těle ženy dochází za normálních okolností k oplození uvolněného vajíčka?", opts: ["ve vejcovodu", "v děloze", "v pochvě", "na povrchu vaječníku"], ans: 0 },
+    { id: 261, cat: "Člověk", sub: "Rozmnožovací soustava", q: "Který hormon produkovaný žlutým tělískem stimuluje prokrvení a růst děložní sliznice a je nezbytný pro udržení těhotenství?", opts: ["progesteron", "testosteron", "oxytocin", "HCG"], ans: 0 },
+    { id: 262, cat: "Člověk", sub: "Rozmnožovací soustava", q: "Kolik chromozomů obsahuje zralá lidská pohlavní buňka (spermie nebo vajíčko)?", opts: ["haploidní sadu n = 23", "diploidní sadu 2n = 46", "triploidní sadu 69", "23 párů chromozomů"], ans: 0 },
+    { id: 263, cat: "Člověk", sub: "Vývoj jedince", q: "Jak se nazývá orgán zajišťující výměnu látek (kyslíku, živin a zplodin) mezi tělem matky a vyvíjejícím se plodem?", opts: ["placenta", "amnion", "chorion", "pupeční stvol"], ans: 0 },
+    { id: 264, cat: "Člověk", sub: "Vývoj jedince", q: "Jak se nazývá období nitroděložního vývoje od oplození do konce 8. týdne, během něhož se vytvoří základy všech orgánů?", opts: ["embryonální (zárodečné) období", "fetální (plodové) období", "novorozenecké období", "puberta"], ans: 0 },
+    { id: 265, cat: "Člověk", sub: "Vývoj jedince", q: "Jak se nazývá vývojové období člověka od narození do věku 4 týdnů?", opts: ["novorozenec", "kojenec", "batole", "adolescent"], ans: 0 }
+];
+
+let currentMode = 'practice';
+let filteredQuestions = [...questionsDB];
+let currentIndex = 0;
+let currentShuffledOptions = [];
+let answeredCurrent = false;
+let mistakeIds = JSON.parse(localStorage.getItem('uk_bio_mistakes')) || [];
+let bookmarkedIds = JSON.parse(localStorage.getItem('uk_bio_bookmarks')) || [];
+let autoNextEnabled = true;
+let activeSubject = 'biology';
+
+window.onload = () => {
+    // Načtení nastavení z localStorage
+    const savedTheme = localStorage.getItem('uk_bio_theme') || 'light';
+    if (savedTheme === 'dark') {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        document.getElementById('dark-mode-toggle').checked = true;
+    }
+    
+    const savedAutoNext = localStorage.getItem('uk_bio_autonext');
+    if (savedAutoNext !== null) {
+        autoNextEnabled = savedAutoNext === 'true';
+        document.getElementById('auto-next-toggle').checked = autoNextEnabled;
+    }
+
+    setSubjectTheme(activeSubject);
+    updateMistakeCounter();
+    updateDashboardStats();
+    handleCategoryChange();
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        let refreshingForWorkerUpdate = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => {
+            if (refreshingForWorkerUpdate) return;
+            refreshingForWorkerUpdate = true;
+            window.location.reload();
+        });
+        navigator.serviceWorker.register('./service-worker.js', { updateViaCache: 'none' })
+            .then(registration => registration.update())
+            .catch(() => {});
+    }
+};
+
+function switchMode(mode) {
+    // Ošetřovatelství zatím nemá vlastní databázi otázek. Jeho přepnutí
+    // do ostatních studijních režimů proto ponechá uživatele na jeho úvodní
+    // stránce; nastavení ale zůstává dostupné a zachovává růžové téma.
+    if (activeSubject === 'nursing' && mode !== 'settings') {
+        document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+        document.getElementById('nursing-section')?.classList.remove('hidden');
+        ['filter-section', 'quiz-section', 'settings-section', 'overview-section'].forEach(id => {
+            document.getElementById(id)?.classList.add('hidden');
+        });
+        const practiceNav = document.querySelector('.nav-btn[data-mode="practice"]');
+        practiceNav?.classList.add('active');
+        document.getElementById('page-title').textContent = 'Všeobecné ošetřovatelství';
+        document.getElementById('page-subtitle').textContent = 'Samostatná příprava na přijímací zkoušky.';
+        return;
+    }
+
+    currentMode = mode;
+    document.querySelectorAll('.nav-btn').forEach(btn => btn.classList.remove('active'));
+    document.getElementById(`nav-${mode}`).classList.add('active');
+
+    const filterSec = document.getElementById('filter-section');
+    const quizSec = document.getElementById('quiz-section');
+    const settingsSec = document.getElementById('settings-section');
+    const overviewSec = document.getElementById('overview-section');
+    const nursingSec = document.getElementById('nursing-section');
+    const pageTitle = document.getElementById('page-title');
+    const pageSubtitle = document.getElementById('page-subtitle');
+
+    // Skrýt všechny hlavní sekce
+    filterSec.classList.add('hidden');
+    quizSec.classList.add('hidden');
+    settingsSec.classList.add('hidden');
+    overviewSec.classList.add('hidden');
+    nursingSec?.classList.add('hidden');
+
+    document.querySelectorAll('.nav-btn[data-mode]').forEach(btn => btn.classList.remove('active'));
+    const activeNav = document.querySelector(`.nav-btn[data-mode="${mode}"]`);
+    if (activeNav) activeNav.classList.add('active');
+
+    const headings = {
+        practice: ['Procvičování', 'Ověř si, co už umíš.'],
+        mistakes: ['Moje chyby', 'Vrať se k otázkám, které potřebují ještě trochu pozornosti.'],
+        bookmarks: ['Uložené otázky', 'Tvoje osobní sbírka otázek k opakování.'],
+        overview: ['Přehled k učení', 'Všechny otázky přehledně na jednom místě.'],
+        settings: ['Nastavení', 'Uprav si aplikaci podle svého stylu učení.']
+    };
+    pageTitle.textContent = headings[mode][0];
+    pageSubtitle.textContent = headings[mode][1];
+
+    if (mode === 'practice') {
+        filterSec.classList.remove('hidden');
+        quizSec.classList.remove('hidden');
+        applyFilters();
+    } else if (mode === 'mistakes') {
+        quizSec.classList.remove('hidden');
+        loadMistakesMode();
+    } else if (mode === 'bookmarks') {
+        quizSec.classList.remove('hidden');
+        loadBookmarksMode();
+    } else if (mode === 'overview') {
+        filterSec.classList.remove('hidden');
+        overviewSec.classList.remove('hidden');
+        applyFilters();
+    } else if (mode === 'settings') {
+        settingsSec.classList.remove('hidden');
+    }
+}
+
+function setSubjectTheme(subject) {
+    const nursing = subject === 'nursing';
+    const root = document.documentElement;
+    root.setAttribute('data-subject', nursing ? 'nursing' : 'biology');
+    const subjectLabel = document.getElementById('active-subject-label');
+    if (subjectLabel) subjectLabel.textContent = nursing ? 'OŠETŘOVATELSTVÍ' : 'BIOLOGIE';
+    const isDark = root.getAttribute('data-theme') === 'dark';
+    const themeColor = document.querySelector('meta[name="theme-color"]');
+    if (themeColor) themeColor.setAttribute('content', nursing ? (isDark ? '#190f15' : '#fff7fa') : (isDark ? '#0e1711' : '#f2f6ef'));
+}
+
+function openSubject(subject) {
+    const nursing = subject === 'nursing';
+    activeSubject = subject;
+    setSubjectTheme(subject);
+    document.getElementById('subject-biology').classList.toggle('active', !nursing);
+    document.getElementById('subject-nursing').classList.toggle('active', nursing);
+    if (nursing) {
+        document.getElementById('subject-nursing').setAttribute('aria-current', 'page');
+        document.getElementById('subject-biology').removeAttribute('aria-current');
+        ['filter-section','quiz-section','settings-section','overview-section'].forEach(id => document.getElementById(id).classList.add('hidden'));
+        document.getElementById('nursing-section').classList.remove('hidden');
+        document.querySelectorAll('.nav-btn[data-mode]').forEach(btn => btn.classList.remove('active'));
+        document.getElementById('page-title').textContent = 'Všeobecné ošetřovatelství';
+        document.getElementById('page-subtitle').textContent = 'Samostatná příprava na přijímací zkoušky.';
+    } else {
+        document.getElementById('subject-biology').setAttribute('aria-current', 'page');
+        document.getElementById('subject-nursing').removeAttribute('aria-current');
+        switchMode('practice');
+    }
+}
+
+function shuffleArray(items) {
+    const shuffled = [...items];
+    for (let i = shuffled.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [shuffled[i], shuffled[j]] = [shuffled[j], shuffled[i]];
+    }
+    return shuffled;
+}
+
+function handleCategoryChange() {
+    const selectedCat = document.getElementById('category-select').value;
+    const subSelect = document.getElementById('subcategory-select');
+    const previousSub = subSelect.value;
+
+    subSelect.innerHTML = '<option value="all">Všechny podkategorie</option>';
+    
+    const subs = new Set();
+    questionsDB.forEach(q => {
+        if (selectedCat === 'all' || q.cat === selectedCat) {
+            subs.add(q.sub);
+        }
+    });
+
+    subs.forEach(sub => {
+        const opt = document.createElement('option');
+        opt.value = sub;
+        opt.textContent = sub;
+        subSelect.appendChild(opt);
+    });
+
+    if (subs.has(previousSub)) {
+        subSelect.value = previousSub;
+    } else {
+        subSelect.value = 'all';
+    }
+
+    applyFilters();
+}
+
+function applyFilters() {
+    const cat = document.getElementById('category-select').value;
+    const sub = document.getElementById('subcategory-select').value;
+    const searchTerm = (document.getElementById('question-search')?.value || '').trim().toLocaleLowerCase('cs');
+
+    filteredQuestions = questionsDB.filter(q => {
+        const matchCat = (cat === 'all' || q.cat === cat);
+        const matchSub = (sub === 'all' || q.sub === sub);
+        const searchable = `${q.q} ${q.sub} ${q.cat} ${q.opts.join(' ')}`.toLocaleLowerCase('cs');
+        const matchSearch = !searchTerm || searchable.includes(searchTerm);
+        return matchCat && matchSub && matchSearch;
+    });
+
+    filteredQuestions = shuffleArray(filteredQuestions);
+
+    if (currentMode === 'practice') {
+        currentIndex = 0;
+        renderQuizQuestion();
+    } else if (currentMode === 'overview') {
+        renderOverview();
+    }
+}
+
+function loadMistakesMode() {
+    filteredQuestions = shuffleArray(questionsDB.filter(q => mistakeIds.includes(q.id))); 
+    currentIndex = 0;
+    renderQuizQuestion();
+}
+
+function loadBookmarksMode() {
+    filteredQuestions = shuffleArray(questionsDB.filter(q => bookmarkedIds.includes(q.id))); 
+    currentIndex = 0;
+    renderQuizQuestion();
+}
+
+function toggleBookmark() {
+    const q = filteredQuestions[currentIndex];
+    if (!q) return;
+    if (bookmarkedIds.includes(q.id)) {
+        bookmarkedIds = bookmarkedIds.filter(id => id !== q.id);
+    } else {
+        bookmarkedIds.push(q.id);
+    }
+    localStorage.setItem('uk_bio_bookmarks', JSON.stringify(bookmarkedIds));
+    updateDashboardStats();
+    updateBookmarkButton();
+}
+
+function updateBookmarkButton() {
+    const q = filteredQuestions[currentIndex];
+    const btn = document.getElementById('bookmark-btn');
+    if (!btn || !q) return;
+    const saved = bookmarkedIds.includes(q.id);
+    btn.classList.toggle('is-saved', saved);
+    btn.setAttribute('aria-pressed', String(saved));
+    btn.innerHTML = saved ? '★ <span>Uloženo</span>' : '☆ <span>Uložit otázku</span>';
+}
+
+function updateDashboardStats() {
+    const total = questionsDB.length;
+    const totalEl = document.getElementById('stat-total');
+    const mistakesEl = document.getElementById('stat-mistakes');
+    const savedEl = document.getElementById('stat-saved');
+    if (totalEl) totalEl.textContent = total;
+    if (mistakesEl) mistakesEl.textContent = mistakeIds.length;
+    if (savedEl) savedEl.textContent = bookmarkedIds.length;
+}
+
+function renderQuizQuestion() {
+    const emptyMsg = document.getElementById('empty-msg');
+    const quizCard = document.getElementById('quiz-card');
+
+    if (filteredQuestions.length === 0) {
+        emptyMsg.classList.remove('hidden');
+        quizCard.classList.add('hidden');
+        if (currentMode === 'mistakes') {
+            document.getElementById('empty-desc').textContent = "Nemáš uloženy žádné chyby! Skvělá práce.";
+        } else if (currentMode === 'bookmarks') {
+            document.getElementById('empty-desc').textContent = "Zatím nemáš uložené žádné otázky. Ulož si je hvězdičkou při procvičování.";
+        } else {
+            document.getElementById('empty-desc').textContent = "V této kategorii nejsou žádné otázky. Zkus změnit filtr nebo hledaný výraz.";
+        }
+        return;
+    }
+
+    emptyMsg.classList.add('hidden');
+    quizCard.classList.remove('hidden');
+    answeredCurrent = false;
+
+    if (currentIndex >= filteredQuestions.length) {
+        currentIndex = 0;
+    }
+
+    const qObj = filteredQuestions[currentIndex];
+    
+    document.getElementById('q-badge').textContent = `${qObj.cat} / ${qObj.sub} (č. ${qObj.id})`;
+    document.getElementById('q-progress').textContent = `${currentIndex + 1} / ${filteredQuestions.length}`;
+    document.getElementById('q-text').textContent = qObj.q;
+    const progressBar = document.getElementById('quiz-progress-fill');
+    if (progressBar) progressBar.style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+    updateBookmarkButton();
+    
+    const feedback = document.getElementById('feedback-box');
+    feedback.classList.add('hidden');
+    feedback.className = 'feedback hidden';
+
+    let optionsWithFlag = qObj.opts.map((text, index) => ({
+        text: text,
+        isCorrect: index === qObj.ans
+    }));
+
+    for (let i = optionsWithFlag.length - 1; i > 0; i--) {
+        const j = Math.floor(Math.random() * (i + 1));
+        [optionsWithFlag[i], optionsWithFlag[j]] = [optionsWithFlag[j], optionsWithFlag[i]];
+    }
+    currentShuffledOptions = optionsWithFlag;
+
+    const container = document.getElementById('options-container');
+    container.innerHTML = '';
+    const letters = ['A', 'B', 'C', 'D'];
+
+    currentShuffledOptions.forEach((opt, idx) => {
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'option-btn';
+        btn.innerHTML = `<span class="opt-letter">${letters[idx]}</span> <span class="opt-text">${opt.text}</span>`;
+        btn.onclick = () => checkAnswer(idx);
+        container.appendChild(btn);
+    });
+
+    document.getElementById('prev-btn').disabled = currentIndex === 0;
+    document.getElementById('next-btn').disabled = currentIndex === filteredQuestions.length - 1 && currentMode !== 'smart-active';
+    if (currentMode === 'smart-active' && currentIndex === filteredQuestions.length - 1) document.getElementById('next-btn').textContent = 'Dokončit opakování';
+}
+
+function buildShortExplanation(qObj) {
+    const correct = qObj.opts[qObj.ans];
+    const topic = qObj.sub || qObj.cat;
+    const q = qObj.q.toLocaleLowerCase('cs');
+    let context = `V učebních podkladech k okruhu „${topic}“ je důležité propojit pojem s jeho funkcí nebo stavbou.`;
+    const rules = [
+        [/mitóz|meióz|chromozom|chromatid|centromer|rýhování|zyg ot|zygota/, 'Při buněčném dělení a vývoji je rozhodující počet chromozomových sad a průběh rozdělení genetické informace.'],
+        [/srdc|krev|tep|ží|žil|cé|erytro|leukocyt|hemoglobin|krevní oběh/, 'Krev a krevní oběh zajišťují transport látek, obranu organismu a udržování stálého vnitřního prostředí.'],
+        [/dých|plíc|žáb|průduš|sklípk|vzdušnic|kyslík|oxid uhličit/, 'Dýchací orgány zvětšují plochu pro výměnu plynů; kyslík přechází do těla a oxid uhličitý z těla ven.'],
+        [/ledvin|nefron|moč|vyluč|močovin|protonefrid|metanefrid/, 'Vylučovací soustava odstraňuje odpadní látky a podílí se na regulaci množství vody a solí.'],
+        [/nerv|neuron|synaps|vzruch|mozek|mícha|smysl|oko|ucho|čich|chuť/, 'Nervová a smyslová soustava přijímá podněty, vede vzruchy a zajišťuje rychlé řízení reakcí organismu.'],
+        [/hormon|hypofý|štítn|nadledv|inzul|testosteron|progesteron/, 'Hormony jsou regulační látky, které se krví dostávají k cílovým buňkám a ovlivňují jejich činnost.'],
+        [/kost|kostra|kloub|sval|aktin|myozin|šlacha|chrupav/, 'Opěrná a pohybová soustava poskytuje tělu oporu, chrání orgány a umožňuje pohyb souhrou kostí, kloubů a svalů.'],
+        [/rostlin|pletiv|kořen|stonek|list|květ|plod|semeno|fotosynt|chloroplast|řas|mechorost|kapraď|nahosemenn|krytosemenn/, 'Rostlinné orgány a pletiva jsou přizpůsobeny příjmu vody a živin, fotosyntéze, růstu a rozmnožování.'],
+        [/hou|lišej|chitin|spora|mycel|podhoub/, 'Houby získávají živiny heterotrofně; jejich tělo často tvoří podhoubí a rozmnožují se mimo jiné výtrusy.'],
+        [/prvok|bičí|nálev|panož|brv|parazit|hostitel|tasem|motolic|škrkav/, 'U prvoků a parazitických živočichů je podstatné propojit způsob výživy, pohybu a rozmnožování s jejich životním prostředím.'],
+        [/členov|hmyz|korýš|pavou|chitin|svlék/, 'Členovci mají článkované tělo a končetiny; chitinová vnější kostra chrání tělo a při růstu se svléká.'],
+        [/měkkýš|plž|mlž|hlavonož|radul|lastur|ulita/, 'Měkkýši mají měkké tělo, často chráněné schránkou vytvářenou pláštěm; jejich tělo obvykle zahrnuje nohu a útrobní vak.'],
+        [/pták|peř|křídl|letk|rýdovac/, 'Ptáci jsou přizpůsobeni letu lehkou kostrou, přeměněnými předními končetinami a peřím.'],
+        [/savec|mléč|srst|chlup|placent|mládě/, 'Savci se vyznačují srstí, stálou tělesnou teplotou a výživou mláďat mateřským mlékem.'],
+        [/obojž|plaz|ryb|paryb|mihul|žabern|šupin|plout/, 'Jednotlivé skupiny obratlovců se odlišují zejména pokryvem těla, způsobem dýchání, stavbou oběhu a rozmnožováním.'],
+        [/tkáň|epitel|pojiv|histolog/, 'Tkáně tvoří soubory buněk podobného původu a funkce; základní typy zahrnují epitelové, pojivové, svalové, nervové a tekuté tkáně.'],
+        [/gen|dna|rna|alela|genofond|dědič|mutac/, 'Genetické pojmy popisují uchovávání, přenos a proměnlivost dědičné informace v buňkách a populacích.']
+    ];
+    for (const [pattern, description] of rules) { if (pattern.test(q)) { context = description; break; } }
+    return `Správně je „${correct}“. ${context}`;
+}
+
+function checkAnswer(selectedIndex) {
+    if (answeredCurrent) return;
+    answeredCurrent = true;
+
+    const qObj = filteredQuestions[currentIndex];
+    const isCorrect = currentShuffledOptions[selectedIndex].isCorrect;
+    const allButtons = document.querySelectorAll('.option-btn');
+    const feedback = document.getElementById('feedback-box');
+
+    allButtons.forEach((btn, idx) => {
+        btn.disabled = true;
+        if (currentShuffledOptions[idx].isCorrect) {
+            btn.classList.add('correct');
+        } else if (idx === selectedIndex) {
+            btn.classList.add('wrong');
+        }
+    });
+
+    feedback.classList.remove('hidden');
+    if (isCorrect) {
+        feedback.textContent = "Správně!";
+        feedback.classList.add('success');
+        if (mistakeIds.includes(qObj.id)) {
+            mistakeIds = mistakeIds.filter(id => id !== qObj.id);
+            saveMistakes();
+        }
+
+        // Automatický posun za 0.7s
+        if (autoNextEnabled) {
+            setTimeout(() => {
+                if (currentMode === 'mistakes') {
+                    loadMistakesMode();
+                } else {
+                    if (currentIndex < filteredQuestions.length - 1) {
+                        currentIndex++;
+                        renderQuizQuestion();
+                    }
+                }
+            }, 700);
+        }
+    } else {
+        const correctText = currentShuffledOptions.find(o => o.isCorrect).text;
+        const explanation = qObj.explanation || buildShortExplanation(qObj);
+
+        // Samostatné části zpětné vazby, aby bylo jasné nejen CO je správně,
+        // ale také PROČ. Text vysvětlení se bere přímo z questionsDB.
+        feedback.replaceChildren();
+
+        const resultTitle = document.createElement('strong');
+        resultTitle.className = 'feedback-title';
+        resultTitle.textContent = 'Nesprávná odpověď';
+
+        const correctLine = document.createElement('p');
+        correctLine.className = 'feedback-correct-answer';
+        correctLine.textContent = `Správná odpověď: ${correctText}`;
+
+        const explanationTitle = document.createElement('strong');
+        explanationTitle.className = 'feedback-explanation-title';
+        explanationTitle.textContent = 'Proč je to tak?';
+
+        const explanationText = document.createElement('p');
+        explanationText.className = 'feedback-explanation';
+        explanationText.textContent = explanation;
+
+        feedback.append(resultTitle, correctLine, explanationTitle, explanationText);
+        feedback.classList.add('error');
+        if (!mistakeIds.includes(qObj.id)) {
+            mistakeIds.push(qObj.id);
+            saveMistakes();
+        }
+    }
+}
+
+function saveMistakes() {
+    localStorage.setItem('uk_bio_mistakes', JSON.stringify(mistakeIds));
+    updateMistakeCounter();
+    updateDashboardStats();
+}
+
+function updateMistakeCounter() {
+    const oldCount = document.getElementById('mistake-count');
+    if (oldCount) oldCount.textContent = mistakeIds.length;
+    const sideCount = document.getElementById('side-mistake-count');
+    if (sideCount) sideCount.textContent = mistakeIds.length;
+    const bookmarkCount = document.getElementById('bookmark-count');
+    if (bookmarkCount) bookmarkCount.textContent = bookmarkedIds.length;
+    updateDashboardStats();
+}
+
+function nextQuestion() {
+    if (currentMode === 'mistakes' || currentMode === 'bookmarks') {
+        filteredQuestions = shuffleArray(questionsDB.filter(q => (currentMode === 'mistakes' ? mistakeIds : bookmarkedIds).includes(q.id)));
+        if (currentIndex < filteredQuestions.length - 1) {
+            currentIndex++;
+            renderQuizQuestion();
+        }
+        return;
+    }
+
+    if (currentIndex < filteredQuestions.length - 1) {
+        currentIndex++;
+        renderQuizQuestion();
+    }
+}
+
+function prevQuestion() {
+    if (currentIndex > 0) {
+        currentIndex--;
+        renderQuizQuestion();
+    }
+}
+
+function toggleDarkMode() {
+    const isDark = document.getElementById('dark-mode-toggle').checked;
+    if (isDark) {
+        document.documentElement.setAttribute('data-theme', 'dark');
+        localStorage.setItem('uk_bio_theme', 'dark');
+        setSubjectTheme(activeSubject);
+    } else {
+        document.documentElement.setAttribute('data-theme', 'light');
+        localStorage.setItem('uk_bio_theme', 'light');
+        setSubjectTheme(activeSubject);
+    }
+}
+
+function toggleAutoNext() {
+    autoNextEnabled = document.getElementById('auto-next-toggle').checked;
+    localStorage.setItem('uk_bio_autonext', autoNextEnabled);
+}
+
+function clearMistakes() {
+    mistakeIds = [];
+    saveMistakes();
+    if (currentMode === 'mistakes') {
+        loadMistakesMode();
+    }
+    alert('Seznam chyb byl vymazán.');
+}
+
+function renderOverview() {
+    const list = document.getElementById('overview-list');
+    list.innerHTML = '';
+
+    filteredQuestions.forEach(q => {
+        const item = document.createElement('div');
+        item.className = 'card overview-item';
+        
+        let optsHtml = '<ul class="overview-opts">';
+        const letters = ['A', 'B', 'C', 'D'];
+        q.opts.forEach((opt, i) => {
+            const isRight = (i === q.ans);
+            optsHtml += `<li class="${isRight ? 'right-ans' : ''}"><strong>${letters[i]})</strong> ${opt}</li>`;
+        });
+        optsHtml += '</ul>';
+
+        item.innerHTML = `
+            <div class="overview-meta">${q.cat} / ${q.sub} • Otázka č. ${q.id}</div>
+            <div class="overview-q">${q.q}</div>
+            ${optsHtml}
+        `;
+        list.appendChild(item);
+    });
+}
+
+
+/* ==========================================================
+   STUDIJNÍ FUNKCE — chytré opakování, simulace, znalosti, poznámky
+   Data se nyní ukládají lokálně. Cloud synchronizace bude vyžadovat účet.
+   ========================================================== */
+const BIOSTUDY_STORAGE = {
+    progress: 'biostudy_question_progress_v2',
+    notes: 'biostudy_study_notes_v1',
+    examHistory: 'biostudy_exam_history_v1'
+};
+function readStudyStorage(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch (error) { console.warn('BioStudy: uložená data se nepodařilo načíst.', error); return fallback; }
+}
+let questionProgress = readStudyStorage(BIOSTUDY_STORAGE.progress, {});
+let studyNotes = readStudyStorage(BIOSTUDY_STORAGE.notes, {});
+let examHistory = readStudyStorage(BIOSTUDY_STORAGE.examHistory, []);
+let examState = null;
+let examTimerId = null;
+let simpleExplanationOpen = false;
+let questionAdvanceTimer = null;
+
+function persistStudyProgress() { localStorage.setItem(BIOSTUDY_STORAGE.progress, JSON.stringify(questionProgress)); }
+function getQuestionProgress(questionId) { return questionProgress[String(questionId)] || { attempts: 0, correct: 0, wrong: 0, streak: 0, intervalDays: 0, dueAt: null }; }
+function recordQuestionResult(question, isCorrect) {
+    const id = String(question.id);
+    const item = getQuestionProgress(question.id);
+    item.attempts += 1;
+    item.lastAnsweredAt = Date.now();
+    item.lastResult = isCorrect ? 'correct' : 'wrong';
+    if (isCorrect) {
+        item.correct += 1;
+        item.streak = (item.streak || 0) + 1;
+        const intervals = [1, 3, 7, 14, 30, 45];
+        item.intervalDays = intervals[Math.min(item.streak - 1, intervals.length - 1)];
+    } else {
+        item.wrong += 1;
+        item.streak = 0;
+        item.intervalDays = 1;
+    }
+    item.dueAt = Date.now() + item.intervalDays * 24 * 60 * 60 * 1000;
+    questionProgress[id] = item;
+    persistStudyProgress();
+    updateSmartReviewCount();
+}
+function getDueQuestions() {
+    const now = Date.now();
+    return questionsDB.filter(q => {
+        const item = questionProgress[String(q.id)];
+        return item && item.dueAt && item.dueAt <= now;
+    });
+}
+function updateSmartReviewCount() {
+    const due = activeSubject === 'biology' ? getDueQuestions().length : 0;
+    const count = document.getElementById('smart-count');
+    if (count) count.textContent = due;
+    const dueCount = document.getElementById('smart-due-count');
+    if (dueCount) dueCount.textContent = `${due} ${due === 1 ? 'otázka' : (due >= 2 && due <= 4 ? 'otázky' : 'otázek')}`;
+    const desc = document.getElementById('smart-due-description');
+    if (desc) desc.textContent = due ? 'Tyto otázky už mají podle tvého studijního plánu přijít na řadu.' : 'Zatím nemáš žádné otázky po termínu opakování. Procvičuj dál a plán se začne postupně plnit.';
+    const start = document.getElementById('smart-start-button');
+    if (start) { start.disabled = !due; start.textContent = due ? 'Začít opakování →' : 'Zatím není co opakovat'; }
+}
+function startSmartReview() {
+    const due = shuffleArray(getDueQuestions());
+    if (!due.length) { updateSmartReviewCount(); return; }
+    currentMode = 'smart-active';
+    filteredQuestions = due;
+    currentIndex = 0;
+    document.getElementById('smart-review-section').classList.add('hidden');
+    document.getElementById('quiz-section').classList.remove('hidden');
+    document.getElementById('page-title').textContent = 'Chytré opakování';
+    document.getElementById('page-subtitle').textContent = 'Otázky, které je právě vhodné zopakovat.';
+    renderQuizQuestion();
+}
+
+function buildSimpleExplanation(qObj) {
+    const answer = qObj.opts[qObj.ans];
+    const detail = (qObj.explanation || buildShortExplanation(qObj)).trim();
+    return `Zapamatuj si: ${answer}. ${detail}`;
+}
+function toggleSimpleExplanation() {
+    if (questionAdvanceTimer) { clearTimeout(questionAdvanceTimer); questionAdvanceTimer = null; }
+    const qObj = filteredQuestions[currentIndex];
+    if (!qObj || !answeredCurrent) return;
+    const panel = document.getElementById('simple-explanation');
+    const button = document.getElementById('simple-explain-btn');
+    if (!panel || !button) return;
+    simpleExplanationOpen = !simpleExplanationOpen;
+    if (simpleExplanationOpen) {
+        panel.textContent = buildSimpleExplanation(qObj);
+        panel.classList.remove('hidden');
+        button.textContent = 'Skrýt vysvětlení';
+    } else {
+        panel.classList.add('hidden');
+        button.textContent = 'Vysvětli mi to jednoduše';
+    }
+}
+
+function getAllTopicOptions() {
+    const topics = new Set(questionsDB.map(q => `${q.cat} — ${q.sub}`));
+    return [...topics].sort((a,b) => a.localeCompare(b, 'cs'));
+}
+function renderKnowledgeOverview() {
+    const container = document.getElementById('knowledge-overview');
+    if (!container) return;
+    container.replaceChildren();
+    const categories = [...new Set(questionsDB.map(q => q.cat))];
+    categories.forEach(category => {
+        const categoryQs = questionsDB.filter(q => q.cat === category);
+        const attempted = categoryQs.reduce((sum, q) => sum + getQuestionProgress(q.id).attempts, 0);
+        const correct = categoryQs.reduce((sum, q) => sum + getQuestionProgress(q.id).correct, 0);
+        const accuracy = attempted ? Math.round((correct / attempted) * 100) : null;
+        const card = document.createElement('article');
+        card.className = 'knowledge-card';
+        const heading = document.createElement('div'); heading.className = 'knowledge-heading';
+        const title = document.createElement('strong'); title.textContent = category;
+        const score = document.createElement('span'); score.textContent = accuracy === null ? 'Zatím neprocvičeno' : `${accuracy}% úspěšnost`;
+        heading.append(title, score);
+        const track = document.createElement('div'); track.className = 'knowledge-track';
+        const fill = document.createElement('span'); fill.style.width = `${accuracy ?? 0}%`; track.append(fill);
+        const meta = document.createElement('p'); meta.textContent = `Procvičeno ${new Set(categoryQs.filter(q => getQuestionProgress(q.id).attempts > 0).map(q => q.id)).size} z ${categoryQs.length} otázek · ${attempted} odpovědí celkem`;
+        card.append(heading, track, meta);
+        const subs = [...new Set(categoryQs.map(q => q.sub))];
+        const subWrap = document.createElement('div'); subWrap.className = 'knowledge-subtopics';
+        subs.forEach(sub => {
+            const qs = categoryQs.filter(q => q.sub === sub);
+            const a = qs.reduce((sum,q) => sum + getQuestionProgress(q.id).attempts, 0);
+            const c = qs.reduce((sum,q) => sum + getQuestionProgress(q.id).correct, 0);
+            const pct = a ? Math.round(c / a * 100) : null;
+            const row = document.createElement('div'); row.className = 'knowledge-subtopic';
+            const name = document.createElement('span'); name.textContent = sub;
+            const value = document.createElement('span'); value.textContent = pct === null ? '—' : `${pct}%`;
+            row.append(name, value); subWrap.append(row);
+        });
+        card.append(subWrap); container.append(card);
+    });
+}
+function currentNotesKey() {
+    const select = document.getElementById('notes-topic');
+    return `${activeSubject}::${select ? select.value : 'Obecné poznámky'}`;
+}
+function renderNotesTopics() {
+    const select = document.getElementById('notes-topic');
+    if (!select) return;
+    const previous = select.value;
+    select.replaceChildren();
+    const values = activeSubject === 'biology' ? getAllTopicOptions() : ['Obecné ošetřovatelství'];
+    values.forEach(value => { const option = document.createElement('option'); option.value = value; option.textContent = value; select.append(option); });
+    if (values.includes(previous)) select.value = previous;
+    loadStudyNote();
+}
+function loadStudyNote() {
+    const key = currentNotesKey();
+    const area = document.getElementById('notes-text');
+    const status = document.getElementById('notes-save-status');
+    if (!area) return;
+    area.value = studyNotes[key] || '';
+    if (status) status.textContent = studyNotes[key] ? 'Poznámka je uložená v tomto zařízení.' : 'Zatím bez poznámky. Každá změna se uloží automaticky.';
+}
+function saveStudyNote() {
+    const area = document.getElementById('notes-text');
+    const status = document.getElementById('notes-save-status');
+    if (!area) return;
+    const key = currentNotesKey();
+    studyNotes[key] = area.value;
+    localStorage.setItem(BIOSTUDY_STORAGE.notes, JSON.stringify(studyNotes));
+    if (status) status.textContent = `Uloženo ${new Date().toLocaleTimeString('cs-CZ', {hour:'2-digit', minute:'2-digit'})} · v tomto zařízení`;
+}
+function downloadStudyNotes() {
+    const entries = Object.entries(studyNotes).filter(([, value]) => value && value.trim());
+    const text = entries.map(([key, value]) => `${key.replace('::', ' / ')}\n${value}`).join('\n\n--------------------\n\n') || 'Zatím nemáš žádné uložené poznámky.';
+    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url; link.download = 'BioStudy-poznamky.txt'; link.click();
+    URL.revokeObjectURL(url);
+}
+
+/* Přijímací simulace: odpovědi se nevyhodnocují průběžně. */
+function startExam() {
+    if (activeSubject !== 'biology') { alert('Pro Všeobecné ošetřovatelství zatím nejsou nahrané otázky.'); return; }
+    const count = Math.min(Number(document.getElementById('exam-count').value) || 30, questionsDB.length);
+    const minutes = Number(document.getElementById('exam-duration').value) || 30;
+    examState = { questions: shuffleArray(questionsDB).slice(0, count), index: 0, answers: {}, remaining: minutes * 60, finished: false, shuffledOptions: [] };
+    document.getElementById('exam-intro').classList.add('hidden');
+    document.getElementById('exam-result').classList.add('hidden');
+    document.getElementById('exam-active').classList.remove('hidden');
+    renderExamQuestion();
+    updateExamClock();
+    clearInterval(examTimerId);
+    examTimerId = setInterval(() => {
+        if (!examState || examState.finished) return;
+        examState.remaining -= 1;
+        updateExamClock();
+        if (examState.remaining <= 0) finishExam(true);
+    }, 1000);
+}
+function updateExamClock() {
+    const clock = document.getElementById('exam-clock');
+    if (!clock || !examState) return;
+    const mins = Math.floor(examState.remaining / 60).toString().padStart(2,'0');
+    const secs = (examState.remaining % 60).toString().padStart(2,'0');
+    clock.textContent = `${mins}:${secs}`;
+    clock.classList.toggle('is-urgent', examState.remaining <= 5 * 60);
+}
+function renderExamQuestion() {
+    if (!examState) return;
+    const q = examState.questions[examState.index];
+    const number = examState.index + 1;
+    document.getElementById('exam-counter').textContent = `Otázka ${number} / ${examState.questions.length}`;
+    document.getElementById('exam-category').textContent = `${q.cat} / ${q.sub}`;
+    document.getElementById('exam-question').textContent = q.q;
+    document.getElementById('exam-progress-fill').style.width = `${number / examState.questions.length * 100}%`;
+    let opts = q.opts.map((text, originalIndex) => ({text, originalIndex}));
+    opts = shuffleArray(opts);
+    examState.shuffledOptions = opts;
+    const container = document.getElementById('exam-options'); container.replaceChildren();
+    const selected = examState.answers[String(q.id)];
+    opts.forEach((opt, index) => {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'option-btn exam-option';
+        if (selected === opt.originalIndex) button.classList.add('selected');
+        const letter = document.createElement('span'); letter.className = 'opt-letter'; letter.textContent = ['A','B','C','D'][index];
+        const text = document.createElement('span'); text.className = 'opt-text'; text.textContent = opt.text;
+        button.append(letter, text);
+        button.onclick = () => { examState.answers[String(q.id)] = opt.originalIndex; renderExamQuestion(); };
+        container.append(button);
+    });
+    document.getElementById('exam-prev').disabled = examState.index === 0;
+    const examNextButton = document.getElementById('exam-next');
+    const isLastExamQuestion = examState.index === examState.questions.length - 1;
+    examNextButton.textContent = isLastExamQuestion ? 'Vyhodnotit test' : 'Další otázka →';
+    examNextButton.onclick = () => isLastExamQuestion ? finishExam(false) : moveExam(1);
+}
+function moveExam(direction) {
+    if (!examState) return;
+    const next = examState.index + direction;
+    if (next < 0 || next >= examState.questions.length) return;
+    examState.index = next; renderExamQuestion();
+}
+function finishExam(timeExpired) {
+    if (!examState || examState.finished) return;
+    examState.finished = true; clearInterval(examTimerId);
+    let correct = 0; let answered = 0;
+    const review = [];
+    examState.questions.forEach(q => {
+        const chosen = examState.answers[String(q.id)];
+        const isAnswered = Number.isInteger(chosen);
+        const isCorrect = isAnswered && chosen === q.ans;
+        if (isAnswered) answered++;
+        if (isCorrect) correct++;
+        if (isAnswered) recordQuestionResult(q, isCorrect);
+        if (!isCorrect) review.push({q, chosen});
+    });
+    const percent = Math.round(correct / examState.questions.length * 100);
+    const record = {date: new Date().toISOString(), total: examState.questions.length, answered, correct, percent};
+    examHistory.unshift(record); examHistory = examHistory.slice(0, 10);
+    localStorage.setItem(BIOSTUDY_STORAGE.examHistory, JSON.stringify(examHistory));
+    const result = document.getElementById('exam-result'); result.replaceChildren();
+    const kicker = document.createElement('span'); kicker.className = 'section-kicker'; kicker.textContent = timeExpired ? 'ČASOVÝ LIMIT VYPRŠEL' : 'SIMULACE DOKONČENA';
+    const title = document.createElement('h2'); title.textContent = 'Tvoje výsledky';
+    const score = document.createElement('div'); score.className = 'exam-score'; score.textContent = `${percent} %`;
+    const summary = document.createElement('p'); summary.textContent = `Správně ${correct} z ${examState.questions.length} otázek · zodpovězeno ${answered} · bez odpovědi ${examState.questions.length - answered}.`;
+    result.append(kicker, title, score, summary);
+    const heading = document.createElement('h3'); heading.textContent = review.length ? 'Otázky k zopakování' : 'Výborně, všechny odpovědi byly správné!'; result.append(heading);
+    review.forEach(({q, chosen}) => {
+        const item = document.createElement('article'); item.className = 'exam-review-item';
+        const question = document.createElement('strong'); question.textContent = q.q;
+        const your = document.createElement('p'); your.textContent = Number.isInteger(chosen) ? `Tvoje odpověď: ${q.opts[chosen]}` : 'Bez odpovědi';
+        const answer = document.createElement('p'); answer.className = 'exam-correct-answer'; answer.textContent = `Správná odpověď: ${q.opts[q.ans]}`;
+        const why = document.createElement('p'); why.textContent = q.explanation || buildShortExplanation(q);
+        item.append(question, your, answer, why); result.append(item);
+    });
+    const again = document.createElement('button'); again.type = 'button'; again.className = 'btn primary'; again.textContent = 'Zkusit další simulaci'; again.onclick = () => { examState = null; document.getElementById('exam-result').classList.add('hidden'); document.getElementById('exam-intro').classList.remove('hidden'); };
+    result.append(again);
+    document.getElementById('exam-active').classList.add('hidden'); result.classList.remove('hidden');
+    updateSmartReviewCount(); updateDashboardStats(); renderKnowledgeOverview();
+}
+
+/* Navigace, včetně zachování přístupu k nastavení na telefonu. */
+function switchMode(mode) {
+    if (activeSubject === 'nursing' && !['settings','notes'].includes(mode)) {
+        currentMode = mode;
+        document.querySelectorAll('.nav-btn[data-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+        ['filter-section','quiz-section','settings-section','overview-section','smart-review-section','exam-section','knowledge-section','notes-section'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+        document.getElementById('nursing-section').classList.remove('hidden');
+        document.getElementById('page-title').textContent = 'Všeobecné ošetřovatelství';
+        document.getElementById('page-subtitle').textContent = 'Tento studijní okruh čeká na tvoje podklady.';
+        const p = document.querySelector('#nursing-section p'); if (p) p.textContent = mode === 'exam' ? 'Simulace zkoušky bude dostupná po doplnění otázek z ošetřovatelství.' : 'Procvičování, chytré opakování a přehled znalostí se zpřístupní po doplnění otázek z ošetřovatelství. Vlastní poznámky můžeš používat už nyní.';
+        return;
+    }
+    currentMode = mode;
+    const sections = ['filter-section','quiz-section','settings-section','overview-section','nursing-section','smart-review-section','exam-section','knowledge-section','notes-section'];
+    sections.forEach(id => document.getElementById(id)?.classList.add('hidden'));
+    document.querySelectorAll('.nav-btn[data-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+    const headings = {
+        practice: ['Procvičování','Ověř si, co už umíš.'],
+        mistakes: ['Moje chyby','Vrať se k otázkám, které potřebují ještě trochu pozornosti.'],
+        bookmarks: ['Uložené otázky','Tvoje osobní sbírka otázek k opakování.'],
+        overview: ['Přehled k učení','Všechny otázky přehledně na jednom místě.'],
+        smart: ['Chytré opakování','Otázky se vracejí podle tvého tempa učení.'],
+        exam: ['Simulace přijímací zkoušky','Vyzkoušej si test na čas.'],
+        knowledge: ['Moje znalosti','Zjisti, ve kterých tématech se ti daří a co chce procvičit.'],
+        notes: ['Studijní poznámky','Tvoje vlastní shrnutí a mnemotechnické pomůcky.'],
+        settings: ['Nastavení','Uprav si aplikaci podle svého stylu učení.']
+    };
+    document.getElementById('page-title').textContent = headings[mode]?.[0] || 'BioStudy';
+    document.getElementById('page-subtitle').textContent = headings[mode]?.[1] || '';
+    if (mode === 'practice') { document.getElementById('filter-section').classList.remove('hidden'); document.getElementById('quiz-section').classList.remove('hidden'); applyFilters(); }
+    else if (mode === 'mistakes') { document.getElementById('quiz-section').classList.remove('hidden'); loadMistakesMode(); }
+    else if (mode === 'bookmarks') { document.getElementById('quiz-section').classList.remove('hidden'); loadBookmarksMode(); }
+    else if (mode === 'overview') { document.getElementById('filter-section').classList.remove('hidden'); document.getElementById('overview-section').classList.remove('hidden'); applyFilters(); }
+    else if (mode === 'smart') { document.getElementById('smart-review-section').classList.remove('hidden'); updateSmartReviewCount(); }
+    else if (mode === 'exam') { document.getElementById('exam-section').classList.remove('hidden'); if (examState && !examState.finished) { document.getElementById('exam-intro').classList.add('hidden'); document.getElementById('exam-active').classList.remove('hidden'); renderExamQuestion(); } }
+    else if (mode === 'knowledge') { document.getElementById('knowledge-section').classList.remove('hidden'); renderKnowledgeOverview(); }
+    else if (mode === 'notes') { document.getElementById('notes-section').classList.remove('hidden'); renderNotesTopics(); }
+    else if (mode === 'settings') { document.getElementById('settings-section').classList.remove('hidden'); }
+    const activeNav = document.querySelector(`.nav-btn[data-mode="${mode}"]`);
+    if (activeNav && window.matchMedia('(max-width: 760px)').matches) activeNav.scrollIntoView({block:'nearest', inline:'nearest', behavior:'smooth'});
+}
+function openSubject(subject) {
+    const nursing = subject === 'nursing';
+    activeSubject = nursing ? 'nursing' : 'biology';
+    localStorage.setItem('biostudy_active_subject', activeSubject);
+    setSubjectTheme(activeSubject);
+    document.getElementById('subject-biology').classList.toggle('active', !nursing);
+    document.getElementById('subject-nursing').classList.toggle('active', nursing);
+    document.getElementById('subject-biology').toggleAttribute('aria-current', !nursing);
+    document.getElementById('subject-nursing').toggleAttribute('aria-current', nursing);
+    if (nursing) switchMode('practice'); else switchMode('practice');
+}
+function renderQuizQuestion() {
+    const emptyMsg = document.getElementById('empty-msg');
+    const quizCard = document.getElementById('quiz-card');
+    if (!filteredQuestions.length) {
+        emptyMsg.classList.remove('hidden'); quizCard.classList.add('hidden');
+        let msg = 'Momentálně zde nejsou žádné otázky.';
+        if (currentMode === 'mistakes') msg = 'Nemáš uložené žádné chyby. Skvělá práce!';
+        else if (currentMode === 'bookmarks') msg = 'Zatím nemáš uložené žádné otázky. Ulož si je hvězdičkou při procvičování.';
+        else if (currentMode === 'smart-active') msg = 'Opakování pro dnešek máš hotové. Nové otázky se objeví podle tvých dalších výsledků.';
+        else msg = 'V této kategorii nejsou žádné otázky. Zkus změnit filtr nebo hledaný výraz.';
+        document.getElementById('empty-desc').textContent = msg;
+        return;
+    }
+    emptyMsg.classList.add('hidden'); quizCard.classList.remove('hidden');
+    answeredCurrent = false; simpleExplanationOpen = false;
+    if (currentIndex >= filteredQuestions.length) currentIndex = 0;
+    const qObj = filteredQuestions[currentIndex];
+    document.getElementById('q-badge').textContent = `${qObj.cat} / ${qObj.sub} (č. ${qObj.id})`;
+    document.getElementById('q-progress').textContent = `${currentIndex + 1} / ${filteredQuestions.length}`;
+    document.getElementById('q-text').textContent = qObj.q;
+    document.getElementById('quiz-progress-fill').style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+    updateBookmarkButton();
+    const feedback = document.getElementById('feedback-box'); feedback.className = 'feedback hidden'; feedback.replaceChildren();
+    const simpleBtn = document.getElementById('simple-explain-btn'); if (simpleBtn) { simpleBtn.classList.add('hidden'); simpleBtn.textContent = 'Vysvětli mi to jednoduše'; }
+    const simpleBox = document.getElementById('simple-explanation'); if (simpleBox) { simpleBox.classList.add('hidden'); simpleBox.textContent = ''; }
+    let options = qObj.opts.map((text,index) => ({text,isCorrect:index === qObj.ans}));
+    options = shuffleArray(options); currentShuffledOptions = options;
+    const container = document.getElementById('options-container'); container.replaceChildren();
+    options.forEach((opt,idx) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'option-btn';
+        const letter = document.createElement('span'); letter.className = 'opt-letter'; letter.textContent = ['A','B','C','D'][idx];
+        const text = document.createElement('span'); text.className = 'opt-text'; text.textContent = opt.text;
+        btn.append(letter,text); btn.onclick = () => checkAnswer(idx); container.append(btn);
+    });
+    document.getElementById('prev-btn').disabled = currentIndex === 0;
+    document.getElementById('next-btn').disabled = currentIndex === filteredQuestions.length - 1 && currentMode !== 'smart-active';
+    if (currentMode === 'smart-active' && currentIndex === filteredQuestions.length - 1) document.getElementById('next-btn').textContent = 'Dokončit opakování';
+}
+function checkAnswer(selectedIndex) {
+    if (answeredCurrent || !filteredQuestions[currentIndex]) return;
+    answeredCurrent = true;
+    const qObj = filteredQuestions[currentIndex];
+    const isCorrect = currentShuffledOptions[selectedIndex].isCorrect;
+    document.querySelectorAll('#options-container .option-btn').forEach((btn,idx) => {
+        btn.disabled = true;
+        if (currentShuffledOptions[idx].isCorrect) btn.classList.add('correct');
+        else if (idx === selectedIndex) btn.classList.add('wrong');
+    });
+    recordQuestionResult(qObj, isCorrect);
+    const feedback = document.getElementById('feedback-box'); feedback.classList.remove('hidden'); feedback.replaceChildren();
+    if (isCorrect) {
+        feedback.classList.add('success'); feedback.textContent = 'Správně! Výborně.';
+        mistakeIds = mistakeIds.filter(id => id !== qObj.id); saveMistakes();
+    } else {
+        const result = document.createElement('strong'); result.className = 'feedback-title'; result.textContent = 'Nesprávná odpověď';
+        const answer = document.createElement('p'); answer.className = 'feedback-correct-answer'; answer.textContent = `Správná odpověď: ${qObj.opts[qObj.ans]}`;
+        const title = document.createElement('strong'); title.className = 'feedback-explanation-title'; title.textContent = 'Proč je to tak?';
+        const explanation = document.createElement('p'); explanation.className = 'feedback-explanation'; explanation.textContent = qObj.explanation || buildShortExplanation(qObj);
+        feedback.classList.add('error'); feedback.append(result,answer,title,explanation);
+        if (!mistakeIds.includes(qObj.id)) mistakeIds.push(qObj.id);
+        saveMistakes();
+    }
+    const simpleBtn = document.getElementById('simple-explain-btn'); if (simpleBtn) simpleBtn.classList.remove('hidden');
+    updateSmartReviewCount(); renderKnowledgeOverview();
+    const nextButton = document.getElementById('next-btn');
+    if (currentMode === 'smart-active' && currentIndex === filteredQuestions.length - 1) {
+        nextButton.disabled = false; nextButton.innerHTML = 'Dokončit opakování ✓';
+    }
+    if (isCorrect && autoNextEnabled && currentIndex < filteredQuestions.length - 1) {
+        if (questionAdvanceTimer) clearTimeout(questionAdvanceTimer);
+        questionAdvanceTimer = setTimeout(() => {
+            questionAdvanceTimer = null;
+            if (answeredCurrent && !simpleExplanationOpen && currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuizQuestion(); }
+        }, 2500);
+    }
+}
+function saveMistakes() { localStorage.setItem('uk_bio_mistakes', JSON.stringify(mistakeIds)); updateMistakeCounter(); }
+function updateMistakeCounter() {
+    const side = document.getElementById('side-mistake-count'); if (side) side.textContent = mistakeIds.length;
+    const bookmark = document.getElementById('bookmark-count'); if (bookmark) bookmark.textContent = bookmarkedIds.length;
+    updateDashboardStats(); updateSmartReviewCount();
+}
+function nextQuestion() {
+    if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuizQuestion(); }
+    else if (currentMode === 'smart-active') { document.getElementById('quiz-card').classList.add('hidden'); document.getElementById('empty-msg').classList.remove('hidden'); document.getElementById('empty-desc').textContent = 'Dnešní chytré opakování máš hotové. Skvělá práce!'; updateSmartReviewCount(); }
+}
+function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuizQuestion(); } }
+function toggleDarkMode() {
+    const isDark = document.getElementById('dark-mode-toggle').checked;
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    localStorage.setItem('uk_bio_theme', isDark ? 'dark' : 'light'); setSubjectTheme(activeSubject);
+}
+function renderOverview() {
+    const list = document.getElementById('overview-list'); list.replaceChildren();
+    filteredQuestions.forEach(q => {
+        const item = document.createElement('article'); item.className = 'card overview-item';
+        const meta = document.createElement('div'); meta.className = 'overview-meta'; meta.textContent = `${q.cat} / ${q.sub} • Otázka č. ${q.id}`;
+        const question = document.createElement('div'); question.className = 'overview-q'; question.textContent = q.q;
+        const opts = document.createElement('ul'); opts.className = 'overview-opts';
+        q.opts.forEach((opt,i) => { const li = document.createElement('li'); if (i === q.ans) li.className = 'right-ans'; li.textContent = `${['A','B','C','D'][i]}) ${opt}`; opts.append(li); });
+        item.append(meta,question,opts); list.append(item);
+    });
+}
+
+/* Udržujeme i původní ovládání filtrů a přidáváme nové úvodní přehledy. */
+window.onload = () => {
+    const savedTheme = localStorage.getItem('uk_bio_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('dark-mode-toggle').checked = savedTheme === 'dark';
+    const savedAutoNext = localStorage.getItem('uk_bio_autonext');
+    if (savedAutoNext !== null) { autoNextEnabled = savedAutoNext === 'true'; document.getElementById('auto-next-toggle').checked = autoNextEnabled; }
+    const savedSubject = localStorage.getItem('biostudy_active_subject') || 'biology';
+    activeSubject = savedSubject;
+    setSubjectTheme(activeSubject);
+    document.getElementById('subject-biology').classList.toggle('active', activeSubject === 'biology');
+    document.getElementById('subject-nursing').classList.toggle('active', activeSubject === 'nursing');
+    document.getElementById('subject-biology').toggleAttribute('aria-current', activeSubject === 'biology');
+    document.getElementById('subject-nursing').toggleAttribute('aria-current', activeSubject === 'nursing');
+    updateMistakeCounter(); updateDashboardStats(); handleCategoryChange();
+    renderNotesTopics(); updateSmartReviewCount();
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => { if (!refreshing) { refreshing = true; window.location.reload(); } });
+        navigator.serviceWorker.register('./service-worker.js', {updateViaCache:'none'}).then(reg => reg.update()).catch(() => {});
+    }
+    if (activeSubject === 'nursing') openSubject('nursing');
+};
+
+</script>
+</body>
+</html>

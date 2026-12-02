@@ -912,43 +912,86 @@ html[data-subject="nursing"][data-theme="dark"] .nursing-panel h2 { color: var(-
 html[data-subject="nursing"][data-theme="dark"] .nursing-panel p { color: var(--muted); }
 
 
-/* HOTFIX 2026-12: force the dashboard statistic card to follow the selected subject.
-   Kept last in the file to override earlier legacy fixed-green declarations. */
-html[data-subject="nursing"] .stats-grid .stat-card.stat-primary {
-  border-color: #e6b5c8 !important;
-  background: linear-gradient(125deg, #f3d4e0 0%, #fff0f5 100%) !important;
-  color: #572238 !important;
+/* BioStudy 2026 — study tools + phone/tablet access pass */
+.stat-spark { width: 58px; height: 58px; font-size: 0; pointer-events: none; }
+.filter-spark { display: block; width: 25px; height: 25px; flex: 0 0 25px; font-size: 0; }
+.mobile-settings-button { display: none; }
+.feature-section { margin: 0 0 22px; }
+.feature-heading { margin: 5px 0 18px; }
+.feature-heading h2, .feature-panel h2 { margin: 6px 0 8px; color: var(--forest-deep); font: 800 clamp(23px, 2.4vw, 31px)/1.2 "Manrope", sans-serif; letter-spacing: -.7px; }
+.feature-heading p, .feature-panel > p { max-width: 800px; margin: 0; color: var(--muted); line-height: 1.7; font-size: 14px; }
+.feature-panel, .feature-summary-card { padding: clamp(20px, 3vw, 32px); border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--surface); box-shadow: var(--shadow); }
+.feature-summary-card { display: flex; align-items: center; justify-content: space-between; gap: 20px; background: linear-gradient(130deg, var(--stat-primary-start), var(--surface)); border-color: var(--stat-primary-border); }
+.feature-summary-card strong { display: block; margin-top: 5px; color: var(--forest-deep); font: 800 29px/1.2 "Manrope", sans-serif; }
+.feature-summary-card p { margin: 5px 0 0; color: var(--muted); font-size: 13px; }
+.summary-eyebrow { color: var(--green); font-size: 9px; font-weight: 800; letter-spacing: 1.4px; }
+.feature-tip { margin: 13px 3px 0; color: var(--muted); font-size: 11px; line-height: 1.6; }
+.exam-settings-row { display: flex; flex-wrap: wrap; gap: 15px; margin: 22px 0; }
+.exam-settings-row label, .notes-panel > label { display: grid; gap: 7px; min-width: 150px; color: var(--muted); font-size: 12px; font-weight: 700; }
+.exam-settings-row select { min-width: 180px; }
+.exam-start { min-width: 210px; }
+.exam-topline, .exam-bottomline, .notes-footer { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.exam-clock { color: var(--green); font: 800 23px/1 "Manrope", sans-serif; font-variant-numeric: tabular-nums; }
+.exam-clock.is-urgent { color: var(--error-text); }
+.exam-question { margin: 22px 0; color: var(--text); font: 750 clamp(19px, 2vw, 25px)/1.45 "Manrope", sans-serif; }
+.exam-option.selected { border-color: var(--green-bright); background: var(--sage-soft); box-shadow: 0 0 0 2px var(--focus-ring); }
+.exam-submit { margin-top: 17px; }
+.exam-score { margin: 12px 0; color: var(--green); font: 800 clamp(42px, 7vw, 68px)/1 "Manrope", sans-serif; }
+#exam-result > p { color: var(--muted); }
+#exam-result h3 { margin: 25px 0 12px; color: var(--forest-deep); font: 800 18px "Manrope", sans-serif; }
+.exam-review-item { margin: 10px 0; padding: 15px; border: 1px solid var(--line); border-radius: 13px; background: var(--surface-soft); }
+.exam-review-item strong { display: block; color: var(--text); }
+.exam-review-item p { margin: 7px 0 0; color: var(--muted); font-size: 13px; line-height: 1.6; }
+.exam-review-item .exam-correct-answer { color: var(--success-text); font-weight: 750; }
+.knowledge-list { display: grid; grid-template-columns: repeat(2, minmax(0,1fr)); gap: 13px; }
+.knowledge-card { padding: 18px; border: 1px solid var(--line); border-radius: 17px; background: var(--surface); box-shadow: var(--shadow); }
+.knowledge-heading { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; }
+.knowledge-heading strong { color: var(--forest-deep); font: 800 15px "Manrope", sans-serif; }
+.knowledge-heading span { color: var(--green); font-size: 12px; font-weight: 800; white-space: nowrap; }
+.knowledge-track { overflow: hidden; height: 9px; margin: 13px 0 8px; border-radius: 20px; background: var(--mint); }
+.knowledge-track span { display: block; height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--green), var(--green-bright)); }
+.knowledge-card > p { margin: 0; color: var(--muted); font-size: 11px; }
+.knowledge-subtopics { display: grid; gap: 7px; margin-top: 14px; padding-top: 12px; border-top: 1px solid var(--line); }
+.knowledge-subtopic { display: flex; justify-content: space-between; gap: 10px; color: var(--muted); font-size: 11px; }
+.knowledge-subtopic span:last-child { color: var(--forest-deep); font-weight: 800; }
+.notes-panel { display: grid; gap: 10px; }
+.notes-panel select, .notes-panel textarea { width: 100%; border: 1px solid var(--line); border-radius: 12px; background: var(--surface-soft); color: var(--text); font: inherit; }
+.notes-panel select { min-height: 46px; padding: 0 12px; }
+.notes-panel textarea { min-height: 210px; padding: 13px 14px; resize: vertical; line-height: 1.65; }
+.notes-panel textarea::placeholder { color: var(--muted); opacity: .8; }
+.notes-footer { margin-top: 5px; }
+.notes-footer span { color: var(--muted); font-size: 11px; }
+.simple-explain-area { margin: 0 0 14px; }
+.simple-explanation { margin-top: 10px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--green-bright); border-radius: 12px; background: var(--sage-soft); color: var(--text); font-size: 13px; line-height: 1.7; }
+.btn:focus-visible, .nav-btn:focus-visible, .subject-link:focus-visible { outline: 3px solid var(--focus-ring); outline-offset: 3px; }
+@media (max-width: 760px) {
+  .sidebar { overflow: visible; }
+  .main-nav { max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: thin; -webkit-overflow-scrolling: touch; }
+  .main-nav .nav-btn { flex: 0 0 auto; min-height: 42px; font-size: 11px; }
+  .sidebar-bottom { display: none !important; }
+  .mobile-settings-button { position: fixed; right: 14px; bottom: calc(14px + env(safe-area-inset-bottom)); z-index: 50; display: inline-flex; align-items: center; gap: 7px; min-height: 44px; padding: 0 15px; border: 1px solid var(--line); border-radius: 999px; background: var(--nav-active-bg); color: var(--nav-active-text); box-shadow: 0 8px 26px rgba(0,0,0,.2); font-size: 12px; font-weight: 800; }
+  .mobile-settings-button span:first-child { font-size: 16px; }
+  .page-content { padding-bottom: 82px; }
+  .feature-summary-card { align-items: flex-start; flex-direction: column; }
+  .feature-summary-card .btn { width: 100%; }
+  .knowledge-list { grid-template-columns: 1fr; }
+  .exam-settings-row { display: grid; grid-template-columns: 1fr 1fr; }
+  .exam-settings-row label { min-width: 0; }
+  .exam-settings-row select { min-width: 0; width: 100%; }
+  .exam-bottomline .btn { flex: 1; min-width: 0; padding: 0 10px; }
+  .notes-footer { align-items: flex-start; flex-direction: column; }
+  .notes-footer .btn { width: 100%; }
 }
-html[data-subject="nursing"] .stats-grid .stat-card.stat-primary .stat-top,
-html[data-subject="nursing"] .stats-grid .stat-card.stat-primary .stat-note {
-  color: #795064 !important;
+@media (max-width: 420px) {
+  .exam-settings-row { grid-template-columns: 1fr; }
+  .exam-start { width: 100%; }
+  .exam-topline { align-items: flex-start; }
+  .feature-panel, .notes-panel { padding: 18px 15px; }
+  .knowledge-card { padding: 15px; }
+  .mobile-settings-button { min-height: 42px; }
 }
-html[data-subject="nursing"] .stats-grid .stat-card.stat-primary .stat-value {
-  color: #572238 !important;
+@media (min-width: 761px) and (max-width: 1050px) {
+  .sidebar { overflow-y: auto; }
+  .main-nav .nav-btn { font-size: 12px; }
 }
-html[data-subject="nursing"] .stats-grid .stat-card.stat-primary .stat-icon {
-  background: #eab9cc !important;
-  color: #843653 !important;
-}
-html[data-subject="nursing"] .stats-grid .stat-card.stat-primary .stat-spark {
-  color: rgba(132, 54, 83, .20) !important;
-}
-html[data-subject="nursing"][data-theme="dark"] .stats-grid .stat-card.stat-primary {
-  border-color: #966078 !important;
-  background: linear-gradient(125deg, #3c2431 0%, #542f42 100%) !important;
-  color: #fff0f5 !important;
-}
-html[data-subject="nursing"][data-theme="dark"] .stats-grid .stat-card.stat-primary .stat-top,
-html[data-subject="nursing"][data-theme="dark"] .stats-grid .stat-card.stat-primary .stat-note {
-  color: #e0bdcb !important;
-}
-html[data-subject="nursing"][data-theme="dark"] .stats-grid .stat-card.stat-primary .stat-value {
-  color: #fff0f5 !important;
-}
-html[data-subject="nursing"][data-theme="dark"] .stats-grid .stat-card.stat-primary .stat-icon {
-  background: #76455c !important;
-  color: #ffe4ed !important;
-}
-html[data-subject="nursing"][data-theme="dark"] .stats-grid .stat-card.stat-primary .stat-spark {
-  color: rgba(255, 215, 229, .22) !important;
-}
+

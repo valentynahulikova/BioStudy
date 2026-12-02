@@ -12,14 +12,14 @@
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="BioStudy">
     <link rel="manifest" href="manifest.webmanifest">
-    <link rel="stylesheet" href="chat.css?v=5">
+    <link rel="stylesheet" href="chat.css?v=6">
 </head>
 <body>
 <div class="app-shell">
     <aside class="sidebar">
         <a class="brand brand-mark-only" href="#" onclick="switchMode('practice'); return false;" aria-label="BioStudy – domů"><span class="brand-mark">b<span>.</span></span></a>
 
-        <div class="sidebar-label">STUDIJNÍ PROSTOR </div>
+        <div class="sidebar-label">STUDIJNÍ PROSTOR</div>
         <nav class="subject-nav" aria-label="Předměty">
             <button class="subject-link active" id="subject-biology" type="button" onclick="openSubject('biology')" aria-current="page">
                 <span class="subject-icon">✳</span><span>Biologie</span><span class="subject-dot"></span>
@@ -36,6 +36,10 @@
             <button type="button" class="nav-btn" data-mode="mistakes" id="nav-mistakes" onclick="switchMode('mistakes')"><span class="nav-icon">↻</span><span>Moje chyby</span><span class="nav-count" id="side-mistake-count">0</span></button>
             <button type="button" class="nav-btn" data-mode="bookmarks" id="nav-bookmarks" onclick="switchMode('bookmarks')"><span class="nav-icon">☆</span><span>Uložené otázky</span><span class="nav-count" id="bookmark-count">0</span></button>
             <button type="button" class="nav-btn" data-mode="overview" id="nav-overview" onclick="switchMode('overview')"><span class="nav-icon">▤</span><span>Přehled k učení</span></button>
+            <button type="button" class="nav-btn" data-mode="smart" id="nav-smart" onclick="switchMode('smart')"><span class="nav-icon">↻</span><span>Chytré opakování</span><span class="nav-count" id="smart-count">0</span></button>
+            <button type="button" class="nav-btn" data-mode="exam" id="nav-exam" onclick="switchMode('exam')"><span class="nav-icon">◷</span><span>Simulace zkoušky</span></button>
+            <button type="button" class="nav-btn" data-mode="knowledge" id="nav-knowledge" onclick="switchMode('knowledge')"><span class="nav-icon">▥</span><span>Moje znalosti</span></button>
+            <button type="button" class="nav-btn" data-mode="notes" id="nav-notes" onclick="switchMode('notes')"><span class="nav-icon">✎</span><span>Studijní poznámky</span></button>
         </nav>
 
         <div class="sidebar-bottom">
@@ -44,7 +48,8 @@
         </div>
     </aside>
 
-    <main class="main-area">
+    <button type="button" class="mobile-settings-button" onclick="switchMode('settings')" aria-label="Otevřít nastavení"><span aria-hidden="true">⚙</span><span>Nastavení</span></button>
+<main class="main-area">
 <div class="page-content">
             <section class="welcome-row">
                 <div>
@@ -58,7 +63,7 @@
                     <div class="stat-top"><span>Otázky v databázi</span><span class="stat-icon">▤</span></div>
                     <div class="stat-value" id="stat-total">265</div>
                     <div class="stat-note">Připravené k procvičování</div>
-                    <div class="stat-spark">✳</div>
+                    <svg class="stat-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5 14.6 9.4 22.5 12l-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6L12 1.5Z" fill="currentColor"/></svg>
                 </article>
                 <article class="stat-card">
                     <div class="stat-top"><span>Moje chyby</span><span class="stat-icon soft-orange">↻</span></div>
@@ -73,7 +78,7 @@
             </section>
 
             <section id="filter-section" class="filter-panel">
-                <div class="filter-heading"><div><span class="section-kicker">NASTAV SI UČENÍ</span><h2>Vyber si, co chceš procvičit</h2></div><span class="filter-spark">✳</span></div>
+                <div class="filter-heading"><div><span class="section-kicker">NASTAV SI UČENÍ</span><h2>Vyber si, co chceš procvičit</h2></div><svg class="filter-spark" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.5 14.6 9.4 22.5 12l-7.9 2.6L12 22.5l-2.6-7.9L1.5 12l7.9-2.6L12 1.5Z" fill="currentColor"/></svg></div>
                 <div class="filter-controls">
                     <div class="filter-group"><label for="category-select">Hlavní okruh</label><select id="category-select" onchange="handleCategoryChange()">
                         <option value="all">Všechny okruhy</option><option value="Buňka">Buňka, mikrobiologie a genetika</option><option value="Člověk">Člověk (anatomie a fyziologie)</option><option value="Zvířata">Zvířata (zoologie)</option><option value="Rostliny a ekologie">Rostliny, houby a ekologie</option>
@@ -93,6 +98,7 @@
                     <p class="answer-hint">Vyber jednu správnou odpověď.</p>
                     <div id="options-container" class="options-grid"></div>
                     <div id="feedback-box" class="feedback hidden"></div>
+                    <div class="simple-explain-area"><button type="button" id="simple-explain-btn" class="btn secondary hidden" onclick="toggleSimpleExplanation()">Vysvětli mi to jednoduše</button><div id="simple-explanation" class="simple-explanation hidden" aria-live="polite"></div></div>
                     <div class="quiz-footer"><button type="button" id="prev-btn" class="btn secondary" onclick="prevQuestion()">← Předchozí</button><button type="button" id="next-btn" class="btn primary" onclick="nextQuestion()">Další otázka <span>→</span></button></div>
                 </div>
             </section>
@@ -110,6 +116,38 @@
                 <div class="overview-header"><span class="section-kicker">OPAKOVÁNÍ</span><h2>Přehled otázek ke studiu</h2><p>Zadání se zvýrazněnou správnou odpovědí pro rychlé opakování.</p></div>
                 <div id="overview-list"></div>
             </section>
+            <section id="smart-review-section" class="feature-section hidden">
+                <div class="feature-heading"><span class="section-kicker">CHYTRÉ OPAKOVÁNÍ</span><h2>Vrať se k tomu ve správný čas</h2><p>Otázky se po procvičení zařazují do opakování podle toho, jak se ti dařilo. Po chybě se vrátí dříve, po správné odpovědi se interval postupně prodlužuje.</p></div>
+                <div class="feature-summary-card"><div><span class="summary-eyebrow">PŘIPRAVENO K OPAKOVÁNÍ</span><strong id="smart-due-count">0 otázek</strong><p id="smart-due-description">Po prvním procvičení se tu začnou objevovat otázky k opakování.</p></div><button type="button" id="smart-start-button" class="btn primary" onclick="startSmartReview()">Začít opakování</button></div>
+                <div class="feature-tip">Plán opakování se ukládá v tomto prohlížeči. Pro synchronizaci mezi zařízeními bude potřeba později přidat osobní účet.</div>
+            </section>
+
+            <section id="exam-section" class="feature-section hidden">
+                <div id="exam-intro" class="feature-panel">
+                    <span class="section-kicker">NANEČISTO JAKO U PŘIJÍMAČEK</span><h2>Simulace přijímací zkoušky</h2><p>Čeká tě náhodný výběr otázek bez průběžného prozrazování správných odpovědí. Výsledek a vysvětlení uvidíš až po odevzdání.</p>
+                    <div class="exam-settings-row"><label>Počet otázek<select id="exam-count"><option value="20">20 otázek</option><option value="30" selected>30 otázek</option><option value="40">40 otázek</option><option value="50">50 otázek</option></select></label><label>Časový limit<select id="exam-duration"><option value="20">20 minut</option><option value="30" selected>30 minut</option><option value="40">40 minut</option><option value="50">50 minut</option></select></label></div>
+                    <button type="button" class="btn primary exam-start" onclick="startExam()">Spustit simulaci <span>→</span></button>
+                    <p class="feature-tip">Jde o tréninkovou simulaci vytvořenou z dostupné databáze BioStudy, nikoli o přesnou kopii oficiálního testu.</p>
+                </div>
+                <div id="exam-active" class="feature-panel hidden">
+                    <div class="exam-topline"><strong id="exam-counter">Otázka 1 / 30</strong><strong id="exam-clock" class="exam-clock">30:00</strong></div><div class="progress-track"><div id="exam-progress-fill" class="progress-fill"></div></div>
+                    <span id="exam-category" class="badge">Kategorie</span><h2 id="exam-question" class="exam-question">Otázka</h2><div id="exam-options" class="options-grid"></div>
+                    <div class="exam-bottomline"><button type="button" class="btn secondary" id="exam-prev" onclick="moveExam(-1)">← Předchozí</button><button type="button" class="btn primary" id="exam-next" onclick="moveExam(1)">Další otázka →</button></div>
+                    <button type="button" class="btn secondary exam-submit" onclick="finishExam(false)">Odevzdat a vyhodnotit</button>
+                </div>
+                <div id="exam-result" class="feature-panel hidden"></div>
+            </section>
+
+            <section id="knowledge-section" class="feature-section hidden">
+                <div class="feature-heading"><span class="section-kicker">TVŮJ STUDIJNÍ POKROK</span><h2>Přehled znalostí podle témat</h2><p>Úspěšnost se počítá z tvých zodpovězených otázek. U každého tématu uvidíš také, kolik otázek už máš procvičeno.</p></div>
+                <div id="knowledge-overview" class="knowledge-list"></div>
+            </section>
+
+            <section id="notes-section" class="feature-section hidden">
+                <div class="feature-heading"><span class="section-kicker">MOJE STUDIUM</span><h2>Moje studijní poznámky</h2><p>Piš si vlastní poznámky k jednotlivým tématům. Změny se ukládají automaticky.</p></div>
+                <div class="feature-panel notes-panel"><label for="notes-topic">Téma poznámky</label><select id="notes-topic" onchange="loadStudyNote()"></select><label for="notes-text">Tvoje poznámky</label><textarea id="notes-text" rows="9" placeholder="Napiš si sem důležité informace, mnemotechnické pomůcky nebo otázky, ke kterým se chceš vrátit…" oninput="saveStudyNote()"></textarea><div class="notes-footer"><span id="notes-save-status" role="status">Poznámky se ukládají automaticky.</span><button type="button" class="btn secondary" onclick="downloadStudyNotes()">Stáhnout poznámky</button></div></div>
+            </section>
+
             <section id="nursing-section" class="nursing-panel hidden">
                 <div class="nursing-mark">♡</div>
                 <span class="section-kicker nursing-kicker">NOVÝ STUDIJNÍ OKRUH</span>
@@ -715,7 +753,8 @@ function renderQuizQuestion() {
     });
 
     document.getElementById('prev-btn').disabled = currentIndex === 0;
-    document.getElementById('next-btn').disabled = currentIndex === filteredQuestions.length - 1;
+    document.getElementById('next-btn').disabled = currentIndex === filteredQuestions.length - 1 && currentMode !== 'smart-active';
+    if (currentMode === 'smart-active' && currentIndex === filteredQuestions.length - 1) document.getElementById('next-btn').textContent = 'Dokončit opakování';
 }
 
 function buildShortExplanation(qObj) {
@@ -909,6 +948,465 @@ function renderOverview() {
         list.appendChild(item);
     });
 }
+
+
+/* ==========================================================
+   STUDIJNÍ FUNKCE — chytré opakování, simulace, znalosti, poznámky
+   Data se nyní ukládají lokálně. Cloud synchronizace bude vyžadovat účet.
+   ========================================================== */
+const BIOSTUDY_STORAGE = {
+    progress: 'biostudy_question_progress_v2',
+    notes: 'biostudy_study_notes_v1',
+    examHistory: 'biostudy_exam_history_v1'
+};
+function readStudyStorage(key, fallback) {
+    try { const raw = localStorage.getItem(key); return raw ? JSON.parse(raw) : fallback; }
+    catch (error) { console.warn('BioStudy: uložená data se nepodařilo načíst.', error); return fallback; }
+}
+let questionProgress = readStudyStorage(BIOSTUDY_STORAGE.progress, {});
+let studyNotes = readStudyStorage(BIOSTUDY_STORAGE.notes, {});
+let examHistory = readStudyStorage(BIOSTUDY_STORAGE.examHistory, []);
+let examState = null;
+let examTimerId = null;
+let simpleExplanationOpen = false;
+let questionAdvanceTimer = null;
+
+function persistStudyProgress() { localStorage.setItem(BIOSTUDY_STORAGE.progress, JSON.stringify(questionProgress)); }
+function getQuestionProgress(questionId) { return questionProgress[String(questionId)] || { attempts: 0, correct: 0, wrong: 0, streak: 0, intervalDays: 0, dueAt: null }; }
+function recordQuestionResult(question, isCorrect) {
+    const id = String(question.id);
+    const item = getQuestionProgress(question.id);
+    item.attempts += 1;
+    item.lastAnsweredAt = Date.now();
+    item.lastResult = isCorrect ? 'correct' : 'wrong';
+    if (isCorrect) {
+        item.correct += 1;
+        item.streak = (item.streak || 0) + 1;
+        const intervals = [1, 3, 7, 14, 30, 45];
+        item.intervalDays = intervals[Math.min(item.streak - 1, intervals.length - 1)];
+    } else {
+        item.wrong += 1;
+        item.streak = 0;
+        item.intervalDays = 1;
+    }
+    item.dueAt = Date.now() + item.intervalDays * 24 * 60 * 60 * 1000;
+    questionProgress[id] = item;
+    persistStudyProgress();
+    updateSmartReviewCount();
+}
+function getDueQuestions() {
+    const now = Date.now();
+    return questionsDB.filter(q => {
+        const item = questionProgress[String(q.id)];
+        return item && item.dueAt && item.dueAt <= now;
+    });
+}
+function updateSmartReviewCount() {
+    const due = activeSubject === 'biology' ? getDueQuestions().length : 0;
+    const count = document.getElementById('smart-count');
+    if (count) count.textContent = due;
+    const dueCount = document.getElementById('smart-due-count');
+    if (dueCount) dueCount.textContent = `${due} ${due === 1 ? 'otázka' : (due >= 2 && due <= 4 ? 'otázky' : 'otázek')}`;
+    const desc = document.getElementById('smart-due-description');
+    if (desc) desc.textContent = due ? 'Tyto otázky už mají podle tvého studijního plánu přijít na řadu.' : 'Zatím nemáš žádné otázky po termínu opakování. Procvičuj dál a plán se začne postupně plnit.';
+    const start = document.getElementById('smart-start-button');
+    if (start) { start.disabled = !due; start.textContent = due ? 'Začít opakování →' : 'Zatím není co opakovat'; }
+}
+function startSmartReview() {
+    const due = shuffleArray(getDueQuestions());
+    if (!due.length) { updateSmartReviewCount(); return; }
+    currentMode = 'smart-active';
+    filteredQuestions = due;
+    currentIndex = 0;
+    document.getElementById('smart-review-section').classList.add('hidden');
+    document.getElementById('quiz-section').classList.remove('hidden');
+    document.getElementById('page-title').textContent = 'Chytré opakování';
+    document.getElementById('page-subtitle').textContent = 'Otázky, které je právě vhodné zopakovat.';
+    renderQuizQuestion();
+}
+
+function buildSimpleExplanation(qObj) {
+    const answer = qObj.opts[qObj.ans];
+    const detail = (qObj.explanation || buildShortExplanation(qObj)).trim();
+    return `Zapamatuj si: ${answer}. ${detail}`;
+}
+function toggleSimpleExplanation() {
+    if (questionAdvanceTimer) { clearTimeout(questionAdvanceTimer); questionAdvanceTimer = null; }
+    const qObj = filteredQuestions[currentIndex];
+    if (!qObj || !answeredCurrent) return;
+    const panel = document.getElementById('simple-explanation');
+    const button = document.getElementById('simple-explain-btn');
+    if (!panel || !button) return;
+    simpleExplanationOpen = !simpleExplanationOpen;
+    if (simpleExplanationOpen) {
+        panel.textContent = buildSimpleExplanation(qObj);
+        panel.classList.remove('hidden');
+        button.textContent = 'Skrýt vysvětlení';
+    } else {
+        panel.classList.add('hidden');
+        button.textContent = 'Vysvětli mi to jednoduše';
+    }
+}
+
+function getAllTopicOptions() {
+    const topics = new Set(questionsDB.map(q => `${q.cat} — ${q.sub}`));
+    return [...topics].sort((a,b) => a.localeCompare(b, 'cs'));
+}
+function renderKnowledgeOverview() {
+    const container = document.getElementById('knowledge-overview');
+    if (!container) return;
+    container.replaceChildren();
+    const categories = [...new Set(questionsDB.map(q => q.cat))];
+    categories.forEach(category => {
+        const categoryQs = questionsDB.filter(q => q.cat === category);
+        const attempted = categoryQs.reduce((sum, q) => sum + getQuestionProgress(q.id).attempts, 0);
+        const correct = categoryQs.reduce((sum, q) => sum + getQuestionProgress(q.id).correct, 0);
+        const accuracy = attempted ? Math.round((correct / attempted) * 100) : null;
+        const card = document.createElement('article');
+        card.className = 'knowledge-card';
+        const heading = document.createElement('div'); heading.className = 'knowledge-heading';
+        const title = document.createElement('strong'); title.textContent = category;
+        const score = document.createElement('span'); score.textContent = accuracy === null ? 'Zatím neprocvičeno' : `${accuracy}% úspěšnost`;
+        heading.append(title, score);
+        const track = document.createElement('div'); track.className = 'knowledge-track';
+        const fill = document.createElement('span'); fill.style.width = `${accuracy ?? 0}%`; track.append(fill);
+        const meta = document.createElement('p'); meta.textContent = `Procvičeno ${new Set(categoryQs.filter(q => getQuestionProgress(q.id).attempts > 0).map(q => q.id)).size} z ${categoryQs.length} otázek · ${attempted} odpovědí celkem`;
+        card.append(heading, track, meta);
+        const subs = [...new Set(categoryQs.map(q => q.sub))];
+        const subWrap = document.createElement('div'); subWrap.className = 'knowledge-subtopics';
+        subs.forEach(sub => {
+            const qs = categoryQs.filter(q => q.sub === sub);
+            const a = qs.reduce((sum,q) => sum + getQuestionProgress(q.id).attempts, 0);
+            const c = qs.reduce((sum,q) => sum + getQuestionProgress(q.id).correct, 0);
+            const pct = a ? Math.round(c / a * 100) : null;
+            const row = document.createElement('div'); row.className = 'knowledge-subtopic';
+            const name = document.createElement('span'); name.textContent = sub;
+            const value = document.createElement('span'); value.textContent = pct === null ? '—' : `${pct}%`;
+            row.append(name, value); subWrap.append(row);
+        });
+        card.append(subWrap); container.append(card);
+    });
+}
+function currentNotesKey() {
+    const select = document.getElementById('notes-topic');
+    return `${activeSubject}::${select ? select.value : 'Obecné poznámky'}`;
+}
+function renderNotesTopics() {
+    const select = document.getElementById('notes-topic');
+    if (!select) return;
+    const previous = select.value;
+    select.replaceChildren();
+    const values = activeSubject === 'biology' ? getAllTopicOptions() : ['Obecné ošetřovatelství'];
+    values.forEach(value => { const option = document.createElement('option'); option.value = value; option.textContent = value; select.append(option); });
+    if (values.includes(previous)) select.value = previous;
+    loadStudyNote();
+}
+function loadStudyNote() {
+    const key = currentNotesKey();
+    const area = document.getElementById('notes-text');
+    const status = document.getElementById('notes-save-status');
+    if (!area) return;
+    area.value = studyNotes[key] || '';
+    if (status) status.textContent = studyNotes[key] ? 'Poznámka je uložená v tomto zařízení.' : 'Zatím bez poznámky. Každá změna se uloží automaticky.';
+}
+function saveStudyNote() {
+    const area = document.getElementById('notes-text');
+    const status = document.getElementById('notes-save-status');
+    if (!area) return;
+    const key = currentNotesKey();
+    studyNotes[key] = area.value;
+    localStorage.setItem(BIOSTUDY_STORAGE.notes, JSON.stringify(studyNotes));
+    if (status) status.textContent = `Uloženo ${new Date().toLocaleTimeString('cs-CZ', {hour:'2-digit', minute:'2-digit'})} · v tomto zařízení`;
+}
+function downloadStudyNotes() {
+    const entries = Object.entries(studyNotes).filter(([, value]) => value && value.trim());
+    const text = entries.map(([key, value]) => `${key.replace('::', ' / ')}\n${value}`).join('\n\n--------------------\n\n') || 'Zatím nemáš žádné uložené poznámky.';
+    const blob = new Blob([text], {type:'text/plain;charset=utf-8'});
+    const url = URL.createObjectURL(blob);
+    const link = document.createElement('a'); link.href = url; link.download = 'BioStudy-poznamky.txt'; link.click();
+    URL.revokeObjectURL(url);
+}
+
+/* Přijímací simulace: odpovědi se nevyhodnocují průběžně. */
+function startExam() {
+    if (activeSubject !== 'biology') { alert('Pro Všeobecné ošetřovatelství zatím nejsou nahrané otázky.'); return; }
+    const count = Math.min(Number(document.getElementById('exam-count').value) || 30, questionsDB.length);
+    const minutes = Number(document.getElementById('exam-duration').value) || 30;
+    examState = { questions: shuffleArray(questionsDB).slice(0, count), index: 0, answers: {}, remaining: minutes * 60, finished: false, shuffledOptions: [] };
+    document.getElementById('exam-intro').classList.add('hidden');
+    document.getElementById('exam-result').classList.add('hidden');
+    document.getElementById('exam-active').classList.remove('hidden');
+    renderExamQuestion();
+    updateExamClock();
+    clearInterval(examTimerId);
+    examTimerId = setInterval(() => {
+        if (!examState || examState.finished) return;
+        examState.remaining -= 1;
+        updateExamClock();
+        if (examState.remaining <= 0) finishExam(true);
+    }, 1000);
+}
+function updateExamClock() {
+    const clock = document.getElementById('exam-clock');
+    if (!clock || !examState) return;
+    const mins = Math.floor(examState.remaining / 60).toString().padStart(2,'0');
+    const secs = (examState.remaining % 60).toString().padStart(2,'0');
+    clock.textContent = `${mins}:${secs}`;
+    clock.classList.toggle('is-urgent', examState.remaining <= 5 * 60);
+}
+function renderExamQuestion() {
+    if (!examState) return;
+    const q = examState.questions[examState.index];
+    const number = examState.index + 1;
+    document.getElementById('exam-counter').textContent = `Otázka ${number} / ${examState.questions.length}`;
+    document.getElementById('exam-category').textContent = `${q.cat} / ${q.sub}`;
+    document.getElementById('exam-question').textContent = q.q;
+    document.getElementById('exam-progress-fill').style.width = `${number / examState.questions.length * 100}%`;
+    let opts = q.opts.map((text, originalIndex) => ({text, originalIndex}));
+    opts = shuffleArray(opts);
+    examState.shuffledOptions = opts;
+    const container = document.getElementById('exam-options'); container.replaceChildren();
+    const selected = examState.answers[String(q.id)];
+    opts.forEach((opt, index) => {
+        const button = document.createElement('button'); button.type = 'button'; button.className = 'option-btn exam-option';
+        if (selected === opt.originalIndex) button.classList.add('selected');
+        const letter = document.createElement('span'); letter.className = 'opt-letter'; letter.textContent = ['A','B','C','D'][index];
+        const text = document.createElement('span'); text.className = 'opt-text'; text.textContent = opt.text;
+        button.append(letter, text);
+        button.onclick = () => { examState.answers[String(q.id)] = opt.originalIndex; renderExamQuestion(); };
+        container.append(button);
+    });
+    document.getElementById('exam-prev').disabled = examState.index === 0;
+    const examNextButton = document.getElementById('exam-next');
+    const isLastExamQuestion = examState.index === examState.questions.length - 1;
+    examNextButton.textContent = isLastExamQuestion ? 'Vyhodnotit test' : 'Další otázka →';
+    examNextButton.onclick = () => isLastExamQuestion ? finishExam(false) : moveExam(1);
+}
+function moveExam(direction) {
+    if (!examState) return;
+    const next = examState.index + direction;
+    if (next < 0 || next >= examState.questions.length) return;
+    examState.index = next; renderExamQuestion();
+}
+function finishExam(timeExpired) {
+    if (!examState || examState.finished) return;
+    examState.finished = true; clearInterval(examTimerId);
+    let correct = 0; let answered = 0;
+    const review = [];
+    examState.questions.forEach(q => {
+        const chosen = examState.answers[String(q.id)];
+        const isAnswered = Number.isInteger(chosen);
+        const isCorrect = isAnswered && chosen === q.ans;
+        if (isAnswered) answered++;
+        if (isCorrect) correct++;
+        if (isAnswered) recordQuestionResult(q, isCorrect);
+        if (!isCorrect) review.push({q, chosen});
+    });
+    const percent = Math.round(correct / examState.questions.length * 100);
+    const record = {date: new Date().toISOString(), total: examState.questions.length, answered, correct, percent};
+    examHistory.unshift(record); examHistory = examHistory.slice(0, 10);
+    localStorage.setItem(BIOSTUDY_STORAGE.examHistory, JSON.stringify(examHistory));
+    const result = document.getElementById('exam-result'); result.replaceChildren();
+    const kicker = document.createElement('span'); kicker.className = 'section-kicker'; kicker.textContent = timeExpired ? 'ČASOVÝ LIMIT VYPRŠEL' : 'SIMULACE DOKONČENA';
+    const title = document.createElement('h2'); title.textContent = 'Tvoje výsledky';
+    const score = document.createElement('div'); score.className = 'exam-score'; score.textContent = `${percent} %`;
+    const summary = document.createElement('p'); summary.textContent = `Správně ${correct} z ${examState.questions.length} otázek · zodpovězeno ${answered} · bez odpovědi ${examState.questions.length - answered}.`;
+    result.append(kicker, title, score, summary);
+    const heading = document.createElement('h3'); heading.textContent = review.length ? 'Otázky k zopakování' : 'Výborně, všechny odpovědi byly správné!'; result.append(heading);
+    review.forEach(({q, chosen}) => {
+        const item = document.createElement('article'); item.className = 'exam-review-item';
+        const question = document.createElement('strong'); question.textContent = q.q;
+        const your = document.createElement('p'); your.textContent = Number.isInteger(chosen) ? `Tvoje odpověď: ${q.opts[chosen]}` : 'Bez odpovědi';
+        const answer = document.createElement('p'); answer.className = 'exam-correct-answer'; answer.textContent = `Správná odpověď: ${q.opts[q.ans]}`;
+        const why = document.createElement('p'); why.textContent = q.explanation || buildShortExplanation(q);
+        item.append(question, your, answer, why); result.append(item);
+    });
+    const again = document.createElement('button'); again.type = 'button'; again.className = 'btn primary'; again.textContent = 'Zkusit další simulaci'; again.onclick = () => { examState = null; document.getElementById('exam-result').classList.add('hidden'); document.getElementById('exam-intro').classList.remove('hidden'); };
+    result.append(again);
+    document.getElementById('exam-active').classList.add('hidden'); result.classList.remove('hidden');
+    updateSmartReviewCount(); updateDashboardStats(); renderKnowledgeOverview();
+}
+
+/* Navigace, včetně zachování přístupu k nastavení na telefonu. */
+function switchMode(mode) {
+    if (activeSubject === 'nursing' && !['settings','notes'].includes(mode)) {
+        currentMode = mode;
+        document.querySelectorAll('.nav-btn[data-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+        ['filter-section','quiz-section','settings-section','overview-section','smart-review-section','exam-section','knowledge-section','notes-section'].forEach(id => document.getElementById(id)?.classList.add('hidden'));
+        document.getElementById('nursing-section').classList.remove('hidden');
+        document.getElementById('page-title').textContent = 'Všeobecné ošetřovatelství';
+        document.getElementById('page-subtitle').textContent = 'Tento studijní okruh čeká na tvoje podklady.';
+        const p = document.querySelector('#nursing-section p'); if (p) p.textContent = mode === 'exam' ? 'Simulace zkoušky bude dostupná po doplnění otázek z ošetřovatelství.' : 'Procvičování, chytré opakování a přehled znalostí se zpřístupní po doplnění otázek z ošetřovatelství. Vlastní poznámky můžeš používat už nyní.';
+        return;
+    }
+    currentMode = mode;
+    const sections = ['filter-section','quiz-section','settings-section','overview-section','nursing-section','smart-review-section','exam-section','knowledge-section','notes-section'];
+    sections.forEach(id => document.getElementById(id)?.classList.add('hidden'));
+    document.querySelectorAll('.nav-btn[data-mode]').forEach(btn => btn.classList.toggle('active', btn.dataset.mode === mode));
+    const headings = {
+        practice: ['Procvičování','Ověř si, co už umíš.'],
+        mistakes: ['Moje chyby','Vrať se k otázkám, které potřebují ještě trochu pozornosti.'],
+        bookmarks: ['Uložené otázky','Tvoje osobní sbírka otázek k opakování.'],
+        overview: ['Přehled k učení','Všechny otázky přehledně na jednom místě.'],
+        smart: ['Chytré opakování','Otázky se vracejí podle tvého tempa učení.'],
+        exam: ['Simulace přijímací zkoušky','Vyzkoušej si test na čas.'],
+        knowledge: ['Moje znalosti','Zjisti, ve kterých tématech se ti daří a co chce procvičit.'],
+        notes: ['Studijní poznámky','Tvoje vlastní shrnutí a mnemotechnické pomůcky.'],
+        settings: ['Nastavení','Uprav si aplikaci podle svého stylu učení.']
+    };
+    document.getElementById('page-title').textContent = headings[mode]?.[0] || 'BioStudy';
+    document.getElementById('page-subtitle').textContent = headings[mode]?.[1] || '';
+    if (mode === 'practice') { document.getElementById('filter-section').classList.remove('hidden'); document.getElementById('quiz-section').classList.remove('hidden'); applyFilters(); }
+    else if (mode === 'mistakes') { document.getElementById('quiz-section').classList.remove('hidden'); loadMistakesMode(); }
+    else if (mode === 'bookmarks') { document.getElementById('quiz-section').classList.remove('hidden'); loadBookmarksMode(); }
+    else if (mode === 'overview') { document.getElementById('filter-section').classList.remove('hidden'); document.getElementById('overview-section').classList.remove('hidden'); applyFilters(); }
+    else if (mode === 'smart') { document.getElementById('smart-review-section').classList.remove('hidden'); updateSmartReviewCount(); }
+    else if (mode === 'exam') { document.getElementById('exam-section').classList.remove('hidden'); if (examState && !examState.finished) { document.getElementById('exam-intro').classList.add('hidden'); document.getElementById('exam-active').classList.remove('hidden'); renderExamQuestion(); } }
+    else if (mode === 'knowledge') { document.getElementById('knowledge-section').classList.remove('hidden'); renderKnowledgeOverview(); }
+    else if (mode === 'notes') { document.getElementById('notes-section').classList.remove('hidden'); renderNotesTopics(); }
+    else if (mode === 'settings') { document.getElementById('settings-section').classList.remove('hidden'); }
+    const activeNav = document.querySelector(`.nav-btn[data-mode="${mode}"]`);
+    if (activeNav && window.matchMedia('(max-width: 760px)').matches) activeNav.scrollIntoView({block:'nearest', inline:'nearest', behavior:'smooth'});
+}
+function openSubject(subject) {
+    const nursing = subject === 'nursing';
+    activeSubject = nursing ? 'nursing' : 'biology';
+    localStorage.setItem('biostudy_active_subject', activeSubject);
+    setSubjectTheme(activeSubject);
+    document.getElementById('subject-biology').classList.toggle('active', !nursing);
+    document.getElementById('subject-nursing').classList.toggle('active', nursing);
+    document.getElementById('subject-biology').toggleAttribute('aria-current', !nursing);
+    document.getElementById('subject-nursing').toggleAttribute('aria-current', nursing);
+    if (nursing) switchMode('practice'); else switchMode('practice');
+}
+function renderQuizQuestion() {
+    const emptyMsg = document.getElementById('empty-msg');
+    const quizCard = document.getElementById('quiz-card');
+    if (!filteredQuestions.length) {
+        emptyMsg.classList.remove('hidden'); quizCard.classList.add('hidden');
+        let msg = 'Momentálně zde nejsou žádné otázky.';
+        if (currentMode === 'mistakes') msg = 'Nemáš uložené žádné chyby. Skvělá práce!';
+        else if (currentMode === 'bookmarks') msg = 'Zatím nemáš uložené žádné otázky. Ulož si je hvězdičkou při procvičování.';
+        else if (currentMode === 'smart-active') msg = 'Opakování pro dnešek máš hotové. Nové otázky se objeví podle tvých dalších výsledků.';
+        else msg = 'V této kategorii nejsou žádné otázky. Zkus změnit filtr nebo hledaný výraz.';
+        document.getElementById('empty-desc').textContent = msg;
+        return;
+    }
+    emptyMsg.classList.add('hidden'); quizCard.classList.remove('hidden');
+    answeredCurrent = false; simpleExplanationOpen = false;
+    if (currentIndex >= filteredQuestions.length) currentIndex = 0;
+    const qObj = filteredQuestions[currentIndex];
+    document.getElementById('q-badge').textContent = `${qObj.cat} / ${qObj.sub} (č. ${qObj.id})`;
+    document.getElementById('q-progress').textContent = `${currentIndex + 1} / ${filteredQuestions.length}`;
+    document.getElementById('q-text').textContent = qObj.q;
+    document.getElementById('quiz-progress-fill').style.width = `${((currentIndex + 1) / filteredQuestions.length) * 100}%`;
+    updateBookmarkButton();
+    const feedback = document.getElementById('feedback-box'); feedback.className = 'feedback hidden'; feedback.replaceChildren();
+    const simpleBtn = document.getElementById('simple-explain-btn'); if (simpleBtn) { simpleBtn.classList.add('hidden'); simpleBtn.textContent = 'Vysvětli mi to jednoduše'; }
+    const simpleBox = document.getElementById('simple-explanation'); if (simpleBox) { simpleBox.classList.add('hidden'); simpleBox.textContent = ''; }
+    let options = qObj.opts.map((text,index) => ({text,isCorrect:index === qObj.ans}));
+    options = shuffleArray(options); currentShuffledOptions = options;
+    const container = document.getElementById('options-container'); container.replaceChildren();
+    options.forEach((opt,idx) => {
+        const btn = document.createElement('button'); btn.type = 'button'; btn.className = 'option-btn';
+        const letter = document.createElement('span'); letter.className = 'opt-letter'; letter.textContent = ['A','B','C','D'][idx];
+        const text = document.createElement('span'); text.className = 'opt-text'; text.textContent = opt.text;
+        btn.append(letter,text); btn.onclick = () => checkAnswer(idx); container.append(btn);
+    });
+    document.getElementById('prev-btn').disabled = currentIndex === 0;
+    document.getElementById('next-btn').disabled = currentIndex === filteredQuestions.length - 1 && currentMode !== 'smart-active';
+    if (currentMode === 'smart-active' && currentIndex === filteredQuestions.length - 1) document.getElementById('next-btn').textContent = 'Dokončit opakování';
+}
+function checkAnswer(selectedIndex) {
+    if (answeredCurrent || !filteredQuestions[currentIndex]) return;
+    answeredCurrent = true;
+    const qObj = filteredQuestions[currentIndex];
+    const isCorrect = currentShuffledOptions[selectedIndex].isCorrect;
+    document.querySelectorAll('#options-container .option-btn').forEach((btn,idx) => {
+        btn.disabled = true;
+        if (currentShuffledOptions[idx].isCorrect) btn.classList.add('correct');
+        else if (idx === selectedIndex) btn.classList.add('wrong');
+    });
+    recordQuestionResult(qObj, isCorrect);
+    const feedback = document.getElementById('feedback-box'); feedback.classList.remove('hidden'); feedback.replaceChildren();
+    if (isCorrect) {
+        feedback.classList.add('success'); feedback.textContent = 'Správně! Výborně.';
+        mistakeIds = mistakeIds.filter(id => id !== qObj.id); saveMistakes();
+    } else {
+        const result = document.createElement('strong'); result.className = 'feedback-title'; result.textContent = 'Nesprávná odpověď';
+        const answer = document.createElement('p'); answer.className = 'feedback-correct-answer'; answer.textContent = `Správná odpověď: ${qObj.opts[qObj.ans]}`;
+        const title = document.createElement('strong'); title.className = 'feedback-explanation-title'; title.textContent = 'Proč je to tak?';
+        const explanation = document.createElement('p'); explanation.className = 'feedback-explanation'; explanation.textContent = qObj.explanation || buildShortExplanation(qObj);
+        feedback.classList.add('error'); feedback.append(result,answer,title,explanation);
+        if (!mistakeIds.includes(qObj.id)) mistakeIds.push(qObj.id);
+        saveMistakes();
+    }
+    const simpleBtn = document.getElementById('simple-explain-btn'); if (simpleBtn) simpleBtn.classList.remove('hidden');
+    updateSmartReviewCount(); renderKnowledgeOverview();
+    const nextButton = document.getElementById('next-btn');
+    if (currentMode === 'smart-active' && currentIndex === filteredQuestions.length - 1) {
+        nextButton.disabled = false; nextButton.innerHTML = 'Dokončit opakování ✓';
+    }
+    if (isCorrect && autoNextEnabled && currentIndex < filteredQuestions.length - 1) {
+        if (questionAdvanceTimer) clearTimeout(questionAdvanceTimer);
+        questionAdvanceTimer = setTimeout(() => {
+            questionAdvanceTimer = null;
+            if (answeredCurrent && !simpleExplanationOpen && currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuizQuestion(); }
+        }, 2500);
+    }
+}
+function saveMistakes() { localStorage.setItem('uk_bio_mistakes', JSON.stringify(mistakeIds)); updateMistakeCounter(); }
+function updateMistakeCounter() {
+    const side = document.getElementById('side-mistake-count'); if (side) side.textContent = mistakeIds.length;
+    const bookmark = document.getElementById('bookmark-count'); if (bookmark) bookmark.textContent = bookmarkedIds.length;
+    updateDashboardStats(); updateSmartReviewCount();
+}
+function nextQuestion() {
+    if (currentIndex < filteredQuestions.length - 1) { currentIndex++; renderQuizQuestion(); }
+    else if (currentMode === 'smart-active') { document.getElementById('quiz-card').classList.add('hidden'); document.getElementById('empty-msg').classList.remove('hidden'); document.getElementById('empty-desc').textContent = 'Dnešní chytré opakování máš hotové. Skvělá práce!'; updateSmartReviewCount(); }
+}
+function prevQuestion() { if (currentIndex > 0) { currentIndex--; renderQuizQuestion(); } }
+function toggleDarkMode() {
+    const isDark = document.getElementById('dark-mode-toggle').checked;
+    document.documentElement.setAttribute('data-theme', isDark ? 'dark' : 'light');
+    localStorage.setItem('uk_bio_theme', isDark ? 'dark' : 'light'); setSubjectTheme(activeSubject);
+}
+function renderOverview() {
+    const list = document.getElementById('overview-list'); list.replaceChildren();
+    filteredQuestions.forEach(q => {
+        const item = document.createElement('article'); item.className = 'card overview-item';
+        const meta = document.createElement('div'); meta.className = 'overview-meta'; meta.textContent = `${q.cat} / ${q.sub} • Otázka č. ${q.id}`;
+        const question = document.createElement('div'); question.className = 'overview-q'; question.textContent = q.q;
+        const opts = document.createElement('ul'); opts.className = 'overview-opts';
+        q.opts.forEach((opt,i) => { const li = document.createElement('li'); if (i === q.ans) li.className = 'right-ans'; li.textContent = `${['A','B','C','D'][i]}) ${opt}`; opts.append(li); });
+        item.append(meta,question,opts); list.append(item);
+    });
+}
+
+/* Udržujeme i původní ovládání filtrů a přidáváme nové úvodní přehledy. */
+window.onload = () => {
+    const savedTheme = localStorage.getItem('uk_bio_theme') || 'light';
+    document.documentElement.setAttribute('data-theme', savedTheme);
+    document.getElementById('dark-mode-toggle').checked = savedTheme === 'dark';
+    const savedAutoNext = localStorage.getItem('uk_bio_autonext');
+    if (savedAutoNext !== null) { autoNextEnabled = savedAutoNext === 'true'; document.getElementById('auto-next-toggle').checked = autoNextEnabled; }
+    const savedSubject = localStorage.getItem('biostudy_active_subject') || 'biology';
+    activeSubject = savedSubject;
+    setSubjectTheme(activeSubject);
+    document.getElementById('subject-biology').classList.toggle('active', activeSubject === 'biology');
+    document.getElementById('subject-nursing').classList.toggle('active', activeSubject === 'nursing');
+    document.getElementById('subject-biology').toggleAttribute('aria-current', activeSubject === 'biology');
+    document.getElementById('subject-nursing').toggleAttribute('aria-current', activeSubject === 'nursing');
+    updateMistakeCounter(); updateDashboardStats(); handleCategoryChange();
+    renderNotesTopics(); updateSmartReviewCount();
+    if ('serviceWorker' in navigator && location.protocol !== 'file:') {
+        let refreshing = false;
+        navigator.serviceWorker.addEventListener('controllerchange', () => { if (!refreshing) { refreshing = true; window.location.reload(); } });
+        navigator.serviceWorker.register('./service-worker.js', {updateViaCache:'none'}).then(reg => reg.update()).catch(() => {});
+    }
+    if (activeSubject === 'nursing') openSubject('nursing');
+};
+
 </script>
 </body>
 </html>
